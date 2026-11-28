@@ -17,8 +17,11 @@ permissions:
 jobs:
   runner:
     name: Pick runner
+    # Hosted only: this workflow holds contents:write and the Modrinth/CurseForge tokens; never on the shared persistent self-hosted runner.
     uses: ./.github/workflows/_runner.yml
     secrets: inherit
+    with:
+      hosted-only: true
 
   release:
     needs: [runner]

@@ -51,14 +51,17 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # Proofstone develop at 42c0732 (merge of PR #232; adds NetherNet and Geyser-over-NetherNet, the join-stall analysis T-M12-02, and everything of d073d4c: T-M12-01, -03, -04, -06, -07, -12, -13). Keep equal to proofstone.ref in e2e/pom.xml.
+  # Proofstone develop at f5e8f76 (merge of PR #239: ViaProxy starts with --compression-threshold -1, the join-stall fix T-M12-17; hosted repeat series 8 of 8 cells 5 of 5 clean). Keep equal to proofstone.ref in e2e/pom.xml.
   PROOFSTONE_REF: f5e8f76001a91030c90a5780ea7803674530c543
 
 jobs:
   runner:
     name: Pick runner
+    # Hosted only: the self-hosted runner cannot pull the ViaProxy image from ghcr.io (403), which made every bridged cell INVALID, and e2e runs PR code with Docker.
     uses: ./.github/workflows/_runner.yml
     secrets: inherit
+    with:
+      hosted-only: true
 
   preflight:
     name: Preflight
