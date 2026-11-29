@@ -210,11 +210,13 @@ jobs:
       # same site's upload API. Every name in GAME_VERSIONS must resolve, or the step fails naming the missing ones; an HTTP error fails
       # the job (curl -f), so a refused upload is never reported as a release.
       - name: Publish to CurseForge (Bukkit plugin)
+        # Runs even when the Modrinth step failed (a re-run would find the GitHub release and skip both). A manual CurseForge run
+        # needs no HAS_CURSEFORGE: without the secrets it fails on the empty-secret check instead of passing having done nothing.
         if: >-
-          env.HAS_CURSEFORGE == 'true' && (
+          !cancelled() && steps.jar.outcome == 'success' && steps.check.outcome == 'success' && (
             github.event.inputs.curseforge-dry-run == 'true' ||
             github.event.inputs.curseforge-only == 'true' ||
-            steps.check.outputs.exists != 'true')
+            (env.HAS_CURSEFORGE == 'true' && steps.check.outputs.exists != 'true'))
         env:
           CF_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
           CF_PROJECT: ${{ secrets.CURSEFORGE_PROJECT_ID }}
