@@ -23,19 +23,19 @@
         <maven.compiler.release>21</maven.compiler.release>
 
         <!-- Proofstone is consumed from a SOURCE build, not from Central. The source build publishes the version string of Proofstone's catalog
-             (0.2.0 since the 2026-11-21 release bump; keep proofstone.version equal to it), and the Central 0.1.0 predates Agent.logLines (T-M11-01), PlayerState.openWindow (T-M11-02), Agent.bootLogLines (T-M11-03), Client.placeBlock/breakBlock and Agent.blockType (T-M11-04) and ItemView.pdc (T-M11-05), and the mcpl client-inventory fixes (T-M11-06, T-M11-07), which the tests use. Build the
+             (0.2.1 since the v0.2.1 release, 2026-11-29; keep proofstone.version equal to it), and the Central 0.1.0 predates Agent.logLines (T-M11-01), PlayerState.openWindow (T-M11-02), Agent.bootLogLines (T-M11-03), Client.placeBlock/breakBlock and Agent.blockType (T-M11-04) and ItemView.pdc (T-M11-05), and the mcpl client-inventory fixes (T-M11-06, T-M11-07), which the tests use. Build the
              checkout at proofstone.ref and run `./gradlew publishToMavenLocal :platforms:bukkit:agent:shadowJar` there first
              (docs/engineering/E2E.md, "Proofstone source build"); the artefacts then come from the local Maven repository
              (no <repository> below serves them). A stale Central 0.1.0 in ~/.m2 fails to compile the tests (loud, never silent).
              Keep proofstone.ref equal to PROOFSTONE_REF in .github/workflows/e2e.yml (the workflow checks it). -->
-        <proofstone.version>0.2.0</proofstone.version>
-        <proofstone.ref>f5e8f76001a91030c90a5780ea7803674530c543</proofstone.ref>
+        <proofstone.version>0.2.1</proofstone.version>
+        <proofstone.ref>d93f08cbbd1a430ad32964a6328b7de39ac59ddb</proofstone.ref>
         <junit.version>5.14.4</junit.version>
         <assertj.version>3.27.7</assertj.version>
 
         <!-- The plugin version under test: keep equal to <revision> in the root pom.xml. The jar is
              ../target/Disenchantment-${disenchantment.version}.jar, written by a root `mvn package`. -->
-        <disenchantment.version>6.6.0</disenchantment.version>
+        <disenchantment.version>6.6.1</disenchantment.version>
 
         <!-- A Proofstone checkout: it holds versions.yml (the cell pins) and the agent jar (a plugin, not a library;
              Gradle builds it there). Pass it as -Dproofstone.repo=<path>; there is deliberately no default. -->
