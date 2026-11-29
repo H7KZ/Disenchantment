@@ -51,8 +51,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # Proofstone develop at f5e8f76 (merge of PR #239: ViaProxy starts with --compression-threshold -1, the join-stall fix T-M12-17; hosted repeat series 8 of 8 cells 5 of 5 clean). Keep equal to proofstone.ref in e2e/pom.xml.
-  PROOFSTONE_REF: f5e8f76001a91030c90a5780ea7803674530c543
+  # Proofstone v0.2.1 (tag on main, d93f08c: release of develop with the ViaProxy join-stall fix T-M12-17 and paper@1.21.4/1.21.7 required). Keep equal to proofstone.ref in e2e/pom.xml.
+  PROOFSTONE_REF: d93f08cbbd1a430ad32964a6328b7de39ac59ddb
 
 jobs:
   runner:
