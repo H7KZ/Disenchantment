@@ -10,6 +10,16 @@ on:
         description: 'Tag to release (e.g. v6.5.12)'
         required: true
         type: string
+      curseforge-only:
+        description: 'Only upload this tag to CurseForge (the GitHub release and Modrinth already exist)'
+        required: false
+        type: boolean
+        default: false
+      curseforge-dry-run:
+        description: 'Resolve the CurseForge (Bukkit) game version ids and print them; upload nothing'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,6 +54,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          # A manual run releases the tag it names, not the branch it was started from.
+          ref: ${{ github.event.inputs.tag || github.ref }}
 
       # Both versions are needed for BuildTools: 1.18 requires Java 17,
       # 1.20.6+ requires Java 21. The last setup call sets the default,
@@ -155,26 +168,26 @@ jobs:
 
       # tag_name is set explicitly so workflow_dispatch (branch ref) works too.
       - name: Create GitHub Release
-        if: steps.check.outputs.exists != 'true'
+        if: steps.check.outputs.exists != 'true' && github.event.inputs.curseforge-only != 'true' && github.event.inputs.curseforge-dry-run != 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.VERSION }}
           files: ${{ steps.jar.outputs.JAR_FILE }}
           generate_release_notes: true
 
-      # Builds a comma-separated list of platforms that have credentials configured.
-      # MCReleaser skips any platform not in this list.
+      # MCReleaser publishes to Modrinth only. Its CurseForge platform supports mod projects (minecraft.curseforge.com, "minecraft"
+      # game version types), and Disenchantment is a Bukkit-plugin project: CurseForge refused its version ids with error 1009
+      # ("Invalid game version ID ... belongs to an invalid dependency") on 6.6.0 and 6.6.1. The step after it uploads to CurseForge.
       - name: Compute active platforms
-        if: steps.check.outputs.exists != 'true'
+        if: steps.check.outputs.exists != 'true' && github.event.inputs.curseforge-only != 'true' && github.event.inputs.curseforge-dry-run != 'true'
         id: platforms
         run: |
           PLATFORMS=""
           [ "$HAS_MODRINTH"   = "true" ] && PLATFORMS="${PLATFORMS:+$PLATFORMS,}modrinth"
-          [ "$HAS_CURSEFORGE" = "true" ] && PLATFORMS="${PLATFORMS:+$PLATFORMS,}curseforge"
           echo "list=$PLATFORMS" >> $GITHUB_OUTPUT
 
       - name: Publish to platforms
-        if: steps.check.outputs.exists != 'true' && steps.platforms.outputs.list != ''
+        if: steps.check.outputs.exists != 'true' && github.event.inputs.curseforge-only != 'true' && github.event.inputs.curseforge-dry-run != 'true' && steps.platforms.outputs.list != ''
         uses: HSGamer/MCReleaser@master
         with:
           files: ${{ steps.jar.outputs.JAR_FILE }}
@@ -192,3 +205,55 @@ jobs:
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
           CURSEFORGE_PROJECT: ${{ secrets.CURSEFORGE_PROJECT_ID }}
           CURSEFORGE_MOD_LOADERS: ${{ env.LOADERS }}
+
+      # CurseForge, Bukkit-plugin project: game version ids come from dev.bukkit.org (type 1, "Bukkit" versions), the file goes to the
+      # same site's upload API. Every name in GAME_VERSIONS must resolve, or the step fails naming the missing ones; an HTTP error fails
+      # the job (curl -f), so a refused upload is never reported as a release.
+      - name: Publish to CurseForge (Bukkit plugin)
+        # Runs even when the Modrinth step failed (a re-run would find the GitHub release and skip both). A manual CurseForge run
+        # needs no HAS_CURSEFORGE: without the secrets it fails on the empty-secret check instead of passing having done nothing.
+        if: >-
+          !cancelled() && steps.jar.outcome == 'success' && steps.check.outcome == 'success' && (
+            github.event.inputs.curseforge-dry-run == 'true' ||
+            github.event.inputs.curseforge-only == 'true' ||
+            (env.HAS_CURSEFORGE == 'true' && steps.check.outputs.exists != 'true'))
+        env:
+          CF_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          CF_PROJECT: ${{ secrets.CURSEFORGE_PROJECT_ID }}
+          CF_API: https://dev.bukkit.org/api
+          CF_VERSION_TYPE: bukkit
+          DRY_RUN: ${{ github.event.inputs.curseforge-dry-run == 'true' }}
+          VERSION: ${{ steps.version.outputs.VERSION }}
+          JAR: ${{ steps.jar.outputs.JAR_FILE }}
+        # Inline, not a script file: a manual run checks out the tag it releases, and an older tag has no such file.
+        run: |
+          set -euo pipefail
+          [ -n "$CF_TOKEN" ] && [ -n "$CF_PROJECT" ] || { echo "::error::CURSEFORGE_TOKEN or CURSEFORGE_PROJECT_ID is empty"; exit 1; }
+          get() { curl -sS --fail-with-body -H "X-Api-Token: $CF_TOKEN" "$CF_API/$1"; }
+          TYPES=$(get game/version-types)
+          echo "version types:"; echo "$TYPES" | jq -r '.[] | "  \(.id) \(.slug) \(.name)"'
+          TYPE_ID=$(echo "$TYPES" | jq -r --arg s "$CF_VERSION_TYPE" '[.[] | select(.slug == $s)][0].id // empty')
+          [ -n "$TYPE_ID" ] || { echo "::error::no game version type with slug '$CF_VERSION_TYPE'"; exit 1; }
+          VERSIONS=$(get game/versions)
+          echo "type $TYPE_ID versions: $(echo "$VERSIONS" | jq -c --argjson t "$TYPE_ID" '[.[] | select(.gameVersionTypeID == $t) | "\(.name)=\(.id)"]')"
+          MAP=$(echo "$VERSIONS" | jq -c --argjson t "$TYPE_ID" --arg want "$GAME_VERSIONS" '
+            ($want | split(" ") | map(select(. != ""))) as $w
+            | [.[] | select(.gameVersionTypeID == $t)] as $v
+            | { ids: ([ $w[] as $n | ($v[] | select(.name == $n) | .id) ] | unique),
+                missing: [ $w[] as $n | select(([$v[] | select(.name == $n)] | length) == 0) | $n ] }')
+          echo "resolved: $MAP"
+          MISSING=$(echo "$MAP" | jq -r '.missing | join(" ")')
+          [ -z "$MISSING" ] || { echo "::error::GAME_VERSIONS not known to CurseForge type '$CF_VERSION_TYPE': $MISSING"; exit 1; }
+          IDS=$(echo "$MAP" | jq -c '.ids')
+          META=$(jq -nc --arg v "$VERSION" --argjson g "$IDS" \
+            '{displayName: ("Disenchantment " + $v), releaseType: "release", changelogType: "markdown",
+              changelog: ("See the GitHub release: https://github.com/H7KZ/Disenchantment/releases/tag/v" + $v),
+              gameVersions: $g}')
+          echo "metadata: $META"
+          if [ "$DRY_RUN" = "true" ]; then echo "dry run: nothing uploaded"; exit 0; fi
+          [ -f "$JAR" ] || { echo "::error::$JAR not found"; exit 1; }
+          curl -sS --fail-with-body -H "X-Api-Token: $CF_TOKEN" -F "metadata=$META" -F "file=@$JAR" \
+            "$CF_API/projects/$CF_PROJECT/upload-file" | tee "$RUNNER_TEMP/cf-upload.json"
+          echo
+          jq -e '.id' "$RUNNER_TEMP/cf-upload.json" >/dev/null || { echo "::error::upload answered without a file id"; exit 1; }
+          echo "CurseForge file id: $(jq -r '.id' "$RUNNER_TEMP/cf-upload.json")"
