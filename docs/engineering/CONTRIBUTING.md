@@ -206,3 +206,22 @@ startup log:
 ```
 
 Enable `logging.level: DEBUG` in `config.yml` to trace the adapter's interaction with each anvil event.
+
+## Releasing
+
+1. Open a PR to `master` that bumps the version (`revision` in `pom.xml`, `core/src/main/resources/plugin.yml`,
+   `disenchantment.version` in `e2e/pom.xml`, the issue template placeholders). Merge it once CI and the e2e cells are green.
+2. Tag the merge commit: `git tag -a v<version> -m "Disenchantment <version>"` and `git push origin v<version>`.
+3. `.github/workflows/release.yml` builds the jar, creates the GitHub Release (generated notes, jar attached), publishes to
+   Modrinth through MCReleaser and uploads to CurseForge. If the GitHub Release already exists, the run publishes nothing.
+
+CurseForge is uploaded by a curl step, not MCReleaser. MCReleaser's CurseForge platform supports mod projects only, and this is a
+Bukkit-plugin project: the step reads the game version ids from `https://dev.bukkit.org/api/game/versions` (type slug `bukkit`),
+fails naming any `GAME_VERSIONS` entry it cannot resolve, and fails the job when the upload is refused. Files appear on the
+CurseForge page after CurseForge's moderation.
+
+Manual runs (Actions → Release → Run workflow, from `master`; `tag` with its leading `v`):
+- `curseforge-dry-run`: resolve and print the CurseForge ids and the upload metadata, upload nothing. Use it after changing
+  `GAME_VERSIONS`.
+- `curseforge-only`: upload an already released tag to CurseForge only (the GitHub Release and Modrinth are left alone). 6.6.1 was
+  uploaded this way after 6.6.0 and 6.6.1 had been refused under MCReleaser (CurseForge error 1009).
