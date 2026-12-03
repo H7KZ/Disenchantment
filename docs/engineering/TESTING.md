@@ -106,66 +106,38 @@ only the Bukkit API - no NMS internals, no reflection:
 - `setItemRepairCost` - no-op (no NBT in tests, intentional).
 - `setTexture` - returns the `HeadBuilder` unchanged.
 
-## MockPluginAdapter
+## Test doubles and support
 
-`MockPluginAdapter` (`core/src/test/java/.../plugins/MockPluginAdapter.java`) is a minimal `ISupportedPlugin` stub:
-
-- Accepts a name in its constructor.
-- Returns empty enchantment lists by default.
-- Tracks whether `activate()` was called (`wasActivateCalled()`).
-- Can be configured with custom enchantment lists for tests that exercise adapter integration.
+| Class                         | Use                                                                                                   |
+|-------------------------------|-------------------------------------------------------------------------------------------------------|
+| `plugins/MockPluginAdapter`   | `new MockPluginAdapter(name, enchantments...)`: an `ISupportedPlugin` returning fixed enchantments; `wasActivateCalled()` |
+| `events/FakePrepareEvent`     | Stand-in for `PrepareGrindstoneEvent`, which the 1.18 API that `core` compiles against lacks          |
+| `events/GrindstoneTestSupport`| Stateful three-slot grindstone inventory and click builder                                            |
+| `utils/EconomyTestSupport`    | Hooks a Mockito `Economy` into `EconomyUtils`; call `uninstall()` in `finally`                        |
+| `org/geysermc/floodgate/api`  | Minimal Floodgate API stub for `BedrockUtils` tests                                                   |
 
 ## What is tested
 
-### `AnvilCostUtilsTest`
+Test classes mirror the main packages (`core/src/test/java/com/jankominek/disenchantment/<package>/`). Find the tests
+for a class by name (`<Class>Test`) or by package:
 
-Verifies the XP cost formula `base + sum(level_n * multiply * position_multiplier)`:
+| Package     | Covers                                                                                                   |
+|-------------|----------------------------------------------------------------------------------------------------------|
+| (root)      | Plugin lifecycle (`enable`/`reload`/`disable`)                                                           |
+| `anvils`    | Special anvil marks, gate, listener, recipe                                                              |
+| `commands`  | Builder, completer, numeric input, enchantment groups, `give`, `anvil`, `reload`, `stats`, status         |
+| `config`    | Total getters (`ConfigTotalityTest` feeds junk to every getter), validator, caches, sections, migrations 12 and 13 |
+| `events`    | Prepare and click handlers for every operation, adapters, settlement order and rollback, pending book removal, "Too Expensive" bypass, Post event costs, GUI clicks |
+| `guis`      | Bedrock chest menu, `ItemBuilder`                                                                         |
+| `listeners` | Bedrock and grindstone listener registration                                                             |
+| `nms`       | Version detection and comparison                                                                         |
+| `plugins`   | Adapter activation                                                                                       |
+| `stats`     | Cache, database, manager, grindstone stats                                                               |
+| `utils`     | Cost formula, eligibility (`EventUtils*`), erase, feedback, particles, preview lore, scheduler, cooldowns, cost multiplier, locale merge, update checker, diagnostics |
 
-- Zero enchantments returns the base cost (default `10`).
-- A single enchantment (Sharpness V) with default config produces the expected total.
-- Two enchantments are sorted descending by level before computing multipliers.
-- Per-enchantment cost overrides take precedence over the formula.
-- The formula respects custom `base` and `multiply` config values.
-- Disabling `disenchantment.anvil.repair.cost` returns `0` regardless of enchantments.
+Enchantment states used in tests are the real ones: `ENABLE`, `KEEP`, `DELETE`, `DISABLE`.
 
-### `DisenchantEventTest` / `ShatterEventTest`
-
-Verifies `PrepareAnvilEvent` handling end-to-end:
-
-- Correct item combinations produce an `ENCHANTED_BOOK` result.
-- Invalid combinations (no book, wrong slots, disabled world) produce no result.
-- Enchantment state overrides (`DISABLED`, `FORCED`) are respected.
-- The result book contains exactly the expected enchantments.
-
-### `DisenchantEventAdapterTest` / `ShatterEventAdapterTest`
-
-Verifies that activated third-party adapters are consulted during enchantment collection:
-
-- When a `MockPluginAdapter` is active and returns enchantments, those enchantments appear in the result.
-- Vanilla enchantments are always collected - adapter active or not. A namespace-scoped adapter (e.g. Vane) that
-  reports no vanilla enchantments must not suppress the item's own `minecraft:*` enchantments (issue #73).
-
-### `EventUtilsDisenchantTest` / `EventUtilsShatterTest`
-
-Unit-tests the eligibility logic in `EventUtils` that determines which enchantments transfer:
-
-- Disabled enchantments are filtered out.
-- Forced enchantments are always included regardless of the `materials` or `worlds` restrictions.
-- Enchantments on a book in slot 0 with a blank book in slot 1 are detected correctly.
-- Edge cases: item with no enchantments, item with all enchantments disabled.
-
-### `EventUtilsAdapterDisenchantTest` / `EventUtilsAdapterShatterTest`
-
-Adapter-specific variants of the above, using `MockPluginAdapter` to inject custom enchantments.
-
-### `SupportedPluginManagerTest`
-
-Verifies adapter lifecycle:
-
-- An adapter for a loaded plugin is activated; the `activate()` lifecycle hook is called.
-- An unknown plugin name is not activated.
-- `deactivateAllPlugins()` clears the active list.
-- `getSupportedPluginByName` returns the correct adapter or `null`.
+The real-server suite in `e2e/` is described in [E2E.md](E2E.md).
 
 ## Writing new tests
 
