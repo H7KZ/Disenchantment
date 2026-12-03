@@ -30,12 +30,13 @@ mvn clean verify -B --offline                           # full build and tests; 
 mvn test -pl core --offline                             # core tests only, no BuildTools needed
 mvn test -pl core --offline -Dtest=StatsCacheTest#testRecord
 python .github/scripts/check-conventions.py            # comment, typography and reference rules (CI runs it)
+python .github/scripts/check-javadoc.py --strict       # Javadoc on public/protected core members (CI runs it)
 ```
 
 Use JDK 21. BuildTools setup (1.18, 1.20.6, 1.21.1, 1.21.8, all `--remapped`): [SETUP.md](docs/engineering/SETUP.md).
 If `mvn` is not on PATH, use the Maven bundled with IntelliJ. e2e: [E2E.md](docs/engineering/E2E.md).
 
-A change is done when the full build passes, the conventions check reports nothing, and the doc that owns the topic is
+A change is done when the full build passes, both convention checks report nothing, and the doc that owns the topic is
 updated.
 
 ## Invariants

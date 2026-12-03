@@ -73,7 +73,13 @@ comments only, never string literals. It flags non-ASCII punctuation, references
 separator comments, and exits 1 on any finding (`--warn` reports without failing). The `conventions.yml` workflow runs
 it on every push and pull request, including Markdown-only changes that CI skips.
 
-A script rather than Checkstyle: it also covers Markdown, YAML and POM files and needs no extra Maven plugin for the
+`python .github/scripts/check-javadoc.py` checks section 2: it lists public and protected types and members of
+`core/src/main` without Javadoc, skipping `@Override` methods, members of non-exposed types, enum constants and vendored
+code. It prints counts per package (`--list` for `path:line kind name`, paths to narrow the scan) and exits 1 with
+`--strict`, which the same workflow uses. A declaration that genuinely cannot carry Javadoc takes a
+`// conventions: allow` comment on its first line or the line above.
+
+Scripts rather than Checkstyle: it also covers Markdown, YAML and POM files and needs no extra Maven plugin for the
 offline build.
 
 ## 7. Measurements
@@ -92,10 +98,10 @@ Before: `master` at f48c63e. After: this pass. Code line counts are unchanged (`
 | `.claude/CLAUDE.md` lines / approx. tokens                  | 182 / 2530 | 42 / 650 |
 | Tracked generic agent guide (`.claude/BEST_PRACTICES.md`)   | 444 lines | removed |
 | Docs with a generator marker                                | 27     | 0     |
+| Undocumented public/protected declarations in `core/main`   | 30     | 0     |
 
 Left as is: 140 arrows and dashes in `core` log strings and 3 in test assertion messages (runtime output); vendored code;
-user copy. Public-member Javadoc coverage stays about 94% in `core/main`; the gap in the NMS modules is `@Override`
-methods.
+user copy. The NMS modules are not checked for Javadoc; their public methods are `@Override` implementations.
 
 ## 8. Sources
 

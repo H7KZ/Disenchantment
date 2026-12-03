@@ -24,3 +24,6 @@ jobs:
 
       - name: Check comments and developer docs
         run: python3 .github/scripts/check-conventions.py
+
+      - name: Check Javadoc coverage
+        run: python3 .github/scripts/check-javadoc.py --strict

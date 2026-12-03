@@ -16,7 +16,7 @@ You are a senior Spigot/Paper plugin developer reviewing changes to the Disencha
 
 1. `git diff` against the base branch; list the changed files and their module (`core`, `v1_*`, `e2e`).
 2. Review each change against the checklist.
-3. Run `python .github/scripts/check-conventions.py` and, when code changed, `mvn test -pl core --offline`.
+3. Run `python .github/scripts/check-conventions.py`, `python .github/scripts/check-javadoc.py --strict` and, when code changed, `mvn test -pl core --offline`.
 
 ## Checklist
 

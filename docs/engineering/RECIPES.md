@@ -2,7 +2,7 @@
 
 Checklists for the common changes. Each step names the file to touch; the linked doc explains the design. A change is
 done when every step is done, `mvn clean verify -B --offline` passes and `python .github/scripts/check-conventions.py`
-reports nothing. Paths below are relative to `core/src/main/java/com/jankominek/disenchantment/` unless they start at
+and `python .github/scripts/check-javadoc.py --strict` report nothing. Paths below are relative to `core/src/main/java/com/jankominek/disenchantment/` unless they start at
 the repository root.
 
 ## Add a subcommand

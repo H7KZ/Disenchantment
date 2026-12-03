@@ -54,7 +54,7 @@ Match the existing formatting throughout. The rules:
 - **Error handling:** wrap event handler bodies in a `try/catch` that delegates to `DiagnosticUtils.throwReport(e)`.
   This ensures all crashes are reported with context instead of being silently swallowed.
 - **Comments, Javadoc and typography:** follow [CONVENTIONS.md](CONVENTIONS.md); `python .github/scripts/check-conventions.py`
-  checks them.
+  and `python .github/scripts/check-javadoc.py --strict` check them.
 
 ## Pull request process
 
