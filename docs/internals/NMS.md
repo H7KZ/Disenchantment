@@ -15,7 +15,7 @@ version it targets.
 `nms/NMS.java`
 
 All methods have default no-op implementations (returning empty lists, `0`, or the builder unchanged). This means
-partial NMS implementations compile without errors — useful if a specific method is not needed for a version.
+partial NMS implementations compile without errors - useful if a specific method is not needed for a version.
 
 ```java
 public interface NMS {
@@ -69,10 +69,10 @@ public interface NMS {
 ### `NMS setup()`
 
 1. Calls `MinecraftVersion.getServerVersion()` to get the detected version enum constant.
-2. Calls `version.getNmsVersion()` — returns a string like `"v1_21_R1"` or `null` for INCOMPATIBLE.
+2. Calls `version.getNmsVersion()` - returns a string like `"v1_21_R1"` or `null` for INCOMPATIBLE.
 3. If null, logs and returns null. Caller (`Disenchantment.enable()`) will disable the plugin.
 4. Constructs class name: `"com.jankominek.disenchantment.nms.NMS_" + nmsVersion`.
-5. Loads with `Class.forName(className)` — this resolves at runtime from the shaded JAR which contains all NMS modules.
+5. Loads with `Class.forName(className)` - this resolves at runtime from the shaded JAR which contains all NMS modules.
 6. Verifies `NMS.class.isAssignableFrom(clazz)`.
 7. Instantiates with `clazz.getDeclaredConstructor().newInstance()` and returns the `NMS` instance.
 8. Any exception logs the error and returns null.
@@ -125,9 +125,9 @@ The `value` (byte) field is used only for `currentVersionOlderThan()` / `current
 The static field `serverVersion` is initialized once via `init()` at class-load time (which happens during
 `NMSMapper.setup()` called from `Disenchantment.enable()`).
 
-`init()` reads `Disenchantment.plugin.getServer().getVersion()` — a string like `"git-Paper-406 (MC: 1.21.4)"`.
+`init()` reads `Disenchantment.plugin.getServer().getVersion()` - a string like `"git-Paper-406 (MC: 1.21.4)"`.
 
-**Step 1 — exact substring match:**
+**Step 1 - exact substring match:**
 
 ```java
 for (MinecraftVersion version : MinecraftVersion.values()) {
@@ -139,7 +139,7 @@ for (MinecraftVersion version : MinecraftVersion.values()) {
 Enum values are ordered most-specific first (`1.21.11` before `1.21.1` before `1.21`), so the first match is always the
 most precise.
 
-**Step 2 — regex extraction for unknown future versions:**
+**Step 2 - regex extraction for unknown future versions:**
 
 ```java
 Matcher m = Pattern.compile("MC: (\\d+)\\.(\\d+)").matcher(v);
@@ -152,21 +152,21 @@ if (m.find()) {
 
 Handles strings like `"MC: 26.1.1"` (major version ≥ 2) or `"MC: 1.21.x"` (minor ≥ 21).
 
-**Step 3 — fallback dot-split:**
+**Step 3 - fallback dot-split:**
 
 ```java
 int minorVersion = Integer.parseInt(v.split("\\.")[1]);
 if (minorVersion >= 21) return LATEST;
 ```
 
-**Step 4 — fallback underscore-split:**
+**Step 4 - fallback underscore-split:**
 
 ```java
 int minorVersion = Integer.parseInt(v.split("_")[1]);
 if (minorVersion >= 21) return LATEST;
 ```
 
-**Step 5 — INCOMPATIBLE** if all above fail (versions < 1.18).
+**Step 5 - INCOMPATIBLE** if all above fail (versions < 1.18).
 
 ### Utility Methods
 
@@ -193,22 +193,22 @@ public String getNmsVersion()
 
 ## Per-Module Differences
 
-### `v1_18_R1` — Minecraft 1.18 to 1.20.4
+### `v1_18_R1` - Minecraft 1.18 to 1.20.4
 
 - Uses the `nbt/` subpackage for direct NBT manipulation via reflection.
 - `setItemRepairCost()` and `setAnvilRepairCost()` write NBT directly to the item/container NMS object.
 - `getRegisteredEnchantments()` uses `Enchantment.values()`.
 - Supported plugins: AdvancedEnchantments, EcoEnchants, EnchantsSquared, UberEnchant.
 
-### `v1_20_R4` — Minecraft 1.20.5 to 1.20.6
+### `v1_20_R4` - Minecraft 1.20.5 to 1.20.6
 
 - Same NBT approach as v1_18_R1.
 - Intermediate version that handles the 1.20.5 data component system changes.
 - Supported plugins: AdvancedEnchantments, EcoEnchants, EnchantsSquared, UberEnchant.
 
-### `v1_21_R1` — Minecraft 1.21 to 1.21.4
+### `v1_21_R1` - Minecraft 1.21 to 1.21.4
 
-- **No NBT package** — uses Bukkit API directly.
+- **No NBT package** - uses Bukkit API directly.
 - `setItemRepairCost()` casts `ItemMeta` to `Repairable` and calls `setRepairCost(0)`.
 - `setAnvilRepairCost()` casts `InventoryView` to `AnvilView` (new Paper/Bukkit interface in 1.21).
 - `getRepairCost()` also uses `AnvilView.getRepairCost()`.
@@ -218,14 +218,14 @@ public String getNmsVersion()
 - Supported plugins: AdvancedEnchantments, EcoEnchants, EnchantsSquared, ExcellentEnchants, UberEnchant, Vane,
   Zenchantments.
 
-### `v1_21_R4` — Minecraft 1.21.5 to 1.21.7
+### `v1_21_R4` - Minecraft 1.21.5 to 1.21.7
 
 - Same Bukkit API approach as v1_21_R1.
 - Handles changes in 1.21.5 (data component API evolution).
 - Supported plugins: AdvancedEnchantments, EcoEnchants, EnchantsSquared, ExcellentEnchants, UberEnchant, Vane,
   Zenchantments.
 
-### `v1_21_R5` — Minecraft 1.21.8+ and LATEST fallback
+### `v1_21_R5` - Minecraft 1.21.8+ and LATEST fallback
 
 - Same Bukkit API approach as v1_21_R1.
 - This module is also used for the `LATEST` fallback enum, covering unknown future versions ≥ 1.21.8 and major version ≥
@@ -241,7 +241,7 @@ runtime, `Class.forName("com.jankominek.disenchantment.nms.NMS_v1_21_R1")` succe
 shaded JAR.
 
 Each NMS module has its own `src/main/java/com/jankominek/disenchantment/nms/NMS_v*.java` file plus a `plugins/`
-sub-package for its adapters. All share the same package namespace `com.jankominek.disenchantment.nms` — they coexist in
+sub-package for its adapters. All share the same package namespace `com.jankominek.disenchantment.nms` - they coexist in
 the shaded JAR without conflicts because they have different class names.
 
 See [PLUGIN_ADAPTERS.md](PLUGIN_ADAPTERS.md) for the adapter classes in each module's `plugins/` package.

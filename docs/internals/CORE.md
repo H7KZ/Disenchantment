@@ -22,9 +22,9 @@ These fields are set once during `enable()` and accessed throughout the codebase
 | `logger`       | `java.util.logging.Logger` | The plugin logger. Set from `getLogger()`.                                                      |
 | `enabled`      | `boolean`                  | Runtime toggle. `true` by default; read by all event handlers before processing.                |
 | `startedAt`    | `Instant`                  | Captured at start of `enable()`. Used to calculate uptime in diagnostic reports.                |
-| `commandName`  | `String` (static final)    | `"disenchantment"` — the root command registered in `plugin.yml`.                               |
-| `spigotmcId`   | `int` (static final)       | `110741` — SpigotMC resource ID for the update checker.                                         |
-| `bstatsId`     | `int` (static final)       | `19058` — bStats plugin ID.                                                                     |
+| `commandName`  | `String` (static final)    | `"disenchantment"` - the root command registered in `plugin.yml`.                               |
+| `spigotmcId`   | `int` (static final)       | `110741` - SpigotMC resource ID for the update checker.                                         |
+| `bstatsId`     | `int` (static final)       | `19058` - bStats plugin ID.                                                                     |
 
 ---
 
@@ -47,57 +47,57 @@ public void onEnable() {
 }
 ```
 
-**Why the wrapper?** Bukkit's `onEnable()` does not propagate exceptions cleanly — the plugin silently enters a broken
+**Why the wrapper?** Bukkit's `onEnable()` does not propagate exceptions cleanly - the plugin silently enters a broken
 state if an unchecked exception escapes. By catching here, the plugin generates a full crash report (including config
 state and server info) and explicitly disables itself.
 
 ---
 
-### `enable()` — Startup Sequence
+### `enable()` - Startup Sequence
 
 Called from `onEnable()`. Runs the following steps **in order**:
 
-1. **Set static instances** — `plugin = this`, `logger = getLogger()`, `startedAt = Instant.now()`.
-2. **Config setup** — `ConfigUtils.setupConfig()` (saves default, strictly parses `config.yml`, applies migrations with a
+1. **Set static instances** - `plugin = this`, `logger = getLogger()`, `startedAt = Instant.now()`.
+2. **Config setup** - `ConfigUtils.setupConfig()` (saves default, strictly parses `config.yml`, applies migrations with a
    `config.yml.bak` backup, reloads). A YAML syntax error never overwrites the file: the broken file is copied to
    `config.yml.broken-<timestamp>`, defaults are used in memory and config saves are suppressed. Then
    `config = getConfig()`.
-3. **NMS loading** — `NMSMapper.setup()` reflectively loads the correct `NMS_v*` implementation. If `null` is returned,
+3. **NMS loading** - `NMSMapper.setup()` reflectively loads the correct `NMS_v*` implementation. If `null` is returned,
    the plugin logs a severe error and calls `disablePlugin(this)` immediately.
-4. **Locale setup** — `ConfigUtils.setupLocaleConfigs()` extracts locale files from the JAR (does not overwrite existing
+4. **Locale setup** - `ConfigUtils.setupLocaleConfigs()` extracts locale files from the JAR (does not overwrite existing
    ones, but merges in any keys the bundled version has that the existing file lacks). Then the configured locale file is loaded: first from `plugins/Disenchantment/locales/<locale>.yml`, then from
    the JAR resource. If neither exists, the plugin disables.
-5. **Runtime enabled flag** — `Disenchantment.enabled = Config.isPluginEnabled()`.
-6. **Plugin adapter activation** — Iterates all loaded server plugins by name and calls
+5. **Runtime enabled flag** - `Disenchantment.enabled = Config.isPluginEnabled()`.
+6. **Plugin adapter activation** - Iterates all loaded server plugins by name and calls
    `SupportedPluginManager.activatePlugins(activatedPlugins)`.
-7. **Economy hook (ServerLoadEvent)** — Registers a one-shot `ServerLoadEvent` listener that calls
+7. **Economy hook (ServerLoadEvent)** - Registers a one-shot `ServerLoadEvent` listener that calls
    `EconomyUtils.setup()`. This is deferred because VaultUnlocked registers its bridge after all `onEnable()` calls
    finish; hooking at `ServerLoadEvent` guarantees the Vault service is available.
-8. **Startup logging** — If log level is INFO or DEBUG, logs NMS module name and active plugin adapters. Debug level
+8. **Startup logging** - If log level is INFO or DEBUG, logs NMS module name and active plugin adapters. Debug level
    additionally logs event priorities, scheduler type, and economy/feature states.
-9. **Listener registration** — Instantiates `DisenchantListener`, `DisenchantClickListener`, `ShatterListener`,
+9. **Listener registration** - Instantiates `DisenchantListener`, `DisenchantClickListener`, `ShatterListener`,
    `ShatterClickListener` (each with their configured `EventPriority`). Also registers `GUIClickEvent` as a standard
    `Listener`, and `SpecialAnvilListener` (special anvil lifecycle). Then logs `Config.SpecialAnvils.validate()`
    warnings and registers the optional crafting recipe (`SpecialAnvilRecipe.register()`; `reload()` repeats both,
    `disable()` calls `SpecialAnvilRecipe.unregister()`).
-10. **Command registration** — Wires `CommandRegister` as executor and `CommandCompleter` as tab completer for the
+10. **Command registration** - Wires `CommandRegister` as executor and `CommandCompleter` as tab completer for the
     `disenchantment` command.
-11. **bStats** — `metrics = new BStatsMetrics(plugin, bstatsId)` (stored in a field so it can be shut down later).
+11. **bStats** - `metrics = new BStatsMetrics(plugin, bstatsId)` (stored in a field so it can be shut down later).
     If `logging.operations` is enabled, `StatsManager.init(dataFolder, metrics)` follows.
-12. **Update checker** — `new UpdateChecker(spigotmcId).run(plugin, version)` — adds the returned task to the `tasks`
+12. **Update checker** - `new UpdateChecker(spigotmcId).run(plugin, version)` - adds the returned task to the `tasks`
     list. Runs every 8 hours asynchronously.
-13. **PlaceholderAPI** — If `PlaceholderAPI` plugin is present, registers `DisenchantmentPlaceholderExpansion`.
+13. **PlaceholderAPI** - If `PlaceholderAPI` plugin is present, registers `DisenchantmentPlaceholderExpansion`.
 
 ---
 
-### `disable()` — Shutdown Sequence
+### `disable()` - Shutdown Sequence
 
 Called from `onDisable()`. Runs:
 
 1. Iterates `tasks` and calls `SchedulerUtils.cancelTask(task)` for each.
 2. Calls `SchedulerUtils.cancelAllTasks(plugin)` for any tasks not in the list.
-3. Calls `SupportedPluginManager.deactivateAllPlugins()` — clears the activated adapters list.
-4. Calls `EconomyUtils.reset()` — nulls the cached `Economy` provider.
+3. Calls `SupportedPluginManager.deactivateAllPlugins()` - clears the activated adapters list.
+4. Calls `EconomyUtils.reset()` - nulls the cached `Economy` provider.
 5. Calls `StatsManager.shutdown()` and `metrics.shutdown()` (the bStats submitter would otherwise keep running).
 
 `reload()` does the same for stats/bStats: it shuts down the old `StatsManager` **and** the old `BStatsMetrics`
@@ -159,7 +159,7 @@ in-memory read path; `StatsDatabase` is the SQLite store, written through a sing
   `StatsDatabase(File)`/`(String)` constructors remain for tests.
 - **Boot**: `StatsManager.init` loads aggregates on the DB writer thread, then applies them to the cache and registers
   `StatsListener` through `SchedulerUtils.runGlobal` (global region thread on Folia, main thread on Spigot). Never use
-  `Bukkit.getScheduler()` here — it throws `UnsupportedOperationException` on Folia. Failures in the callback are logged
+  `Bukkit.getScheduler()` here - it throws `UnsupportedOperationException` on Folia. Failures in the callback are logged
   at SEVERE, not swallowed. The callback is skipped if the manager was shut down/replaced (reload) in the meantime.
 - **Thread safety**: `StatsCache` totals are `LongAdder`/`DoubleAdder`; maps are `ConcurrentHashMap` updated with atomic
   `merge`. `record()` is safe from any region thread; readers (PAPI, bStats, GUI) may be async. `initialize()` is

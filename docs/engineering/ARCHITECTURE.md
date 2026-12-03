@@ -32,7 +32,7 @@ core/        v1_18_R1/   v1_20_R4/  v1_21_R1/  v1_21_R4/  v1_21_R5/
 
 The `core/` module is a regular Maven dependency of every `v*` module. It provides the `NMS` interface, `NMSMapper`, and
 all plugin logic. Each `v*` module provides one `NMS_v*_R*.java` class and a `plugins/` package of third-party adapters.
-The `dist/` module has no source of its own — it exists solely to shade all modules into a single fat JAR.
+The `dist/` module has no source of its own - it exists solely to shade all modules into a single fat JAR.
 
 ## NMS abstraction layer
 
@@ -84,11 +84,11 @@ need to vary behaviour by MC version without adding another NMS module.
 
 | NMS Module | Minecraft Versions                                 | Java |
 |------------|----------------------------------------------------|------|
-| `v1_18_R1` | 1.18, 1.18.1, 1.18.2, 1.19 – 1.19.4, 1.20 – 1.20.4 | 17   |
+| `v1_18_R1` | 1.18, 1.18.1, 1.18.2, 1.19 - 1.19.4, 1.20 - 1.20.4 | 17   |
 | `v1_20_R4` | 1.20.5, 1.20.6                                     | 21   |
 | `v1_21_R1` | 1.21, 1.21.1, 1.21.2, 1.21.3, 1.21.4               | 21   |
 | `v1_21_R4` | 1.21.5, 1.21.6, 1.21.7                             | 21   |
-| `v1_21_R5` | 1.21.8 – 1.21.11+, 26.x.x, **LATEST**              | 21   |
+| `v1_21_R5` | 1.21.8 - 1.21.11+, 26.x.x, **LATEST**              | 21   |
 
 **LATEST fallback:** Any version not matched by a named entry is detected by the `init()` fallback logic. If the MC
 minor version is >= 21, or the major version is >= 2, `LATEST` is returned. `LATEST` maps to `v1_21_R5`, so future patch
@@ -97,9 +97,9 @@ releases and the new 26.x.x numbering scheme work out of the box without a code 
 **`INCOMPATIBLE`:** Returned for versions below 1.18. `NMSMapper.setup()` returns `null` when the nmsVersion field is
 `null` (as it is for `INCOMPATIBLE`), and the plugin disables itself.
 
-## Disenchanting — end-to-end flow
+## Disenchanting - end-to-end flow
 
-### Phase 1: Preview (`PrepareAnvilEvent` → `DisenchantEvent`)
+### Phase 1: Preview (`PrepareAnvilEvent` -> `DisenchantEvent`)
 
 1. `DisenchantListener` (an `EventExecutor`) receives `PrepareAnvilEvent` at the configured priority.
 2. `DisenchantEvent.onEvent` delegates to the private `handler` method.
@@ -107,7 +107,7 @@ releases and the new 26.x.x numbering scheme work out of the box without a code 
 4. `AnvilEventGuards.collectEnchantments` inspects slot 0 (the item) and slot 1 (the book). It calls
    `EventUtils.Disenchantment.getDisenchantedEnchantments` to determine which enchantments are eligible, filtering by
    disabled-enchantments config and per-world rules.
-5. If the enchantment list is empty, the handler exits — no result is set, allowing vanilla behaviour.
+5. If the enchantment list is empty, the handler exits - no result is set, allowing vanilla behaviour.
 6. A permission check runs (`disenchantment.anvil.disenchant`).
 7. A new `ENCHANTED_BOOK` `ItemStack` is constructed and each eligible `IPluginEnchantment` is applied to it via
    `addToBook(book)`.
@@ -116,7 +116,7 @@ releases and the new 26.x.x numbering scheme work out of the box without a code 
    `base + sum(level_n * multiply * position_multiplier)`) and writes it to the anvil via `nms.setAnvilRepairCost`.
 10. If economy is configured and enabled, an action bar message shows the money cost.
 
-### Phase 2: Execution (`InventoryClickEvent` → `DisenchantClickEvent`)
+### Phase 2: Execution (`InventoryClickEvent` -> `DisenchantClickEvent`)
 
 1. `DisenchantClickListener` receives `InventoryClickEvent` at the configured priority.
 2. Guards check: same enabled/world guards, then `AnvilEventGuards.isAnvilResultSlotClick` verifies the click is on slot
@@ -138,7 +138,7 @@ releases and the new 26.x.x numbering scheme work out of the box without a code 
 13. A `PostDisenchantEvent` is fired with the resulting book and modified source item.
 14. If the anvil sound is enabled, `Sound.BLOCK_ANVIL_USE` is played.
 
-## Shattering — end-to-end flow
+## Shattering - end-to-end flow
 
 Shattering follows the same two-phase pattern via `ShatterListener` / `ShatterEvent` (PrepareAnvilEvent) and
 `ShatterClickListener` / `ShatterClickEvent` (InventoryClickEvent).
@@ -216,7 +216,7 @@ getServer().getPluginManager().registerEvents(new Listener() {
 }, plugin);
 ```
 
-**Why:** VaultUnlocked registers its vault2→vault1 bridge service *after* all plugins have finished `onEnable()`, as
+**Why:** VaultUnlocked registers its vault2->vault1 bridge service *after* all plugins have finished `onEnable()`, as
 part of the server's Done startup phase. Hooking Vault in `onEnable()` (or even on a one-tick delay) would find no
 economy service registered yet. `ServerLoadEvent` fires once after the server is fully done loading, by which point
 VaultUnlocked's bridge is present.
@@ -268,9 +268,9 @@ match. Only activated adapters are consulted at runtime.
 | EcoEnchants          | yes      | yes      | yes      | yes      | yes      |
 | EnchantsSquared      | yes      | yes      | yes      | yes      | yes      |
 | UberEnchant          | yes      | yes      | yes      | yes      | yes      |
-| ExcellentEnchants    | —        | —        | yes      | yes      | yes      |
-| Vane                 | —        | —        | yes      | yes      | yes      |
-| Zenchantments        | —        | —        | yes      | yes      | yes      |
+| ExcellentEnchants    | - | - | yes      | yes      | yes      |
+| Vane                 | - | - | yes      | yes      | yes      |
+| Zenchantments        | - | - | yes      | yes      | yes      |
 
 Third-party JARs are stored in each module's `libs/` directory and declared as `system`-scope Maven dependencies so they
 are on the compile classpath without being published to Maven Central.

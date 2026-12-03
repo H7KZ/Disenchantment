@@ -9,14 +9,14 @@ API consists of four Bukkit events and a PlaceholderAPI expansion.
 
 | Document                           | Description                                                                                                                                                                  |
 |------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [EVENTS.md](EVENTS.md)             | Full reference for `PreDisenchantEvent`, `PostDisenchantEvent`, `PreShatterEvent`, and `PostShatterEvent` — including all methods, cancellation behaviour, and code examples |
+| [EVENTS.md](EVENTS.md)             | Full reference for `PreDisenchantEvent`, `PostDisenchantEvent`, `PreShatterEvent`, and `PostShatterEvent` - including all methods, cancellation behaviour, and code examples |
 | [PLACEHOLDERS.md](PLACEHOLDERS.md) | PlaceholderAPI placeholders registered under the `%disenchantment_*%` identifier                                                                                             |
 
 ## Adding the Dependency
 
 Disenchantment is not published to Maven Central. Download the JAR
 from [GitHub Releases](https://github.com/H7KZ/Disenchantment/releases) and add it as a local or system-scoped
-dependency. It must be declared as a `compileOnly`/`provided` dependency — the plugin ships as a full JAR on the server;
+dependency. It must be declared as a `compileOnly`/`provided` dependency - the plugin ships as a full JAR on the server;
 your plugin must not shade it.
 
 ### Maven
@@ -78,7 +78,7 @@ Register the listener in your plugin's `onEnable`:
 getServer().getPluginManager().registerEvents(new MyListener(), this);
 ```
 
-No special setup is required — events fire automatically whenever a player uses the anvil mechanic.
+No special setup is required - events fire automatically whenever a player uses the anvil mechanic.
 
 ## API Stability
 

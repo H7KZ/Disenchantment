@@ -125,7 +125,7 @@ Clears `activatedPlugins`. Called during `disable()`.
 - Then, for each activated adapter (`SupportedPluginManager.getAllActivatedPlugins()`), the plugin-specific collector
   overlays the adapter's own enchantments.
 
-The vanilla collector runs unconditionally — even when adapters are active — because a namespace-scoped adapter (e.g.
+The vanilla collector runs unconditionally - even when adapters are active - because a namespace-scoped adapter (e.g.
 Vane) reports only its own enchantments and returns an empty list for a normal item's `minecraft:*` enchantments. Gating
 the vanilla collector on "no adapters active" dropped those enchantments entirely whenever such an adapter was present,
 leaving the anvil output empty (issue #73).
@@ -136,7 +136,7 @@ adapter claims. This prevents double-charging when both a vanilla wrapper and a 
 
 The click-side removal paths (`DisenchantClickEvent`, `ShatterClickEvent`) mirror this: they always strip the result
 book's vanilla stored enchantments from the source item **and** let each active adapter strip its own keys, so a
-namespace-scoped adapter no longer leaves vanilla enchantments on the source (an item dupe — issue #73).
+namespace-scoped adapter no longer leaves vanilla enchantments on the source (an item dupe - issue #73).
 
 ---
 
@@ -201,7 +201,7 @@ These are declared as `system`-scope Maven dependencies in the module's `pom.xml
 </dependency>
 ```
 
-System-scope dependencies are included at compile time but **not** bundled in the output JAR — they are only present on
+System-scope dependencies are included at compile time but **not** bundled in the output JAR - they are only present on
 the server as separate plugins.
 
 ---
@@ -265,7 +265,7 @@ formatting plugins).
    add(new plugins.MyPlugin_v1_21_R1());
    ```
 
-5. If you need to support all NMS modules, repeat steps 1–4 for each module. The adapter class can often be identical;
+5. If you need to support all NMS modules, repeat steps 1-4 for each module. The adapter class can often be identical;
    only the JAR reference and class name suffix change.
 
 6. If the plugin needs special handling around the `EnchantsSquared` 1-tick slot-replacement timing issue, it will be

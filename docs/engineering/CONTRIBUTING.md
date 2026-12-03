@@ -2,7 +2,7 @@
 
 # Contributing to Disenchantment
 
-Thank you for contributing. This document covers the developer-side details — code style, PR process, testing
+Thank you for contributing. This document covers the developer-side details - code style, PR process, testing
 expectations, and how to add new plugin adapters. For environment setup see [SETUP.md](SETUP.md). For a codebase
 overview see [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -10,14 +10,14 @@ overview see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 Before opening a new issue, search [existing issues](https://github.com/H7KZ/Disenchantment/issues) to avoid duplicates.
 
-- **Bug reports** — Use the [Bug Report](https://github.com/H7KZ/Disenchantment/issues/new?template=bug_report.md)
+- **Bug reports** - Use the [Bug Report](https://github.com/H7KZ/Disenchantment/issues/new?template=bug_report.md)
   template. Include: server software and version, Java version, Disenchantment version, full list of other installed
   plugins, and the exact steps to reproduce. Attach any relevant console output and, if applicable, enable
   `logging.level: DEBUG` in `config.yml` before reproducing to get the full operation trace.
-- **Feature requests** — Use
+- **Feature requests** - Use
   the [Feature Request](https://github.com/H7KZ/Disenchantment/issues/new?template=feature_request.md) template.
   Describe the use case, not just the feature.
-- **New Minecraft version support** — Open an issue if you notice a new MC version has been released and Disenchantment
+- **New Minecraft version support** - Open an issue if you notice a new MC version has been released and Disenchantment
   does not yet support it. The process is documented in detail in [ADDING_NEW_VERSION.md](ADDING_NEW_VERSION.md).
 
 ## Development setup
@@ -27,19 +27,19 @@ See [SETUP.md](SETUP.md) for the full setup walkthrough. Summary:
 1. Install JDK 21+ and Apache Maven.
 2. Run Spigot BuildTools for all five required versions (`1.18`, `1.20.5`, `1.21`, `1.21.5`, `1.21.8`).
 3. `git clone https://github.com/H7KZ/Disenchantment.git && cd Disenchantment`
-4. `mvn clean package` — output is `target/Disenchantment-<version>.jar`.
+4. `mvn clean package` - output is `target/Disenchantment-<version>.jar`.
 
 ## Project structure
 
 | Module      | Artifact ID               | Purpose                                                                     |
 |-------------|---------------------------|-----------------------------------------------------------------------------|
 | `core/`     | `disenchantment-core`     | Main plugin class, config, commands, events, listeners, GUIs, NMS interface |
-| `v1_18_R1/` | `disenchantment-v1_18_R1` | NMS for 1.18 – 1.20.4 (uses NBT package for repair cost)                    |
-| `v1_20_R4/` | `disenchantment-v1_20_R4` | NMS for 1.20.5 – 1.20.6 (uses NBT package for repair cost)                  |
-| `v1_21_R1/` | `disenchantment-v1_21_R1` | NMS for 1.21 – 1.21.4 (Bukkit API, no NBT)                                  |
-| `v1_21_R4/` | `disenchantment-v1_21_R4` | NMS for 1.21.5 – 1.21.7                                                     |
-| `v1_21_R5/` | `disenchantment-v1_21_R5` | NMS for 1.21.8 – 1.21.11+, 26.x.x (LATEST fallback)                         |
-| `dist/`     | `disenchantment-dist`     | Shading module — assembles the final plugin JAR                             |
+| `v1_18_R1/` | `disenchantment-v1_18_R1` | NMS for 1.18 - 1.20.4 (uses NBT package for repair cost)                    |
+| `v1_20_R4/` | `disenchantment-v1_20_R4` | NMS for 1.20.5 - 1.20.6 (uses NBT package for repair cost)                  |
+| `v1_21_R1/` | `disenchantment-v1_21_R1` | NMS for 1.21 - 1.21.4 (Bukkit API, no NBT)                                  |
+| `v1_21_R4/` | `disenchantment-v1_21_R4` | NMS for 1.21.5 - 1.21.7                                                     |
+| `v1_21_R5/` | `disenchantment-v1_21_R5` | NMS for 1.21.8 - 1.21.11+, 26.x.x (LATEST fallback)                         |
+| `dist/`     | `disenchantment-dist`     | Shading module - assembles the final plugin JAR                             |
 
 ## Code style
 
@@ -47,7 +47,7 @@ Match the existing formatting throughout. The rules:
 
 - **Indentation:** tabs (not spaces).
 - **Braces:** opening brace on the same line as the statement (`if (x) {`, not on a new line).
-- **Static imports:** use static imports for the five global statics — `Disenchantment.plugin`, `Disenchantment.nms`,
+- **Static imports:** use static imports for the five global statics - `Disenchantment.plugin`, `Disenchantment.nms`,
   `Disenchantment.config`, `Disenchantment.localeConfig`, `Disenchantment.logger`.
 - **Listener pattern:** use `EventExecutor` with configurable `EventPriority` (see the existing `DisenchantListener` as
   the template). Do not use `@EventHandler` for the anvil event listeners.
@@ -68,7 +68,7 @@ Match the existing formatting throughout. The rules:
    covered by the affected module.
 5. Open a pull request against `master` with a clear description of what was changed and why. Reference any related
    issue numbers.
-6. Keep PRs focused — one concern per PR is easier to review and merge.
+6. Keep PRs focused - one concern per PR is easier to review and merge.
 
 There is no formal review SLA but smaller, well-tested PRs merge faster.
 
@@ -220,7 +220,7 @@ Bukkit-plugin project: the step reads the game version ids from `https://dev.buk
 fails naming any `GAME_VERSIONS` entry it cannot resolve, and fails the job when the upload is refused. Files appear on the
 CurseForge page after CurseForge's moderation.
 
-Manual runs (Actions → Release → Run workflow, from `master`; `tag` with its leading `v`):
+Manual runs (Actions -> Release -> Run workflow, from `master`; `tag` with its leading `v`):
 - `curseforge-dry-run`: resolve and print the CurseForge ids and the upload metadata, upload nothing. Use it after changing
   `GAME_VERSIONS`.
 - `curseforge-only`: upload an already released tag to CurseForge only (the GitHub Release and Modrinth are left alone). 6.6.1 was

@@ -121,7 +121,7 @@ enchantment off a multi-enchantment book onto a blank book. Cancelling this even
 |----------------------------|--------------------------------|-----------------------------------------------------|
 | `Player`                   | `getPlayer()`                  | The player who triggered the shatter                |
 | `ItemStack`                | `getSourceItem()`              | The enchanted book placed in the anvil's first slot |
-| `List<IPluginEnchantment>` | `getEnchantments()`            | The enchantments being split off onto the result book — the randomly chosen subset, **not** every enchantment on the source book (plus any `delete`-state enchantments that will be destroyed on the source; remove one from the list to veto its deletion) |
+| `List<IPluginEnchantment>` | `getEnchantments()`            | The enchantments being split off onto the result book - the randomly chosen subset, **not** every enchantment on the source book (plus any `delete`-state enchantments that will be destroyed on the source; remove one from the list to veto its deletion) |
 | `boolean`                  | `isCancelled()`                | Whether the event has been cancelled                |
 | `void`                     | `setCancelled(boolean cancel)` | Cancel or un-cancel the event                       |
 

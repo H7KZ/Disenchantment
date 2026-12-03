@@ -13,7 +13,7 @@ The plugin uses a single root command `disenchantment` (with alias `de`) that ro
 
 ### `CommandRegister`
 
-`commands/CommandRegister.java` — implements `CommandExecutor`.
+`commands/CommandRegister.java` - implements `CommandExecutor`.
 
 Holds a static `Map<String, CommandBuilder> commands` populated in a static initializer with all subcommands. When
 Bukkit calls `onCommand()`, the register:
@@ -50,7 +50,7 @@ Registered subcommands (as of current source):
 
 ### `CommandBuilder`
 
-`commands/CommandBuilder.java` — a Java `record`.
+`commands/CommandBuilder.java` - a Java `record`.
 
 ```java
 public record CommandBuilder(
@@ -65,22 +65,22 @@ public record CommandBuilder(
 
 Fields:
 
-- `name` — the subcommand key used in the `CommandRegister` map.
-- `permission` — the `PermissionGroupType` checked before execution. If the sender lacks it, they receive
+- `name` - the subcommand key used in the `CommandRegister` map.
+- `permission` - the `PermissionGroupType` checked before execution. If the sender lacks it, they receive
   `I18n.Messages.requiresPermission()`.
-- `args` — valid second arguments (e.g. `["enable", "disable"]`). Used for validation when `requireArgs = true`.
-- `requireArgs` — if `true`, the second argument must be one of `args`; otherwise `args` is informational only (for tab
+- `args` - valid second arguments (e.g. `["enable", "disable"]`). Used for validation when `requireArgs = true`.
+- `requireArgs` - if `true`, the second argument must be one of `args`; otherwise `args` is informational only (for tab
   completion).
-- `executor` — lambda implementing `ICommandExecutor.execute(CommandSender, String[])`.
-- `completer` — lambda implementing `ICommandCompleter.onTabComplete(CommandSender, String[])`.
+- `executor` - lambda implementing `ICommandExecutor.execute(CommandSender, String[])`.
+- `completer` - lambda implementing `ICommandCompleter.onTabComplete(CommandSender, String[])`.
 
 `execute(CommandSender sender, String[] args)` logic:
 
-1. Checks `permission.hasPermission(sender, false)` — on denial sends one prefixed `requiresPermission()` message and
+1. Checks `permission.hasPermission(sender, false)` - on denial sends one prefixed `requiresPermission()` message and
    returns. (The `feedback=false` overload avoids a duplicate unprefixed message.)
 2. If `this.args` is empty or `requireArgs` is false, calls `executor.execute(sender, args)`.
 3. If `requireArgs` and `args.length < 2` (no argument given, e.g. `/disenchantment maintenance`), sends
-   `invalidArgument()` followed by the accepted values (`[on/off]`) and returns — it never reads `args[1]` out of bounds.
+   `invalidArgument()` followed by the accepted values (`[on/off]`) and returns - it never reads `args[1]` out of bounds.
 4. Otherwise validates that `args[1]` matches one of `this.args`. Sends `invalidArgument()` if not.
 5. Always returns `true`.
 
@@ -88,7 +88,7 @@ Fields:
 
 ### `CommandCompleter`
 
-`commands/CommandCompleter.java` — implements `TabCompleter`.
+`commands/CommandCompleter.java` - implements `TabCompleter`.
 
 Looks up the entered subcommand in `CommandRegister.commands`, then calls `command.onTabComplete(sender, args)` on it.
 Returns subcommand name suggestions when `args.length == 1`, delegating to each `CommandBuilder`'s completer for deeper
@@ -103,8 +103,8 @@ message is sent while merely completing.
 `Double.parseDouble` accepts `"NaN"` and `"Infinity"`, which would be written straight to `config.yml`. Commands that
 take a decimal therefore go through:
 
-- `InputUtils.parseFinite(String)` → `Double` or `null` (unparseable / `NaN` / `±Infinity`).
-- `InputUtils.parseOrReport(sender, raw, nonNegative)` → parses and, on failure, sends `specifyValidDouble()` (not a
+- `InputUtils.parseFinite(String)` -> `Double` or `null` (unparseable / `NaN` / `±Infinity`).
+- `InputUtils.parseOrReport(sender, raw, nonNegative)` -> parses and, on failure, sends `specifyValidDouble()` (not a
   finite number) or `specifyNonNegativeDouble()` (negative where `nonNegative` is true) and returns `null`.
 
 Used by the `base`/`multiply` (repair), `cost` (economy), `volume`/`pitch` (sound) settings with `nonNegative = true`.

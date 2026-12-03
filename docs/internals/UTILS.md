@@ -58,7 +58,7 @@ Total cost for all enchantments:
     - If an override exists: `totalCost += overrides.get(key)`. **Does not advance multiplier.**
     - Otherwise: `totalCost += level * currentMultiplier`. Then `multiplier += baseMultiplier` (accumulating
       multiplier).
-6. Applies `max-cost` and the player cost multiplier, then **clamps the result to `>= 0`** — a negative `base`,
+6. Applies `max-cost` and the player cost multiplier, then **clamps the result to `>= 0`** - a negative `base`,
    `multiply`, override or multiplier can never pay the player levels. `economyCostForEnchantments` clamps likewise.
 7. Returns `(int) Math.round(totalCost)`.
 
@@ -66,8 +66,8 @@ Total cost for all enchantments:
 
 - Sorted: [Sharpness V (5), Looting III (3)]
 - Start: totalCost=1 (base), multiplier=1
-- Sharpness V: totalCost += 5 * 1 = 5 → totalCost=6, multiplier=2
-- Looting III: totalCost += 3 * 2 = 6 → totalCost=12
+- Sharpness V: totalCost += 5 * 1 = 5 -> totalCost=6, multiplier=2
+- Looting III: totalCost += 3 * 2 = 6 -> totalCost=12
 - Result: 12 XP levels
 
 ---
@@ -202,15 +202,15 @@ Vanilla overload (no plugin). Validates:
 
 - Both items non-null and non-air.
 - First item is NOT an enchanted book (disenchanting a book onto a book is not allowed).
-- Second item IS a plain `BOOK` — `EventUtils.isBlankBook`: a book with a display name, lore, custom model data or any
+- Second item IS a plain `BOOK` - `EventUtils.isBlankBook`: a book with a display name, lore, custom model data or any
   persistent-data key (another plugin's special book) is rejected.
 - First item's material is not in the disabled materials list.
 - Second item has no enchantments (must be blank).
 - No enchantment on the first item has state `DISABLE` (if any do, the entire operation is blocked).
 
 Then applies enchantment state filtering: removes enchantments with state `KEEP` from the result. If `withDelete=true`
-(PrepareAnvil — show what will happen), also removes `DELETE` state enchantments from the result set (they will be
-removed from the source item but not placed on the book). If `withDelete=false` (InventoryClick — execution), DELETE
+(PrepareAnvil - show what will happen), also removes `DELETE` state enchantments from the result set (they will be
+removed from the source item but not placed on the book). If `withDelete=false` (InventoryClick - execution), DELETE
 enchantments remain in the result so they can be removed from the source.
 
 ```java
@@ -244,7 +244,7 @@ public static List<IPluginEnchantment> retainByKey(List<IPluginEnchantment> ench
 ```
 
 `findTransferredEnchantments` returns the entries of `collected` whose (namespace-normalized, lower-case) key is present
-on the result book — vanilla stored enchants plus every adapter's `getItemEnchantments(resultBook, world)`. It is the set
+on the result book - vanilla stored enchants plus every adapter's `getItemEnchantments(resultBook, world)`. It is the set
 the economy charge and the Prepare cost display agree on. `retainByKey` filters a list by another list's keys.
 
 ### `EventUtils.Shatterment`
@@ -337,7 +337,7 @@ are used.
 public static boolean isFolia()
 ```
 
-Returns `IS_FOLIA` — determined once at class load by `detectFolia()`, which requires both
+Returns `IS_FOLIA` - determined once at class load by `detectFolia()`, which requires both
 `Class.forName("io.papermc.paper.threadedregions.RegionizedServer")` and `Bukkit.getGlobalRegionScheduler()` to exist.
 This is the single shared Folia check for the plugin.
 
@@ -392,7 +392,7 @@ Cancels all tasks for the plugin. On Folia cancels both global and async schedul
 
 ## `ConfigUtils`
 
-See [CONFIG_SYSTEM.md](CONFIG_SYSTEM.md) — `setupConfig()` and `setupLocaleConfigs()`.
+See [CONFIG_SYSTEM.md](CONFIG_SYSTEM.md) - `setupConfig()` and `setupLocaleConfigs()`.
 
 ---
 

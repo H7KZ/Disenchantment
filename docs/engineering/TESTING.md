@@ -19,7 +19,7 @@ All unit tests live in:
 core/src/test/java/com/jankominek/disenchantment/
 ```
 
-There are no tests in the `v*` NMS modules — NMS behaviour is abstracted behind `MockNMS` so that all logic tests run
+There are no tests in the `v*` NMS modules - NMS behaviour is abstracted behind `MockNMS` so that all logic tests run
 against the `core/` module only.
 
 ## Running tests
@@ -98,15 +98,15 @@ Helper methods available in subclasses:
 ## MockNMS
 
 `MockNMS` (`core/src/test/java/.../nms/MockNMS.java`) is a test-only implementation of the `NMS` interface that uses
-only the Bukkit API — no NMS internals, no reflection:
+only the Bukkit API - no NMS internals, no reflection:
 
-- `canItemBeEnchanted` — returns `true` for any item that is not a book or air.
-- `getRegisteredEnchantments` — iterates `Registry.ENCHANTMENT`.
-- `getMaterials` — returns `Arrays.asList(Material.values())`.
-- `getSupportedPlugins` — returns the list of plugins explicitly added via `addSupportedPlugin(plugin)`.
-- `getRepairCost` / `setAnvilRepairCost` — delegates to `AnvilInventory.getRepairCost()` / `setRepairCost()`.
-- `setItemRepairCost` — no-op (no NBT in tests, intentional).
-- `setTexture` — returns the `HeadBuilder` unchanged.
+- `canItemBeEnchanted` - returns `true` for any item that is not a book or air.
+- `getRegisteredEnchantments` - iterates `Registry.ENCHANTMENT`.
+- `getMaterials` - returns `Arrays.asList(Material.values())`.
+- `getSupportedPlugins` - returns the list of plugins explicitly added via `addSupportedPlugin(plugin)`.
+- `getRepairCost` / `setAnvilRepairCost` - delegates to `AnvilInventory.getRepairCost()` / `setRepairCost()`.
+- `setItemRepairCost` - no-op (no NBT in tests, intentional).
+- `setTexture` - returns the `HeadBuilder` unchanged.
 
 ## MockPluginAdapter
 
@@ -144,7 +144,7 @@ Verifies `PrepareAnvilEvent` handling end-to-end:
 Verifies that activated third-party adapters are consulted during enchantment collection:
 
 - When a `MockPluginAdapter` is active and returns enchantments, those enchantments appear in the result.
-- Vanilla enchantments are always collected — adapter active or not. A namespace-scoped adapter (e.g. Vane) that
+- Vanilla enchantments are always collected - adapter active or not. A namespace-scoped adapter (e.g. Vane) that
   reports no vanilla enchantments must not suppress the item's own `minecraft:*` enchantments (issue #73).
 
 ### `EventUtilsDisenchantTest` / `EventUtilsShatterTest`

@@ -50,5 +50,5 @@ value: "Disenchanting is available!"
 ## Expansion Details
 
 The expansion is registered with the identifier `disenchantment` and persists across PlaceholderAPI reloads (
-`persist: true`). Placeholder lookups are not player-specific — the same value is returned for all players and for
+`persist: true`). Placeholder lookups are not player-specific - the same value is returned for all players and for
 offline players alike, since these reflect global plugin state rather than per-player data.

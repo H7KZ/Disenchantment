@@ -13,16 +13,16 @@ codebase overview.
 | [JDK](https://adoptium.net/)                                   | 21+     | JDK 21 is required; Java 17 source compatibility is set by the parent POM for `core/` and `v1_18_R1/`, but the toolchain must be 21 |
 | [Apache Maven](https://maven.apache.org/download.cgi)          | 3.8+    | Must be on `PATH`                                                                                                                   |
 | [Spigot BuildTools](https://www.spigotmc.org/wiki/buildtools/) | latest  | Used once to install NMS JARs into your local Maven repository                                                                      |
-| Git                                                            | any     | —                                                                                                                                   |
+| Git                                                            | any     | - |
 
-## Step 1 — Clone the repository
+## Step 1 - Clone the repository
 
 ```bash
 git clone https://github.com/H7KZ/Disenchantment.git
 cd Disenchantment
 ```
 
-## Step 2 — Install Spigot NMS artifacts via BuildTools
+## Step 2 - Install Spigot NMS artifacts via BuildTools
 
 Disenchantment compiles against Spigot's internals (`remapped-mojang` classifier). These JARs are not on Maven Central;
 you must install them locally using BuildTools.
@@ -45,7 +45,7 @@ minutes per version on first run (BuildTools compiles Spigot from source).
 > **Note:** Versions 1.21.8, 1.21.9, 1.21.10, and 1.21.11 all share the `v1_21_R5` module, so installing 1.21.8 is
 > sufficient for that entire range.
 
-## Step 3 — Build the plugin
+## Step 3 - Build the plugin
 
 ```bash
 mvn clean package
@@ -66,14 +66,14 @@ To run the unit tests only:
 mvn test
 ```
 
-## Step 4 — IDE setup
+## Step 4 - IDE setup
 
 **IntelliJ IDEA** is the recommended IDE. Open the project as a Maven project:
 
-1. `File → Open` and select the root `pom.xml`.
+1. `File > Open` and select the root `pom.xml`.
 2. IntelliJ will detect the multi-module structure automatically and import all modules.
-3. Set the Project SDK to JDK 21 (`File → Project Structure → Project → SDK`).
-4. Maven tool window (`View → Tool Windows → Maven`) — run `Reload All Maven Projects` if any modules show errors after
+3. Set the Project SDK to JDK 21 (`File > Project Structure > Project > SDK`).
+4. Maven tool window (`View > Tool Windows > Maven`) - run `Reload All Maven Projects` if any modules show errors after
    the first import.
 
 **Module compiler settings:** The parent POM sets source/target to Java 17 globally. The `v1_21_R1`, `v1_21_R4`, and
@@ -84,7 +84,7 @@ automatically.
 verify that BuildTools has installed all five versions (Step 2). The JARs must be in `~/.m2` before IntelliJ can resolve
 them.
 
-## Step 5 — Set up a local test server
+## Step 5 - Set up a local test server
 
 1. Download a Paper or Spigot JAR for the Minecraft version you are
    testing. [PaperMC downloads](https://papermc.io/downloads) or [SpigotMC](https://www.spigotmc.org/).
@@ -101,14 +101,14 @@ java -Xmx2G -jar paper-<version>.jar --nogui
    use a hot-reload plugin for quicker iteration).
 
 **Testing multiple MC versions:** Maintain separate server directories per version. The same plugin JAR works across all
-supported versions — NMS is loaded at runtime based on the detected server version.
+supported versions - NMS is loaded at runtime based on the detected server version.
 
 ## Common setup errors
 
 ### `Could not find artifact org.spigotmc:spigot:jar:remapped-mojang:1.21.8-R0.1-SNAPSHOT`
 
 BuildTools has not been run for that version. Run `java -jar BuildTools.jar --rev <version>` from a BuildTools
-directory. Make sure BuildTools completes without error (watch for Java version mismatches — BuildTools itself requires
+directory. Make sure BuildTools completes without error (watch for Java version mismatches - BuildTools itself requires
 JDK 21 for 1.21.x builds).
 
 ### `BUILD FAILURE: Source option 17 is no longer supported`

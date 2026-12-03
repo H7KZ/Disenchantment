@@ -15,7 +15,7 @@ internals are close enough to an existing NMS module.
 
 - The new version is a minor patch of the same major release (e.g. 1.21.12 after 1.21.11).
 - The NMS API for anvil operations, enchantment registry, and repair cost has not changed.
-- The new version is >= 1.21 and no breaking API changes have been announced — the LATEST fallback already handles it
+- The new version is >= 1.21 and no breaking API changes have been announced - the LATEST fallback already handles it
   until you add the explicit enum entry.
 
 **Create a new module** when:
@@ -34,7 +34,7 @@ whether a new module is needed.
 
 This is the most common case for patch releases.
 
-### Step 1 — Install the Spigot NMS artifact
+### Step 1 - Install the Spigot NMS artifact
 
 Run BuildTools for the new version to install the JAR into your local Maven repository:
 
@@ -46,7 +46,7 @@ java -jar BuildTools.jar --rev <new-version>
 This is required even if the existing NMS module will be reused, because `mvn clean package` may attempt to resolve the
 new version's JAR for verification.
 
-### Step 2 — Add an entry to MinecraftVersion.java
+### Step 2 - Add an entry to MinecraftVersion.java
 
 Open `core/src/main/java/com/jankominek/disenchantment/nms/MinecraftVersion.java`.
 
@@ -60,15 +60,15 @@ The enum entry constructor signature is:
 ENUM_CONSTANT((byte) ordinal, "underlined_version", "dotted.version", "nmsModule"),
 ```
 
-- `ordinal` — a unique byte used for version comparison. Assign the next integer after the current highest-ordinal entry
+- `ordinal` - a unique byte used for version comparison. Assign the next integer after the current highest-ordinal entry
   in that module's block. For example, if `MINECRAFT_1_21_11` has ordinal `25`, the new entry gets `(byte) 26` (but
   check that `26` is not already used by a 26.x.x entry further up the file).
-- `underlined_version` — the version string with underscores: `"1_21_12"`.
-- `dotted_version` — the version string with dots: `"1.21.12"`. This is what gets matched against the server version
+- `underlined_version` - the version string with underscores: `"1_21_12"`.
+- `dotted_version` - the version string with dots: `"1.21.12"`. This is what gets matched against the server version
   string.
-- `nmsModule` — the NMS module string: `"v1_21_R5"` (or whichever module handles this version).
+- `nmsModule` - the NMS module string: `"v1_21_R5"` (or whichever module handles this version).
 
-**Example** — adding 1.21.12 as a `v1_21_R5` version:
+**Example** - adding 1.21.12 as a `v1_21_R5` version:
 
 ```java
 // In the // 1_21_R5 section, above MINECRAFT_1_21_11:
@@ -78,7 +78,7 @@ MINECRAFT_1_21_10((byte) 25, "1_21_10", "1.21.10", "v1_21_R5"),
 // ...
 ```
 
-Wait — ordinal `26` is already used by `MINECRAFT_26_1`. Check the file carefully. The byte ordinal just needs to be
+Wait - ordinal `26` is already used by `MINECRAFT_26_1`. Check the file carefully. The byte ordinal just needs to be
 unique across all entries; you can use any unused byte value. The convention is to assign ordinals sequentially within a
 version family.
 
@@ -93,7 +93,7 @@ That is all that is required for Case A. Rebuild and test.
 
 Follow all the steps below when the new version requires a new NMS implementation.
 
-### Step 1 — Install the Spigot NMS artifact
+### Step 1 - Install the Spigot NMS artifact
 
 ```bash
 java -jar BuildTools.jar --rev <new-version>
@@ -101,7 +101,7 @@ java -jar BuildTools.jar --rev <new-version>
 
 This installs `org.spigotmc:spigot:<new-version>-R0.1-SNAPSHOT:remapped-mojang` into `~/.m2`.
 
-### Step 2 — Create the module directory structure
+### Step 2 - Create the module directory structure
 
 ```
 v{X}_{Y}_R{Z}/
@@ -128,7 +128,7 @@ v{X}_{Y}_R{Z}/
                 └── Zenchantments_v{X}_{Y}_R{Z}.java
 ```
 
-### Step 3 — Create the module pom.xml
+### Step 3 - Create the module pom.xml
 
 Copy the closest existing module's `pom.xml` as a starting point. At minimum change:
 
@@ -155,12 +155,12 @@ Copy the closest existing module's `pom.xml` as a starting point. At minimum cha
 If the new module requires Java 21 (all modules except `v1_18_R1` do), ensure the compiler plugin is set to
 `<source>21</source> <target>21</target>`. Copy the `<build>` section from `v1_21_R5/pom.xml`.
 
-### Step 4 — Implement NMS_v{X}_{Y}_R{Z}.java
+### Step 4 - Implement NMS_v{X}_{Y}_R{Z}.java
 
 Create the NMS implementation class. Use the closest existing implementation as a template. The class must:
 
 - Be in package `com.jankominek.disenchantment.nms`.
-- Be named exactly `NMS_v{X}_{Y}_R{Z}` — `NMSMapper` resolves it by this naming convention.
+- Be named exactly `NMS_v{X}_{Y}_R{Z}` - `NMSMapper` resolves it by this naming convention.
 - Implement the `NMS` interface from `core/`.
 
 Skeleton:
@@ -261,22 +261,22 @@ public class NMS_v{X}_{Y}_R{Z} implements NMS {
 `Repairable` meta API was not reliable in those versions. Modules `v1_21_R1` and later use `Repairable` directly and do
 not have an `nbt/` package.
 
-### Step 5 — Create plugin adapters
+### Step 5 - Create plugin adapters
 
 Copy the adapter classes from the closest existing module into the new module's `plugins/` package. Rename each class to
-`<PluginName>_v{X}_{Y}_R{Z}`. Test compilation — if the adapter API from a third-party plugin has changed, update the
+`<PluginName>_v{X}_{Y}_R{Z}`. Test compilation - if the adapter API from a third-party plugin has changed, update the
 method calls accordingly.
 
 Copy the latest third-party JARs into the new module's `libs/` directory and update the `systemPath` references in
 `pom.xml`.
 
-### Step 6 — Add the MinecraftVersion enum entry
+### Step 6 - Add the MinecraftVersion enum entry
 
 Follow the same instructions as Case A, Step 2. Map the new version to the new NMS module string.
 
-### Step 7 — Register the module in the build
+### Step 7 - Register the module in the build
 
-**Root pom.xml** — add the new module to `<modules>`:
+**Root pom.xml** - add the new module to `<modules>`:
 
 ```xml
 <modules>
@@ -291,7 +291,7 @@ Follow the same instructions as Case A, Step 2. Map the new version to the new N
 </modules>
 ```
 
-**dist/pom.xml** — add a dependency so the shading module includes the new module's classes:
+**dist/pom.xml** - add a dependency so the shading module includes the new module's classes:
 
 ```xml
 <dependency>
@@ -301,7 +301,7 @@ Follow the same instructions as Case A, Step 2. Map the new version to the new N
 </dependency>
 ```
 
-### Step 8 — Update the LATEST fallback if needed
+### Step 8 - Update the LATEST fallback if needed
 
 If the new module should become the fallback for all unknown future versions, update `MinecraftVersion.java`:
 
@@ -313,7 +313,7 @@ The LATEST fallback is used by the detection logic when the server version is >=
 not match any named entry. Only change LATEST to a newer module when that module is stable and intended to handle
 unknown future versions.
 
-### Step 9 — Build and test
+### Step 9 - Build and test
 
 ```bash
 mvn clean package
@@ -322,9 +322,9 @@ mvn clean package
 Copy `target/Disenchantment-<version>.jar` to a test server running the new Minecraft version and verify:
 
 1. The startup log shows the correct NMS module: `[Disenchantment] NMS module: NMS_v{X}_{Y}_R{Z}`.
-2. Disenchanting works — place an enchanted item and a book in an anvil; verify the enchanted book result and correct XP
+2. Disenchanting works - place an enchanted item and a book in an anvil; verify the enchanted book result and correct XP
    cost.
-3. Shattering works — place a multi-enchantment book and a blank book in an anvil; verify the split.
+3. Shattering works - place a multi-enchantment book and a blank book in an anvil; verify the split.
 4. If third-party enchantment plugins are available, test their enchantments are transferred correctly.
 
 ---
@@ -345,7 +345,7 @@ if (m.find()) {
 
 This means any version with a minor number >= 21 (or a major number >= 2, which covers the new 26.x.x scheme)
 automatically uses the LATEST module. This gives full backward compatibility for future patch releases without requiring
-a code change — you only need to add the explicit enum entry if you want accurate version reporting in the logs or need
+a code change - you only need to add the explicit enum entry if you want accurate version reporting in the logs or need
 to branch behaviour based on the exact version using `currentVersionOlderThan` / `currentVersionNewerThan`.
 
 For versions below 1.18, the fallback returns `INCOMPATIBLE`, which causes `NMSMapper.setup()` to return `null` and the

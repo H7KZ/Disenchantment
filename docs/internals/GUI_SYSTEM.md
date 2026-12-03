@@ -13,7 +13,7 @@ for items and inventories, a component model for layout, and screen classes that
 
 ### `ItemBuilder`
 
-`guis/ItemBuilder.java` — fluent builder for `ItemStack`.
+`guis/ItemBuilder.java` - fluent builder for `ItemStack`.
 
 ```java
 new ItemBuilder(Material.EMERALD)
@@ -46,7 +46,7 @@ Key methods:
 
 ### `GUIItem`
 
-`guis/GUIItem.java` — an item bound to a slot with a click handler.
+`guis/GUIItem.java` - an item bound to a slot with a click handler.
 
 ```java
 new GUIItem(slot, itemStack, event -> { /* handler */ });
@@ -74,7 +74,7 @@ Implemented as a lambda in each `GUIItem` constructor call.
 
 ### `InventoryBuilder`
 
-`guis/InventoryBuilder.java` — places `GUIItem` array into an `Inventory`.
+`guis/InventoryBuilder.java` - places `GUIItem` array into an `Inventory`.
 
 ```java
 InventoryBuilder.fillItems(inventory, items);
@@ -86,7 +86,7 @@ Iterates the `GUIItem[]` array and calls `inventory.setItem(item.getSlot(), item
 
 ### `GUIComponent`
 
-`guis/GUIComponent.java` — factory for `ItemStack` items used as navigation buttons in GUIs. Reads localized strings
+`guis/GUIComponent.java` - factory for `ItemStack` items used as navigation buttons in GUIs. Reads localized strings
 from `I18n.GUI.*`. Not documented in detail here, but it produces pre-built items like
 `GUIComponent.Navigation.Plugin.enabled()`, `GUIComponent.Navigation.worlds()`, etc. Each method returns an `ItemStack`
 ready to pass to `GUIItem`.
@@ -95,7 +95,7 @@ ready to pass to `GUIItem`.
 
 ### `GUIBorderComponent`
 
-`guis/GUIBorderComponent.java` — generates border items for 9×3 (27-slot) and 9×6 (54-slot) inventories.
+`guis/GUIBorderComponent.java` - generates border items for 9x3 (27-slot) and 9x6 (54-slot) inventories.
 
 ```java
 GUIBorderComponent.border9x3()  // returns GUIItem[] for all border slots in a 27-slot inventory
@@ -129,12 +129,12 @@ iterates `items` and calls `item.onClick(event)` on the matching slot.
 |--------|--------------------------------|------------------------------------------------------------------------------------|
 | 10     | Plugin enabled/disabled toggle | Calls `Disenchantment.onToggle()` + `Config.setPluginEnabled()`                    |
 | 11     | Worlds                         | Opens `WorldsGUI(0)`                                                               |
-| 12     | Repair                         | Left-click → `RepairGUI(DISENCHANTMENT)`, Right-click → `RepairGUI(SHATTERMENT)`   |
+| 12     | Repair                         | Left-click -> `RepairGUI(DISENCHANTMENT)`, Right-click -> `RepairGUI(SHATTERMENT)`   |
 | 13     | Enchantments                   | Opens `EnchantmentsGUI(0)`                                                         |
 | 14     | Materials                      | Opens `MaterialsGUI(0)`                                                            |
-| 15     | Sound                          | Left-click → `SoundGUI(DISENCHANTMENT)`, Right-click → `SoundGUI(SHATTERMENT)`     |
+| 15     | Sound                          | Left-click -> `SoundGUI(DISENCHANTMENT)`, Right-click -> `SoundGUI(SHATTERMENT)`     |
 | 16     | Spigot link                    | Sends SpigotMC URL to player and closes inventory                                  |
-| 22     | Economy                        | Left-click → `EconomyGUI(DISENCHANTMENT)`, Right-click → `EconomyGUI(SHATTERMENT)` |
+| 22     | Economy                        | Left-click -> `EconomyGUI(DISENCHANTMENT)`, Right-click -> `EconomyGUI(SHATTERMENT)` |
 | Border | Glass panes                    | No action                                                                          |
 
 ### `WorldsGUI`

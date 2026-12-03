@@ -11,7 +11,7 @@ for locale files), and the migration system (`migration/`) that upgrades old con
 
 ## Config.java
 
-`config/Config.java` — pure static class with no instances. All methods read from or write to `Disenchantment.config` (a
+`config/Config.java` - pure static class with no instances. All methods read from or write to `Disenchantment.config` (a
 `FileConfiguration`).
 
 ### Batch Mode
@@ -124,14 +124,14 @@ Config
 
 Two further read-only sections sit at the end of `Config`: `Config.Feedback` (`Particles`, `FailureSound`, `isNotEnoughXpMessageEnabled()`, `isPreviewLoreEnabled()`) and `Config.Erase` (`isEnabled()`, `getCatalysts()`, `isConsumeCatalyst()`, `isEraseCurses()`, the two event priorities, and `Economy` / `Anvil.Sound` / `Anvil.Repair` shaped like the disenchantment ones). They have no setters and no caches - every accessor reads the live config with a default, so a config without the section (and a migrated one) behaves like the template.
 
-All setters return `boolean` — `true` if the persisted value equals the requested value (a sanity check). Most callers
+All setters return `boolean` - `true` if the persisted value equals the requested value (a sanity check). Most callers
 ignore the return value.
 
 ---
 
 ## ConfigKeys Enum
 
-`types/ConfigKeys.java` — maps symbolic names to YAML dot-paths.
+`types/ConfigKeys.java` - maps symbolic names to YAML dot-paths.
 
 Key groups:
 
@@ -151,7 +151,7 @@ Each constant has `getKey()` returning the dot-path string.
 
 ## I18n.java
 
-`config/I18n.java` — pure static class reading from `Disenchantment.localeConfig`.
+`config/I18n.java` - pure static class reading from `Disenchantment.localeConfig`.
 
 ### Color translation
 
@@ -205,7 +205,7 @@ I18n
 
 ### I18nKeys Enum
 
-`types/I18nKeys.java` — maps symbolic names to locale YAML dot-paths. Same pattern as `ConfigKeys` but for locale files.
+`types/I18nKeys.java` - maps symbolic names to locale YAML dot-paths. Same pattern as `ConfigKeys` but for locale files.
 Each constant has `getKey()`.
 
 ---
@@ -214,13 +214,13 @@ Each constant has `getKey()`.
 
 `utils/ConfigUtils.java`
 
-### `setupConfig()` → `boolean`
+### `setupConfig()` -> `boolean`
 
 Returns `true` if the on-disk config was loaded, `false` if the bundled defaults are in use (parse failure). Callers
 (`Disenchantment.enable()/reload()`) ignore the return value; they only need the side effects below.
 
-1. `plugin.saveDefaultConfig()` — extracts `config.yml` from JAR if not present.
-2. **Strict load** — `new YamlConfiguration().load(file)`. (`YamlConfiguration.loadConfiguration(File)` swallows
+1. `plugin.saveDefaultConfig()` - extracts `config.yml` from JAR if not present.
+2. **Strict load** - `new YamlConfiguration().load(file)`. (`YamlConfiguration.loadConfiguration(File)` swallows
    parse errors into an empty config, which used to be migrated and saved over the user's file.)
    - **On `InvalidConfigurationException`/`IOException`:** log `SEVERE` with the parser message, copy the file to
      `config.yml.broken-<yyyyMMdd-HHmmss>`, **do not save**, then after `plugin.reloadConfig()` overwrite the in-memory
@@ -232,7 +232,7 @@ Returns `true` if the on-disk config was loaded, `false` if the bundled defaults
 5. Calls `plugin.reloadConfig()`, `Config.setReadOnly(!loaded)`, `Config.invalidateCaches()`. Validation runs later, in
    `Disenchantment.enable()/reload()` (see [ConfigValidator](#configvalidator)).
 
-### `validateConfigFile()` → `String`
+### `validateConfigFile()` -> `String`
 
 Strict parse of `config.yml` with no side effects; returns `null` when it is valid (or missing), otherwise the parser
 message. `Reload.execute` calls it first and refuses to reload on an error, so a running server keeps its current
@@ -247,14 +247,14 @@ commands/GUI edits cannot overwrite a broken file. It is recomputed on every `se
 
 Iterates `Config.getLocales()` (the `locales` list in config.yml). For each locale code:
 
-- file missing → `plugin.saveResource(...)` extracts it from the JAR;
-- file present → `mergeMissingLocaleKeys(locale, file)`: loads the user's file strictly (a parse error is logged and the
+- file missing -> `plugin.saveResource(...)` extracts it from the JAR;
+- file present -> `mergeMissingLocaleKeys(locale, file)`: loads the user's file strictly (a parse error is logged and the
   file left alone), adds every leaf key present in the bundled `locales/<locale>.yml` but absent from the user's file,
   and saves only if something was added. User values are never changed. Locale files carry no comments, so rewriting
   them loses nothing.
 
 `Disenchantment` loads `localeConfig` from the (now merged) file, so new keys are visible without any `I18n` change.
-Keep `en.yml` and `cs.yml` key sets identical — `LocaleMergeTest.bundledLocalesDefineTheSameKeys` enforces it. A custom
+Keep `en.yml` and `cs.yml` key sets identical - `LocaleMergeTest.bundledLocalesDefineTheSameKeys` enforces it. A custom
 locale that is not in the `locales` list is not merged.
 
 ---

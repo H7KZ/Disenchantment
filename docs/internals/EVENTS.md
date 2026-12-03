@@ -43,7 +43,7 @@ exactly once together with the anvil listeners.
 
 ## `AnvilEventGuards`
 
-`events/AnvilEventGuards.java` — pure static utility, no state.
+`events/AnvilEventGuards.java` - pure static utility, no state.
 
 ### Slot detection
 
@@ -70,7 +70,7 @@ public static List<IPluginEnchantment> collectEnchantments(
 
 - If no plugins are activated, calls `baseCollector` (vanilla).
 - If plugins are activated, calls `pluginCollector` for each activated plugin.
-- **Deduplicates by enchantment key** — first occurrence wins. Prevents double costs when multiple adapters claim the
+- **Deduplicates by enchantment key** - first occurrence wins. Prevents double costs when multiple adapters claim the
   same enchantment.
 
 ### Too Expensive!
@@ -145,10 +145,10 @@ public static EconomyResult processEconomyCost(Player p, EconomyConfig config, d
 
 Returns an `EconomyResult` enum:
 
-- `OK` — economy disabled, player in creative, or withdrawal succeeded.
-- `NOT_AVAILABLE` — economy enabled but Vault not hooked.
-- `INSUFFICIENT_FUNDS` — player balance below required cost.
-- `WITHDRAW_FAILED` — the balance check passed but the provider's `EconomyResponse` was unsuccessful (or null). The
+- `OK` - economy disabled, player in creative, or withdrawal succeeded.
+- `NOT_AVAILABLE` - economy enabled but Vault not hooked.
+- `INSUFFICIENT_FUNDS` - player balance below required cost.
+- `WITHDRAW_FAILED` - the balance check passed but the provider's `EconomyResponse` was unsuccessful (or null). The
   player is **not** charged.
 
 The caller is responsible for cancelling the event and sending messages for non-OK results. Both click handlers do all
@@ -200,17 +200,17 @@ The window between click and write used to be exploitable (close the anvil / mov
 it is closed with an **operation-pending** mark:
 
 - `scheduleSecondItemRemoval(p, inv, secondItem, originClick)` registers the anvil inventory in a weak, synchronized map.
-- `isOperationPending(inv)` — both click handlers refuse (and cancel) a second operation on a pending anvil.
-- `isLockedFor(inv, click)` — `AnvilSessionListener` cancels every other `InventoryClickEvent` / `InventoryDragEvent` on a
+- `isOperationPending(inv)` - both click handlers refuse (and cancel) a second operation on a pending anvil.
+- `isLockedFor(inv, click)` - `AnvilSessionListener` cancels every other `InventoryClickEvent` / `InventoryDragEvent` on a
   pending anvil (the click that started the operation is exempt).
-- `settlePendingRemoval(inv)` — idempotent; run by the deferred task **and** by `AnvilSessionListener` on
+- `settlePendingRemoval(inv)` - idempotent; run by the deferred task **and** by `AnvilSessionListener` on
   `InventoryCloseEvent` (which fires before the server returns slot contents), so closing early cannot keep the consumed
   book. It only writes slot 1 if it is empty or still holds the same book type, and never writes back more books than
   remain (`min(current, original - 1)`); a foreign item is left alone.
 
 ### Bypass-cost cache lifecycle
 
-`bypassCostCache` (UUID → real cost) is set by Prepare when `bypass-too-expensive` is on and the cost is `>= 40`, read by
+`bypassCostCache` (UUID -> real cost) is set by Prepare when `bypass-too-expensive` is on and the cost is `>= 40`, read by
 `peekBypassCost`, and cleared by `clearBypassCost` on success, on the anvil `InventoryCloseEvent`, and on
 `PlayerQuitEvent` (both in `AnvilSessionListener`).
 
@@ -273,9 +273,9 @@ private static final AnvilEventGuards.EconomyConfig ECONOMY_CONFIG = new AnvilEv
 
 ## Disenchant Flow
 
-### Step 1 — `DisenchantEvent` (PrepareAnvilEvent)
+### Step 1 - `DisenchantEvent` (PrepareAnvilEvent)
 
-`events/DisenchantEvent.java` — invoked by `DisenchantListener`.
+`events/DisenchantEvent.java` - invoked by `DisenchantListener`.
 
 1. Verify event is `PrepareAnvilEvent`.
 2. Extract player from `e.getInventory().getViewers().get(0)`. (Uses `getViewers()` not `getView().getPlayer()` to avoid
@@ -289,24 +289,24 @@ private static final AnvilEventGuards.EconomyConfig ECONOMY_CONFIG = new AnvilEv
 8. Call `AnvilEventGuards.applyAnvilCostAndSchedule(...)`.
 9. Call `AnvilEventGuards.showEconomyActionBar(p, ECONOMY_CONFIG)`.
 
-### Step 2 — `DisenchantClickEvent` (InventoryClickEvent)
+### Step 2 - `DisenchantClickEvent` (InventoryClickEvent)
 
-`events/DisenchantClickEvent.java` — invoked by `DisenchantClickListener`.
+`events/DisenchantClickEvent.java` - invoked by `DisenchantClickListener`.
 
 1. Verify `InventoryClickEvent`, extract player.
 2. Guards: plugin/feature enabled, world not disabled, then the [special anvil gate](#special-anvil-gate) (fails closed).
-3. `AnvilEventGuards.isAnvilResultSlotClick(e, p)` — must be slot 2, cursor empty.
+3. `AnvilEventGuards.isAnvilResultSlotClick(e, p)` - must be slot 2, cursor empty.
 4. Collect enchantments again (same logic as PrepareAnvil but `isPrepare=false`); empty = not ours, return.
-5. Maintenance check (messages + cancels), then `result = anvilInventory.getItem(2)` — must be non-null and
+5. Maintenance check (messages + cancels), then `result = anvilInventory.getItem(2)` - must be non-null and
    `ENCHANTED_BOOK`; result meta must be present (checked **before** any charge).
-6. Unsafe click type (shift/number-key/...) → cancel + `messages.use-normal-click`. Operation still pending on this anvil
-   → cancel. Cooldown → cancel + message.
+6. Unsafe click type (shift/number-key/...) -> cancel + `messages.use-normal-click`. Operation still pending on this anvil
+   -> cancel. Cooldown -> cancel + message.
 7. Read repair cost: `AnvilCostUtils.getRepairCost(anvilInventory, e.getView())`.
-8. XP check: `AnvilEventGuards.hasEnoughXp(p, repairCost)` — cancel + `messages.not-enough-levels` if insufficient.
+8. XP check: `AnvilEventGuards.hasEnoughXp(p, repairCost)` - cancel + `messages.not-enough-levels` if insufficient.
 9. Permission check.
-10. **Fire `PreDisenchantEvent`** (cancellable) with the transferred + DELETE-state enchantments — cancel Bukkit event
+10. **Fire `PreDisenchantEvent`** (cancellable) with the transferred + DELETE-state enchantments - cancel Bukkit event
     if pre-event is cancelled.
-11. Economy: `processEconomyCost(...)` on the transferred set — cancel and message on `NOT_AVAILABLE`,
+11. Economy: `processEconomyCost(...)` on the transferred set - cancel and message on `NOT_AVAILABLE`,
     `INSUFFICIENT_FUNDS` or `WITHDRAW_FAILED`.
 12. Calculate new XP: `exp = p.getLevel() - repairCost`. Find enchantments to delete:
     `EventUtils.Disenchantment.findEnchantmentsToDelete(enchantments)`.
@@ -575,7 +575,7 @@ erase operations (the stats schema only knows `DISENCHANT` and `SHATTER`).
 ---
 ## `GUIClickEvent`
 
-`events/GUIClickEvent.java` — registered as a standard `Listener` at `EventPriority.NORMAL`.
+`events/GUIClickEvent.java` - registered as a standard `Listener` at `EventPriority.NORMAL`.
 
 Handles `InventoryClickEvent` and `InventoryDragEvent`. While the view's top inventory belongs to one of the plugin
 GUIs, every click (top or bottom inventory, any click type) and every drag is cancelled first; clicks on the GUI inventory
