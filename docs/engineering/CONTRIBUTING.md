@@ -45,7 +45,7 @@ See [SETUP.md](SETUP.md) for the full setup walkthrough. Summary:
 
 Match the existing formatting throughout. The rules:
 
-- **Indentation:** tabs (not spaces).
+- **Indentation:** 4 spaces (no tabs).
 - **Braces:** opening brace on the same line as the statement (`if (x) {`, not on a new line).
 - **Static imports:** use static imports for the five global statics - `Disenchantment.plugin`, `Disenchantment.nms`,
   `Disenchantment.config`, `Disenchantment.localeConfig`, `Disenchantment.logger`.
@@ -55,8 +55,8 @@ Match the existing formatting throughout. The rules:
   dependencies in that module's `pom.xml`. Do not commit JARs that belong in a public Maven repository.
 - **Error handling:** wrap event handler bodies in a `try/catch` that delegates to `DiagnosticUtils.throwReport(e)`.
   This ensures all crashes are reported with context instead of being silently swallowed.
-- **Javadoc:** all public API classes and methods should have Javadoc. Private helpers do not require it, but a one-line
-  comment is appreciated.
+- **Comments, Javadoc and typography:** follow [CONVENTIONS.md](CONVENTIONS.md); `python .github/scripts/check-conventions.py`
+  checks them.
 
 ## Pull request process
 

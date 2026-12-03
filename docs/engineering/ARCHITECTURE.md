@@ -156,26 +156,10 @@ The key difference is input validation and result construction:
 
 ## Static globals pattern
 
-The main class `Disenchantment` exposes five static fields that are the primary access point throughout the codebase:
-
-```java
-public static Disenchantment plugin;   // JavaPlugin instance
-public static NMS nms;                 // active NMS implementation
-public static FileConfiguration config;       // plugin config.yml
-public static FileConfiguration localeConfig; // active locale file
-public static Logger logger;
-```
-
-These are initialised in `onEnable()` before any other subsystem, and accessed via static imports:
-
-```java
-import static com.jankominek.disenchantment.Disenchantment.nms;
-import static com.jankominek.disenchantment.Disenchantment.config;
-// etc.
-```
-
-This avoids passing the plugin instance through every layer and keeps call sites concise. The trade-off is that tests
-must reset these fields after each test (see [TESTING.md](TESTING.md)).
+The main class `Disenchantment` holds the plugin instance, the active `NMS`, the config, the locale config and the
+logger in static fields, set in `onEnable()` before any other subsystem and read through static imports. This avoids
+passing the plugin through every layer; the trade-off is that tests must reset the fields after each test (see
+[TESTING.md](TESTING.md)). The full field list is in [internals/CORE.md](../internals/CORE.md#static-globals).
 
 ## Listener registration via EventExecutor
 

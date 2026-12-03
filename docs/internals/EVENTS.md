@@ -525,52 +525,13 @@ New `AnvilEventType` values `GRINDSTONE_EXTRACT` / `GRINDSTONE_TRANSFER` select 
 
 ## Public API Events
 
-All in `events/api/`.
+Signatures, fields and examples are in [api/EVENTS.md](../api/EVENTS.md), the owner of the public API. How they are fired:
 
-### `PreDisenchantEvent` (cancellable)
-
-```java
-public class PreDisenchantEvent extends Event implements Cancellable {
-    public Player getPlayer()                          // the player performing the operation
-    public ItemStack getSourceItem()                   // clone of the enchanted item in slot 0
-    public List<IPluginEnchantment> getEnchantments()  // enchantments about to be transferred
-    public boolean isCancelled()
-    public void setCancelled(boolean cancel)
-}
-```
-
-Fired from `DisenchantClickEvent` handler **after** XP and economy checks but **before** item modification. If
-cancelled, the Bukkit `InventoryClickEvent` is also cancelled (player gets nothing, items unchanged).
-
-### `PostDisenchantEvent` (not cancellable)
-
-```java
-public class PostDisenchantEvent extends Event {
-    public Player getPlayer()
-    public ItemStack getResultBook()          // clone of the enchanted book given to the player
-    public ItemStack getModifiedSourceItem()  // clone of the source item after enchantment removal
-}
-```
-
-Fired after item modification and XP deduction, before sound playback.
-
-### `PreShatterEvent` / `PostShatterEvent`
-
-Same fields and semantics as the disenchant variants but for the shattering operation. `PreShatterEvent` is cancellable.
-
-### `PreGrindstoneExtractEvent` / `PostGrindstoneExtractEvent` / `PreGrindstoneTransferEvent` / `PostGrindstoneTransferEvent`
-
-Fired from `GrindstoneClickEvent` at the same points as the disenchant events (Pre after the XP check, before economy and
-mutation; Post after the mutation with `xpCost` + `economyCost`). See [api/EVENTS.md](../api/EVENTS.md).
-
----
-
-### `PreEraseEvent` / `PostEraseEvent`
-
-`PreEraseEvent(player, sourceItem, enchantments, catalyst)` is cancellable and fires after the XP check, before the
-economy charge and before any mutation; removing entries from `getEnchantments()` keeps them on the item.
-`PostEraseEvent(player, resultItem, erased, xpCost, economyCost)` is informational. `StatsListener` does not record
-erase operations (the stats schema only knows `DISENCHANT` and `SHATTER`).
+- `Pre*` events fire from `AnvilOperations` (disenchant, shatter, erase) and `GrindstoneClickEvent` (extract, transfer)
+  after the XP check and before the economy charge and any item change. Cancelling one cancels the Bukkit
+  `InventoryClickEvent`: the player gets nothing and is charged nothing.
+- `Post*` events fire after the items are changed and the XP and money are taken, and carry `xpCost` and `economyCost`.
+- `StatsListener` records the disenchant, shatter and grindstone Post events, not erase.
 
 ---
 ## `GUIClickEvent`
