@@ -57,15 +57,14 @@ Setters that write a cached key must null or refresh the matching cache themselv
 
 `Config.isReadOnly()` / `setReadOnly(boolean)`: when true all saves are suppressed (see `ConfigUtils.setupConfig()`).
 
-Other accessors added with migration 13: `Config.isUpdateCheckerEnabled()` (`update-checker`, default `true`) and
+Other accessors: `Config.isUpdateCheckerEnabled()` (`update-checker`, default `true`) and
 `Config.getOperationsRetentionDays()` / `Config.Logging.getOperationsRetentionDays()` (`logging.operations-retention-days`,
 default `0` = keep forever, negatives read as `0`).
 
-`Config.Grindstone` (appended at the end of `Config.java`) holds the grindstone settings: `isEnabled()`, `isCursesEnabled()`,
+`Config.Grindstone` holds the grindstone settings: `isEnabled()`, `isCursesEnabled()`,
 `getPrepareEventPriority()` / `getClickEventPriority()`, nested `Sound`, `Repair`, `Economy` and `Transfer`
 (`isEnabled()`, `isAllowOverMax()`, `getMaxEnchantments()`, own `Repair` and `Economy`). Values are read straight from the
-config on every call (no caches, so `invalidateCaches()` needs no entry). The `grindstone:` section and the
-`grindstone`/`grindstone-click` event priorities are part of migration 13 (unreleased, so no separate step).
+config on every call (no caches, so `invalidateCaches()` needs no entry).
 
 ---
 
@@ -88,8 +87,7 @@ Config
 │   ├── getBlockBelow()           → Material (unknown / non-block → LAPIS_BLOCK)
 │   ├── isAllowVirtualAnvils() / isDropSpecialItem() / isHintMessageEnabled()
 │   ├── getItemName() / getItemLore()   → raw strings with '&' codes
-│   ├── isRecipeEnabled() / getRecipeShape() / getRecipeIngredients()
-│   └── validate()                → startup warnings (logged by Disenchantment.enable()/reload())
+│   └── isRecipeEnabled() / getRecipeShape() / getRecipeIngredients()
 ├── Disenchantment (static inner class)
 │   ├── isEnabled() / setEnabled(boolean)
 │   ├── getDisabledWorlds() / setDisabledWorlds(List<World>)
@@ -115,7 +113,7 @@ Config
     ├── isEnabled() / setEnabled(boolean)
     ├── getDisabledWorlds() / setDisabledWorlds(List<World>)
     ├── getEnchantmentStates() / setEnchantmentStates(HashMap<String, EnchantmentStateType>)
-    ├── getSplitCount()            → int (default 1)
+    ├── getSplitCount()            → SplitCountRange (min, max; default 1-1)
     ├── Economy (static inner class)  [same shape as Disenchantment.Economy]
     └── Anvil (static inner class)    [same shape as Disenchantment.Anvil]
 ```
@@ -182,7 +180,7 @@ I18n
 ├── States (static inner class) — localized state names
 │   └── enable(), keep(), delete(), disable()
 ├── Commands (static inner class) — command output strings
-│   ├── Help.title(String page), Help.pages() → List<List<String>> (8 pages)
+│   ├── Help.title(String page), Help.pages() → List<List<String>>
 │   ├── Status.title(), Status.global(String), Status.disenchantment(String), Status.shatterment(String)
 │   ├── Enchantments.Disenchantment.*, Enchantments.Shatterment.*
 │   ├── Materials.*
@@ -346,8 +344,8 @@ Rules the parsers follow:
 - `validate(FileConfiguration, FileConfiguration template)` is the pure, testable core.
 - Checks: every `ConfigSpec` (`spec.problem`); unknown/misspelt keys against the bundled `config.yml` (empty template
   sections such as `enchantment-chances: { }` are user-defined maps and are not recursed; "did you mean" uses edit
-  distance); restriction `mode`/`list` shape; `ALLOWLIST` with an empty list (this replaced the
-  `Config.validateRestrictions()` call in `setupConfig`; the old method remains but is no longer invoked); `erase.catalysts`
+  distance); restriction `mode`/`list` shape; `ALLOWLIST` with an empty list (`Config.validateRestrictions()` still exists
+  but nothing calls it); `erase.catalysts`
   (unknown / BOOK / air / none usable), `special-anvils.block-below` and the recipe (`SpecialAnvilRecipe.validate()`, only while
   enabled), particle lists with no resolvable name (`ParticleUtils.exists`), costs of erase and grindstone; unknown
   materials; worlds not currently loaded (only when at least one world is loaded); enchantment keys in states / chances /
@@ -355,9 +353,8 @@ Rules the parsers follow:
 - Enchantment keys are checked against `Registry.ENCHANTMENT`. Plugin adapters do not expose their key lists, so a bare
   non-vanilla key gets a soft warning ("ignore if it comes from a custom enchantment plugin") and keys in another
   namespace are accepted. `foreignNamespaceKeys` remembers `ns:key:state` entries because the state parser drops the namespace.
-- Single reporter: the ad-hoc startup warnings of the erase / special-anvils / feedback features were removed
-  (`EraseUtils.validateConfig` and its parse warnings, `Config.SpecialAnvils.validate()`, the `ParticleUtils.resolve` and
-  `SpecialAnvilRecipe.build` warnings). The validator is the only place a config problem is logged, so each is reported once.
+- Single reporter: the validator is the only place a config problem is logged, so each is reported once. Feature code
+  (`EraseUtils`, `ParticleUtils.resolve`, `SpecialAnvilRecipe.build`) falls back silently; add new checks here, not there.
 - Exposure: `Reload` prints the problem count to the sender, `DiagnosticUtils.buildReport` adds a `Config Problems` block.
 - Tests: `ConfigTotalityTest` (junk input against every getter), `ConfigValidatorTest`, `ConfigValidationWiringTest`.
 
@@ -378,10 +375,16 @@ Rules the parsers follow:
    }
    ```
    Never call `config.getBoolean/getInt/getDouble` directly: they return `0`/`false` for wrong types and let NaN through.
-3. Add the default value to `core/src/main/resources/config.yml`.
-4. Bump the `migration` counter in `config.yml` and create `migrations/<N>.yml` that copies existing keys into the new
-   template.
-5. Create `Migration<N>.java` in `config/migration/steps/` and register it in `ConfigMigrations.migrations`.
+3. Add the default value to `core/src/main/resources/config.yml`, with a comment for server owners.
+4. Add a migration step so existing configs get the key (below). Migration 13 has shipped, so the next key needs step 14;
+   several keys added before one release can share a step. `config.yml` and the newest `migrations/<N>.yml` must hold
+   the same keys and defaults.
+5. If the value can be wrong in a way the spec cannot express (unknown names, cross-key rules), add a check to
+   `ConfigValidator`.
+6. Document it in `docs/user/CONFIG.md`; add tests (`ConfigTotalityTest` covers specs, `ConfigValidatorTest` checks).
+
+There is no automatic merge of missing config keys (only locale keys are merged), so a key without a migration step is
+absent from existing servers' files and reads as its default.
 
 ---
 
@@ -392,15 +395,21 @@ Rules the parsers follow:
    public class MigrationN implements IConfigMigration {
        @Override
        public FileConfiguration migrate(FileConfiguration oldConfig, FileConfiguration configTemplate) {
-           Set<String> keys = Set.of(/* existing keys to preserve */);
+           Set<String> keys = new LinkedHashSet<>();
+           for (String key : oldConfig.getKeys(true)) {
+               if (!oldConfig.isConfigurationSection(key)) keys.add(key);
+           }
+           keys.remove("migration");
+           keys.remove("locales");
            ConfigUtils.copyKeys(keys, oldConfig, configTemplate);
            return configTemplate;
        }
    }
    ```
-2. Create `core/src/main/resources/migrations/N.yml` containing the full new default config at version N.
-3. Register in `ConfigMigrations`:
-   ```java
-   N, new MigrationN()
-   ```
-4. Update `migration: N` in `core/src/main/resources/config.yml`.
+   Copying leaf keys (as `Migration13` does) keeps the template's new defaults inside existing sections. Rename or move
+   keys explicitly, as `Migration12` does.
+2. Create `core/src/main/resources/migrations/N.yml`: a copy of `config.yml` at version N (every key, `migration: N`).
+3. Register it in `ConfigMigrations.migrations`: `Map.entry(N, new MigrationN())`.
+4. Set `migration: N` in `core/src/main/resources/config.yml`.
+5. Add `MigrationNTest` next to `Migration13Test` (test `config/` package): migrate an N-1 config, check the new keys
+   and the kept values.
