@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class CommandInputValidationTest extends DisenchantmentTestBase {
 
-    // -> InputUtils
+    // InputUtils
 
     @ParameterizedTest
     @ValueSource(strings = {"NaN", "Infinity", "-Infinity", "abc", "", "  "})
@@ -32,7 +32,7 @@ class CommandInputValidationTest extends DisenchantmentTestBase {
         assertEquals(0.0, InputUtils.parseFinite("0"));
     }
 
-    // -> repair
+    // repair
 
     @ParameterizedTest
     @ValueSource(strings = {"NaN", "Infinity", "-1", "-0.5", "abc"})
@@ -66,7 +66,7 @@ class CommandInputValidationTest extends DisenchantmentTestBase {
         assertEquals(before, Config.Shatterment.Anvil.Repair.getCostMultiplier());
     }
 
-    // -> economy
+    // economy
 
     @ParameterizedTest
     @ValueSource(strings = {"NaN", "Infinity", "-100"})
@@ -91,7 +91,7 @@ class CommandInputValidationTest extends DisenchantmentTestBase {
         assertEquals(250.0, Config.Disenchantment.Economy.getCost());
     }
 
-    // -> sound
+    // sound
 
     @ParameterizedTest
     @ValueSource(strings = {"NaN", "Infinity", "-1"})
@@ -107,7 +107,7 @@ class CommandInputValidationTest extends DisenchantmentTestBase {
         assertEquals(pitch, Config.Shatterment.Anvil.Sound.getPitch());
     }
 
-    // -> chances
+    // chances
 
     @ParameterizedTest
     @ValueSource(strings = {"NaN", "Infinity", "-0.1", "1.5"})

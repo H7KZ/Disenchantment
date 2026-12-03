@@ -63,7 +63,7 @@ public abstract class DisenchantmentTestBase {
         clearEnchantmentStateCaches();
     }
 
-    // -> config helpers
+    // config helpers
 
     protected void setConfig(String key, Object value) {
         Disenchantment.config.set(key, value);
@@ -78,7 +78,7 @@ public abstract class DisenchantmentTestBase {
         setConfig("shatterment.enchantments-states", states);
     }
 
-    // -> enchantment helpers
+    // enchantment helpers
 
     protected static Enchantment enchantment(String key) {
         return Objects.requireNonNull(
@@ -90,14 +90,14 @@ public abstract class DisenchantmentTestBase {
         return EnchantmentUtils.remapEnchantment(enchantment(key), level);
     }
 
-    // -> world helper
+    // world helper
 
     protected World world() {
         List<World> worlds = server.getWorlds();
         return worlds.isEmpty() ? server.addSimpleWorld("world") : worlds.get(0);
     }
 
-    // -> adapter helpers
+    // adapter helpers
 
     /**
      * Registers adapter in MockNMS and activates it via SupportedPluginManager.
@@ -107,7 +107,7 @@ public abstract class DisenchantmentTestBase {
         SupportedPluginManager.activatePlugins(List.of(adapter.getName()));
     }
 
-    // -> anvil event builder
+    // anvil event builder
 
     /**
      * Builds a mocked PrepareAnvilEvent with the given player and slot items.
@@ -151,7 +151,7 @@ public abstract class DisenchantmentTestBase {
         return event;
     }
 
-    // -> internal
+    // internal
 
     private void clearEnchantmentStateCaches() {
         // Clears every Config cache (states, chances, repair/economy cost overrides).

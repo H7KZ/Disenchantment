@@ -60,7 +60,7 @@ class EventUtilsBlankBookTest extends DisenchantmentTestBase {
         return book(m -> m.getPersistentDataContainer().set(new NamespacedKey("otherplugin", "voucher"), PersistentDataType.STRING, "x"));
     }
 
-    // -> isBlankBook
+    // isBlankBook
 
     @Test
     void givenPlainBook_whenIsBlankBook_thenTrue() {
@@ -88,7 +88,7 @@ class EventUtilsBlankBookTest extends DisenchantmentTestBase {
         assertFalse(EventUtils.isBlankBook(taggedBook()), "persistent data");
     }
 
-    // -> every collection overload must apply the check
+    // every collection overload must apply the check
 
     @Test
     void givenSpecialBook_whenCollectDisenchant_thenRejected() {

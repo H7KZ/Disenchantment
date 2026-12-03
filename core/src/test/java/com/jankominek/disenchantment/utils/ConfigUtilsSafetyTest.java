@@ -40,7 +40,7 @@ class ConfigUtilsSafetyTest extends DisenchantmentTestBase {
         return found == null ? new File[0] : found;
     }
 
-    // -> syntax error handling
+    // syntax error handling
 
     @Test
     void givenBrokenYaml_whenSetupConfig_thenFileIsNotOverwritten() throws IOException {
@@ -100,7 +100,7 @@ class ConfigUtilsSafetyTest extends DisenchantmentTestBase {
         assertFalse(Config.isReadOnly());
     }
 
-    // -> validateConfigFile
+    // validateConfigFile
 
     @Test
     void givenValidConfig_whenValidate_thenNull() {
@@ -117,7 +117,7 @@ class ConfigUtilsSafetyTest extends DisenchantmentTestBase {
         assertFalse(error.isBlank());
     }
 
-    // -> reload command
+    // reload command
 
     @Test
     void givenBrokenConfig_whenReloadCommand_thenSenderGetsFailureAndConfigUntouched() throws IOException {
@@ -138,7 +138,7 @@ class ConfigUtilsSafetyTest extends DisenchantmentTestBase {
         assertTrue(msg.contains("syntax error"), "Sender must be told the reload failed, got: " + msg);
     }
 
-    // -> migration backup
+    // migration backup
 
     @Test
     void givenOutdatedConfig_whenSetupConfig_thenBackupCreatedAndMigrated() throws IOException {

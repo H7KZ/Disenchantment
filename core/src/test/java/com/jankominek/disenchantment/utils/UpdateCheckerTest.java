@@ -41,7 +41,7 @@ class UpdateCheckerTest extends DisenchantmentTestBase {
         return messages;
     }
 
-    // -> response validation
+    // response validation
 
     @ParameterizedTest
     @ValueSource(strings = {"6.5.12", "v6.5.12", "6.5", "10", "6.5.12.1", "6.5.12-SNAPSHOT", "7.0.0-beta.1"})
@@ -60,7 +60,7 @@ class UpdateCheckerTest extends DisenchantmentTestBase {
         assertFalse(UpdateChecker.isVersion(null));
     }
 
-    // -> numeric comparison
+    // numeric comparison
 
     @Test
     void givenNewerRemote_whenIsNewer_thenTrue() {
@@ -79,7 +79,7 @@ class UpdateCheckerTest extends DisenchantmentTestBase {
         assertFalse(UpdateChecker.isNewer("6.5.0", "6.5"));
     }
 
-    // -> scheduled task
+    // scheduled task
 
     @Test
     void givenNewerRemote_whenTaskRuns_thenUpdateLogged() {

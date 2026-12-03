@@ -43,7 +43,7 @@ class SpecialAnvilListenerTest extends DisenchantmentTestBase {
         block = world().getBlockAt(5, 64, 5);
     }
 
-    // -> helpers
+    // helpers
 
     private void place(Block target, ItemStack inHand, PlayerMock who) {
         target.setType(inHand.getType());
@@ -65,7 +65,7 @@ class SpecialAnvilListenerTest extends DisenchantmentTestBase {
         return items;
     }
 
-    // -> placement
+    // placement
 
     @Test
     void givenSpecialItem_whenPlaced_thenAnvilMarked() {
@@ -122,7 +122,7 @@ class SpecialAnvilListenerTest extends DisenchantmentTestBase {
         assertFalse(SpecialAnvilStore.hasRawMark(block));
     }
 
-    // -> break
+    // break
 
     @Test
     void givenMarkedAnvil_whenBroken_thenUnmarked() {
@@ -153,7 +153,7 @@ class SpecialAnvilListenerTest extends DisenchantmentTestBase {
         assertFalse(SpecialAnvilStore.hasRawMark(block));
     }
 
-    // -> drops
+    // drops
 
     @Test
     void givenMarkedAnvilBroken_whenDropsFire_thenAnvilStackSwappedForSpecialItem() {
@@ -233,7 +233,7 @@ class SpecialAnvilListenerTest extends DisenchantmentTestBase {
         assertFalse(SpecialAnvilItem.isSpecial(items.get(0).getItemStack()));
     }
 
-    // -> gravity
+    // gravity
 
     private FallingBlock falling(Location at) {
         return world().spawnFallingBlock(at, Material.ANVIL.createBlockData());
@@ -309,7 +309,7 @@ class SpecialAnvilListenerTest extends DisenchantmentTestBase {
         assertFalse(SpecialAnvilItem.isSpecial(drop.getItemStack()));
     }
 
-    // -> use / destruction
+    // use / destruction
 
     private InventoryCloseEvent closeEvent(Location location) {
         AnvilInventory inv = Mockito.mock(AnvilInventory.class);

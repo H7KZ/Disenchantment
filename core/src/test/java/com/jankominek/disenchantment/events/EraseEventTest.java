@@ -38,7 +38,7 @@ class EraseEventTest extends DisenchantmentTestBase {
         return event;
     }
 
-    // -> disabled by default
+    // disabled by default
 
     @Test
     void givenDefaultConfig_whenPrepare_thenEraseIsOffAndNoResultSet() {
@@ -49,7 +49,7 @@ class EraseEventTest extends DisenchantmentTestBase {
         assertNull(event.getResult());
     }
 
-    // -> happy path
+    // happy path
 
     @Test
     void givenEnabled_whenPrepareSwordAndShard_thenResultIsSwordWithoutEnchantments() {
@@ -100,7 +100,7 @@ class EraseEventTest extends DisenchantmentTestBase {
         assertTrue(event.getResult().containsEnchantment(enchantment("vanishing_curse")));
     }
 
-    // -> cost
+    // cost
 
     @Test
     void givenEnabled_whenPrepare_thenEraseCostFormulaIsApplied() {
@@ -126,7 +126,7 @@ class EraseEventTest extends DisenchantmentTestBase {
         Mockito.verify(event.getInventory(), Mockito.atLeastOnce()).setRepairCost(0);
     }
 
-    // -> rejections
+    // rejections
 
     @Test
     void givenWrongCatalyst_whenPrepare_thenNoResult() {
@@ -239,7 +239,7 @@ class EraseEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> special anvils gate erase like disenchant/shatter (mocked inventory has no location = virtual)
+    // special anvils gate erase like disenchant/shatter (mocked inventory has no location = virtual)
 
     @Test
     void givenMarkedModeAndVirtualAnvil_whenPrepare_thenNoResult() {
@@ -252,7 +252,7 @@ class EraseEventTest extends DisenchantmentTestBase {
         assertNull(event.getResult());
     }
 
-    // -> the result is tagged so the click handler can tell it from a vanilla repair result
+    // the result is tagged so the click handler can tell it from a vanilla repair result
 
     @Test
     void givenEnabled_whenPrepare_thenResultCarriesThePreparedMarker() {

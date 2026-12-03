@@ -48,7 +48,7 @@ class GrindstoneEventTest extends DisenchantmentTestBase {
         return capture;
     }
 
-    // -> master switches
+    // master switches
 
     @Test
     void givenDefaultConfig_whenPrepare_thenVanillaUntouched() {
@@ -59,7 +59,7 @@ class GrindstoneEventTest extends DisenchantmentTestBase {
         assertEquals(0, capture.calls.get(), "Both features are opt-in");
     }
 
-    // -> extract
+    // extract
 
     @Test
     void givenExtractEnabled_whenSwordAndBlankBook_thenEnchantedBookResult() {
@@ -128,7 +128,7 @@ class GrindstoneEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> transfer
+    // transfer
 
     @Test
     void givenTransferEnabled_whenDifferentItems_thenTargetWithEnchantmentsResult() {
@@ -171,7 +171,7 @@ class GrindstoneEventTest extends DisenchantmentTestBase {
         assertEquals(0, prepare(player, enchanted(Material.DIAMOND_PICKAXE, "efficiency", 5), new ItemStack(Material.IRON_SHOVEL)).calls.get());
     }
 
-    // -> the event adapter: PrepareGrindstoneEvent is only known by shape
+    // the event adapter: PrepareGrindstoneEvent is only known by shape
 
     @Test
     void givenEventWithoutCompileTimeClass_whenOnEvent_thenResultSetThroughReflection() {
@@ -201,7 +201,7 @@ class GrindstoneEventTest extends DisenchantmentTestBase {
         Mockito.verify(event, Mockito.never()).setResult(Mockito.any());
     }
 
-    // -> tick-based fallback
+    // tick-based fallback
 
     @Test
     void givenNoPrepareEvent_whenRefresh_thenResultWrittenIntoSlotTwo() {

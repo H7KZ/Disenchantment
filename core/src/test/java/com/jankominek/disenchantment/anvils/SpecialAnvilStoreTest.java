@@ -20,7 +20,7 @@ class SpecialAnvilStoreTest extends DisenchantmentTestBase {
         return block;
     }
 
-    // -> packing
+    // packing
 
     @Test
     void givenPositions_whenPackedAndUnpacked_thenLocalCoordinatesRoundTrip() {
@@ -50,7 +50,7 @@ class SpecialAnvilStoreTest extends DisenchantmentTestBase {
         assertNotEquals(SpecialAnvilStore.pack(3, 70, 5), SpecialAnvilStore.pack(3, 71, 5));
     }
 
-    // -> mark / unmark
+    // mark / unmark
 
     @Test
     void givenAnvil_whenMarked_thenIsMarked() {
@@ -125,7 +125,7 @@ class SpecialAnvilStoreTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> stale marks
+    // stale marks
 
     @Test
     void givenMarkedAnvilBecameAir_whenRead_thenPrunedAndNotMarked() {
@@ -168,7 +168,7 @@ class SpecialAnvilStoreTest extends DisenchantmentTestBase {
         assertFalse(SpecialAnvilStore.isMarked(null));
     }
 
-    // -> item
+    // item
 
     @Test
     void givenSpecialItem_whenCreated_thenCarriesMarkerNameAndLore() {

@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class ConfigCacheTest extends DisenchantmentTestBase {
 
-    // -> reads are cached
+    // reads are cached
 
     @Test
     void givenRepeatedReads_whenNoConfigChange_thenSameInstanceReturned() {
@@ -35,7 +35,7 @@ class ConfigCacheTest extends DisenchantmentTestBase {
         assertThrows(UnsupportedOperationException.class, () -> Config.Disenchantment.getEnchantmentChances().put("x", 1.0));
     }
 
-    // -> invalidation
+    // invalidation
 
     @Test
     void givenCachedChance_whenSetter_thenNewValueVisible() {

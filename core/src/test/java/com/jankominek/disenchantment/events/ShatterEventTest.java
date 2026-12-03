@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class ShatterEventTest extends DisenchantmentTestBase {
 
-    // -> helpers
+    // helpers
 
     private PrepareAnvilEvent buildEvent(PlayerMock player, ItemStack slot0, ItemStack slot1) {
         AnvilInventory mockAnvil = Mockito.mock(AnvilInventory.class);
@@ -74,7 +74,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         return item;
     }
 
-    // -> happy path
+    // happy path
 
     @Test
     void givenBookWithTwoEnchantments_whenPrepareAnvil_thenResultIsEnchantedBook() {
@@ -156,7 +156,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         assertEquals(2, meta.getStoredEnchants().size());
     }
 
-    // -> rejection cases
+    // rejection cases
 
     @Test
     void givenBookWithOneEnchantment_whenPrepareAnvil_thenResultNotSet() {
@@ -223,7 +223,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         assertNull(event.getResult());
     }
 
-    // -> world restrictions
+    // world restrictions
 
     @Test
     void givenPlayerInDisabledWorld_whenPrepareAnvil_thenResultNotSet() {
@@ -238,7 +238,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         assertNull(event.getResult());
     }
 
-    // -> enchantment state: KEEP
+    // enchantment state: KEEP
 
     @Test
     void givenEnchantmentInKEEPState_whenPrepareAnvil_thenKEPTEnchantNotInResult() {
@@ -256,7 +256,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         assertFalse(meta.hasStoredEnchant(enchantment("sharpness")), "KEEP enchant must not appear in split-off book");
     }
 
-    // -> KEEP leaves one splittable enchantment: it splits off, KEEP stays on the source
+    // KEEP leaves one splittable enchantment: it splits off, KEEP stays on the source
 
     @Test
     void givenTwoEnchantmentsWithOneKEEP_whenPrepareAnvil_thenSplittableEnchantInResult() {
@@ -274,7 +274,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         assertFalse(meta.hasStoredEnchant(enchantment("sharpness")), "KEEP enchantment must stay on the source");
     }
 
-    // -> DELETE leaves one splittable enchantment and nothing stays on the source: no result
+    // DELETE leaves one splittable enchantment and nothing stays on the source: no result
 
     @Test
     void givenTwoEnchantmentsWithOneDELETE_whenPrepareAnvil_thenNoResult() {
@@ -287,7 +287,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         assertNull(event.getResult(), "Splitting must not produce an empty result book");
     }
 
-    // -> permission check
+    // permission check
 
     @Test
     void givenPlayerWithoutPermission_whenPrepareAnvil_thenResultNotSet() {
@@ -301,7 +301,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         assertNull(event.getResult());
     }
 
-    // -> maintenance mode only blocks genuine plugin operations, and never messages from Prepare
+    // maintenance mode only blocks genuine plugin operations, and never messages from Prepare
 
     @Test
     void givenMaintenance_whenPrepareGenuineShatter_thenResultClearedWithoutMessage() {
@@ -335,7 +335,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> the chosen subset must be stable while the anvil inputs are unchanged (rename keystrokes re-fire Prepare)
+    // the chosen subset must be stable while the anvil inputs are unchanged (rename keystrokes re-fire Prepare)
 
     private String selectedKeys(PrepareAnvilEvent event) {
         EnchantmentStorageMeta meta = (EnchantmentStorageMeta) Objects.requireNonNull(event.getResult()).getItemMeta();
@@ -404,7 +404,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         assertTrue(seen.size() > 1, "clearSelection (operation completed) must force a fresh roll");
     }
 
-    // -> cooldown: Prepare only clears the result, it must not spam the cooldown message
+    // cooldown: Prepare only clears the result, it must not spam the cooldown message
 
     @Test
     void givenPlayerOnCooldown_whenPrepareFiresRepeatedly_thenResultClearedWithoutMessage() {

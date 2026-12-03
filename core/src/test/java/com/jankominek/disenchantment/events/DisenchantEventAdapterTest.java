@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class DisenchantEventAdapterTest extends DisenchantmentTestBase {
 
-    // -> happy path — one test per supported plugin
+    // happy path — one test per supported plugin
 
     @ParameterizedTest
     @ValueSource(strings = {"EcoEnchants", "AdvancedEnchantments", "EnchantsSquared",
@@ -58,7 +58,7 @@ class DisenchantEventAdapterTest extends DisenchantmentTestBase {
         assertEquals(5, meta.getStoredEnchantLevel(enchantment("sharpness")));
     }
 
-    // -> config filtering via adapter
+    // config filtering via adapter
 
     @Test
     void givenAdapterActive_withKEEPEnchant_thenKEPTEnchantNotInResult() {
@@ -79,7 +79,7 @@ class DisenchantEventAdapterTest extends DisenchantmentTestBase {
         assertTrue(meta.hasStoredEnchant(enchantment("efficiency")));
     }
 
-    // -> issue #73: a namespace-scoped adapter (e.g. Vane) that reports no vanilla
+    // issue #73: a namespace-scoped adapter (e.g. Vane) that reports no vanilla
     //    enchantments must NOT suppress collection of the item's real vanilla enchantments.
     //    A MockPluginAdapter with no enchantments returns an empty list for any item,
     //    reproducing how Vane's adapter ignores minecraft:* enchantments.
@@ -102,7 +102,7 @@ class DisenchantEventAdapterTest extends DisenchantmentTestBase {
         assertTrue(meta.hasStoredEnchant(enchantment("sharpness")));
     }
 
-    // -> issue #73: when an adapter is active AND the item also carries a real vanilla
+    // issue #73: when an adapter is active AND the item also carries a real vanilla
     //    enchantment, BOTH the vanilla and the adapter enchantments must appear in the result.
     //    (Vanilla is now collected unconditionally, in addition to the adapter's own keys.)
 
@@ -138,7 +138,7 @@ class DisenchantEventAdapterTest extends DisenchantmentTestBase {
         assertNull(event.getResult());
     }
 
-    // -> global gates still apply
+    // global gates still apply
 
     @Test
     void givenAdapterActive_pluginDisabled_thenResultNotSet() {
@@ -180,7 +180,7 @@ class DisenchantEventAdapterTest extends DisenchantmentTestBase {
         assertNull(event.getResult());
     }
 
-    // -> multiple adapters
+    // multiple adapters
 
     @Test
     void givenMultipleAdaptersActive_whenPrepareAnvil_thenAllEnchantmentsMergedInResult() {

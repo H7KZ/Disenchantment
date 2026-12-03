@@ -18,7 +18,7 @@ class SupportedPluginManagerTest extends DisenchantmentTestBase {
             "UberEnchant", "ExcellentEnchants", "Vane", "Zenchantments"
     };
 
-    // -> activation
+    // activation
 
     @ParameterizedTest
     @ValueSource(strings = {"EcoEnchants", "AdvancedEnchantments", "EnchantsSquared",
@@ -85,7 +85,7 @@ class SupportedPluginManagerTest extends DisenchantmentTestBase {
         assertEquals("EcoEnchants", SupportedPluginManager.getAllActivatedPluginsNames().get(0));
     }
 
-    // -> lookup
+    // lookup
 
     @Test
     void givenSupportedPlugin_getSupportedByName_returnsAdapter() {

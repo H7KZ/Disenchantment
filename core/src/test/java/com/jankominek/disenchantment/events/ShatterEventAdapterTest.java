@@ -25,7 +25,7 @@ class ShatterEventAdapterTest extends DisenchantmentTestBase {
         return new ItemStack(Material.ENCHANTED_BOOK);
     }
 
-    // -> happy path — one test per supported plugin
+    // happy path — one test per supported plugin
 
     @ParameterizedTest
     @ValueSource(strings = {"EcoEnchants", "AdvancedEnchantments", "EnchantsSquared",
@@ -62,7 +62,7 @@ class ShatterEventAdapterTest extends DisenchantmentTestBase {
         assertEquals(1, meta.getStoredEnchants().size());
     }
 
-    // -> config filtering via adapter
+    // config filtering via adapter
 
     @Test
     void givenAdapterActive_withKEEPEnchant_thenKEPTEnchantNotInResult() {
@@ -82,7 +82,7 @@ class ShatterEventAdapterTest extends DisenchantmentTestBase {
         assertFalse(meta.hasStoredEnchant(enchantment("sharpness")), "KEEP enchant must not appear in split-off book");
     }
 
-    // -> global gates still apply
+    // global gates still apply
 
     @Test
     void givenAdapterActive_pluginDisabled_thenResultNotSet() {

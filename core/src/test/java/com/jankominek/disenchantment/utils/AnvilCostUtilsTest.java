@@ -187,7 +187,7 @@ class AnvilCostUtilsTest extends DisenchantmentTestBase {
 
         assertEquals(100.0, cost, 0.0001, "An operation with nothing to price must not be free");
     }
-    // -> grindstone cost blocks
+    // grindstone cost blocks
 
     @Test
     void givenGrindstoneExtract_whenCountCost_thenUsesGrindstoneRepairBlock() {

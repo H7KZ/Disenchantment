@@ -113,7 +113,7 @@ class SpecialAnvilRecipeTest extends DisenchantmentTestBase {
         assertNotNull(SpecialAnvilRecipe.build());
     }
 
-    // -> reload may run on a region thread (Folia): the recipe manager belongs to the global region
+    // reload may run on a region thread (Folia): the recipe manager belongs to the global region
 
     @Test
     void givenFolia_whenReregistered_thenWorkIsHandedToTheGlobalScheduler() {

@@ -28,7 +28,7 @@ class BedrockConfigTest extends DisenchantmentTestBase {
                 Objects.requireNonNull(plugin.getResource(resource)), StandardCharsets.UTF_8));
     }
 
-    // -> defaults
+    // defaults
 
     @Test
     void givenBundledDefaults_thenFallbackIsOffAndBedrockOnly() {
@@ -53,7 +53,7 @@ class BedrockConfigTest extends DisenchantmentTestBase {
         assertEquals(Config.Bedrock.DEFAULT_PREFIXES, Config.Bedrock.getPrefixes());
     }
 
-    // -> detect
+    // detect
 
     @Test
     void givenLowercaseAndHyphenatedNames_whenReadingDetect_thenParsedLeniently() {
@@ -89,7 +89,7 @@ class BedrockConfigTest extends DisenchantmentTestBase {
         assertEquals(Config.Bedrock.DEFAULT_DETECT, Config.Bedrock.getDetect());
     }
 
-    // -> prefixes
+    // prefixes
 
     @Test
     void givenBlankEntries_whenReadingPrefixes_thenSkipped() {
@@ -105,7 +105,7 @@ class BedrockConfigTest extends DisenchantmentTestBase {
         assertEquals(Config.Bedrock.DEFAULT_PREFIXES, Config.Bedrock.getPrefixes());
     }
 
-    // -> totality
+    // totality
 
     static java.util.stream.Stream<Object> junk() {
         return ConfigTotalityTest.junk();
@@ -146,7 +146,7 @@ class BedrockConfigTest extends DisenchantmentTestBase {
         assertFalse(Config.Bedrock.isAllowJavaPlayers(), "a junk value must never open the menu to Java players");
     }
 
-    // -> validator
+    // validator
 
     @Test
     void givenBundledDefaults_whenValidating_thenNoBedrockProblems() {
@@ -186,7 +186,7 @@ class BedrockConfigTest extends DisenchantmentTestBase {
         assertTrue(issues.stream().anyMatch(i -> i.path().equals("bedrock.fallback-enable") && i.message().contains("bedrock.fallback-enabled")), issues.toString());
     }
 
-    // -> migration template
+    // migration template
 
     @Test
     void givenMigration13Template_thenBedrockSectionMatchesTheBundledConfig() {

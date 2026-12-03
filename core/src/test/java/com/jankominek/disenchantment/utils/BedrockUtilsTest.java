@@ -30,7 +30,7 @@ class BedrockUtilsTest extends DisenchantmentTestBase {
         org.geysermc.floodgate.api.FloodgateApi.reset();
     }
 
-    // -> UUID
+    // UUID
 
     @Test
     void givenFloodgateStyleUuid_whenViaUuid_thenDetected() {
@@ -45,7 +45,7 @@ class BedrockUtilsTest extends DisenchantmentTestBase {
         assertFalse(BedrockUtils.viaUuid(null));
     }
 
-    // -> prefix
+    // prefix
 
     @Test
     void givenConfiguredPrefix_whenViaPrefix_thenDetected() {
@@ -69,7 +69,7 @@ class BedrockUtilsTest extends DisenchantmentTestBase {
         assertFalse(BedrockUtils.viaPrefix("Steve", null));
     }
 
-    // -> reflection
+    // reflection
 
     @Test
     void givenFloodgateKnowsThePlayer_whenViaFloodgate_thenDetected() {
@@ -97,7 +97,7 @@ class BedrockUtilsTest extends DisenchantmentTestBase {
         assertFalse(BedrockUtils.viaGeyser(null));
     }
 
-    // -> order and combination
+    // order and combination
 
     @Test
     void givenSeveralMethods_whenAnyHits_thenDetected() {
@@ -122,7 +122,7 @@ class BedrockUtilsTest extends DisenchantmentTestBase {
         assertFalse(BedrockUtils.isBedrockPlayer(FLOODGATE_UUID, ".Steve", java.util.Arrays.asList((BedrockDetectMethod) null), PREFIXES));
     }
 
-    // -> through the config
+    // through the config
 
     @Test
     void givenDefaultConfig_whenPlayerNameHasPrefix_thenDetected() {

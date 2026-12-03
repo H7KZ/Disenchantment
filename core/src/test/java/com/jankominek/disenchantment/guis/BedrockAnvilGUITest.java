@@ -91,7 +91,7 @@ class BedrockAnvilGUITest extends DisenchantmentTestBase {
         EconomyTestSupport.uninstall();
     }
 
-    // -> helpers
+    // helpers
 
     private BedrockAnvilGUI open() {
         assertTrue(BedrockAnvilGUI.tryOpen(player, null), "the menu should open");

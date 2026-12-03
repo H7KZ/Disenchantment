@@ -18,13 +18,13 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class EventUtilsAdapterDisenchantTest extends DisenchantmentTestBase {
 
-    // -> helpers
+    // helpers
 
     private MockPluginAdapter adapter(IPluginEnchantment... enchants) {
         return new MockPluginAdapter("TestPlugin", enchants);
     }
 
-    // -> basic acceptance / rejection
+    // basic acceptance / rejection
 
     @Test
     void givenAdapterEnchantedSword_whenGetDisenchanted_thenReturnsAdapterEnchantments() {
@@ -106,7 +106,7 @@ class EventUtilsAdapterDisenchantTest extends DisenchantmentTestBase {
         assertEquals(3, result.size());
     }
 
-    // -> disabled material
+    // disabled material
 
     @Test
     void givenDisabledMaterial_whenGetDisenchanted_thenReturnsEmpty() {
@@ -128,7 +128,7 @@ class EventUtilsAdapterDisenchantTest extends DisenchantmentTestBase {
         assertFalse(result.isEmpty());
     }
 
-    // -> enchantment state: KEEP
+    // enchantment state: KEEP
 
     @Test
     void givenKEEPState_whenGetDisenchanted_thenEnchantmentFiltered() {
@@ -154,7 +154,7 @@ class EventUtilsAdapterDisenchantTest extends DisenchantmentTestBase {
         assertTrue(result.isEmpty());
     }
 
-    // -> enchantment state: DISABLE
+    // enchantment state: DISABLE
 
     @Test
     void givenDISABLEState_whenGetDisenchanted_thenEntireOperationBlocked() {
@@ -179,7 +179,7 @@ class EventUtilsAdapterDisenchantTest extends DisenchantmentTestBase {
         assertEquals(2, result.size());
     }
 
-    // -> enchantment state: DELETE
+    // enchantment state: DELETE
 
     @Test
     void givenDELETEState_withDeleteFalse_thenDeletedEnchantIncluded() {
@@ -204,7 +204,7 @@ class EventUtilsAdapterDisenchantTest extends DisenchantmentTestBase {
         assertEquals("sharpness", result.get(0).getKey());
     }
 
-    // -> findEnchantmentsToDelete
+    // findEnchantmentsToDelete
 
     @Test
     void givenMixedStates_whenFindToDelete_thenOnlyDELETEReturned() {

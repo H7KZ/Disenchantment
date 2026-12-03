@@ -23,7 +23,7 @@ class AnvilEventGuardsTest {
         return e;
     }
 
-    // -> whitelist: every click type EXCEPT a plain left/right pickup must be blocked
+    // whitelist: every click type EXCEPT a plain left/right pickup must be blocked
     //    (covers shift/number-key/swap/double-click/drops AND middle/creative clone AND any
     //    future ClickType added by the API — a whitelist degrades safely to "block")
 
@@ -34,7 +34,7 @@ class AnvilEventGuardsTest {
                 type + " must be treated as an unsafe result-slot click");
     }
 
-    // -> a normal pickup must remain allowed
+    // a normal pickup must remain allowed
 
     @Test
     void givenPlainLeftClick_whenGuardChecked_thenSafe() {
@@ -48,7 +48,7 @@ class AnvilEventGuardsTest {
                 "A plain right-click pickup must be allowed");
     }
 
-    // -> a null click (unstubbed mock) must not be treated as unsafe
+    // a null click (unstubbed mock) must not be treated as unsafe
 
     @Test
     void givenNullClick_whenGuardChecked_thenSafe() {

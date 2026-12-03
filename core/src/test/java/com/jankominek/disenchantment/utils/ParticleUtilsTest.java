@@ -27,7 +27,7 @@ class ParticleUtilsTest extends DisenchantmentTestBase {
         ParticleUtils.clearCache();
     }
 
-    // -> resolve
+    // resolve
 
     @Test
     void givenKnownName_whenResolve_thenParticleReturned() {
@@ -78,7 +78,7 @@ class ParticleUtilsTest extends DisenchantmentTestBase {
         assertSame(first, ParticleUtils.resolve(List.of("HEART")));
     }
 
-    // -> spawn
+    // spawn
 
     @Test
     void givenPlayerScope_whenSpawn_thenOnlyPlayerReceivesParticles() {
@@ -105,7 +105,7 @@ class ParticleUtilsTest extends DisenchantmentTestBase {
                 Mockito.anyInt(), Mockito.anyDouble(), Mockito.anyDouble(), Mockito.anyDouble(), Mockito.anyDouble());
     }
 
-    // -> location
+    // location
 
     @Test
     void givenAnvilWithLocation_whenEffectLocation_thenCentreTopOfBlock() {
@@ -134,7 +134,7 @@ class ParticleUtilsTest extends DisenchantmentTestBase {
         assertEquals(2.0, location.getZ());
     }
 
-    // -> config-driven
+    // config-driven
 
     @Test
     void givenParticlesDisabled_whenPlaySuccess_thenNothingSpawned() {

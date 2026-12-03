@@ -63,7 +63,7 @@ class GrindstoneListenerTest extends DisenchantmentTestBase {
         return sword;
     }
 
-    // -> class resolution
+    // class resolution
 
     @Test
     void givenNeitherPrepareClass_whenLookup_thenNull() throws Exception {
@@ -96,7 +96,7 @@ class GrindstoneListenerTest extends DisenchantmentTestBase {
         assertDoesNotThrow(() -> new GrindstoneListener(EventPriority.HIGHEST, EventPriority.HIGHEST));
     }
 
-    // -> class-absent path: feature stays usable through the tick-based fallback
+    // class-absent path: feature stays usable through the tick-based fallback
 
     @Test
     void givenNoPrepareEvent_whenConstructed_thenFlaggedUnavailable() throws Exception {
@@ -172,7 +172,7 @@ class GrindstoneListenerTest extends DisenchantmentTestBase {
         Mockito.verify(event).setResult(Mockito.argThat(item -> item != null && item.getType() == Material.ENCHANTED_BOOK));
     }
 
-    // -> a drag into the grindstone changes the inputs without a click event
+    // a drag into the grindstone changes the inputs without a click event
 
     private InventoryDragEvent dragOn(Player player, Inventory top) {
         InventoryDragEvent event = Mockito.mock(InventoryDragEvent.class);

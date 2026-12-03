@@ -47,7 +47,7 @@ class BedrockListenerTest extends DisenchantmentTestBase {
         return event;
     }
 
-    // -> sneak-click
+    // sneak-click
 
     @Test
     void givenBedrockPlayerSneakClicksAnvil_thenMenuOpensAndVanillaAnvilIsSuppressed() {
@@ -179,7 +179,7 @@ class BedrockListenerTest extends DisenchantmentTestBase {
         assertFalse(event.isCancelled());
     }
 
-    // -> close and quit hooks
+    // close and quit hooks
 
     @Test
     void givenInventoryClosedByTheServer_thenInputsReturned() {

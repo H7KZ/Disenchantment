@@ -33,7 +33,7 @@ class FeedbackUtilsTest extends DisenchantmentTestBase {
         FeedbackUtils.reset();
     }
 
-    // -> debounce
+    // debounce
 
     @Test
     void givenTwoRefusalsWithinOneSecond_whenSend_thenOnlyFirstSent() {
@@ -83,7 +83,7 @@ class FeedbackUtilsTest extends DisenchantmentTestBase {
         assertTrue(FeedbackUtils.sendRefusalMessage(player, "second"));
     }
 
-    // -> not-enough-xp gate
+    // not-enough-xp gate
 
     @Test
     void givenNotEnoughXpMessageDisabled_whenRefuse_thenNoMessageButSoundPlays() {
@@ -108,7 +108,7 @@ class FeedbackUtilsTest extends DisenchantmentTestBase {
         assertEquals(2, player.getHeardSounds().size(), "The sound is not debounced");
     }
 
-    // -> failure sound
+    // failure sound
 
     @Test
     void givenDefaults_whenPlayFailureSound_thenConfiguredKeyPlayedAsString() {

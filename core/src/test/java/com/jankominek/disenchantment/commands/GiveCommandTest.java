@@ -124,7 +124,7 @@ class GiveCommandTest extends DisenchantmentTestBase {
         assertSame(Give.command, CommandRegister.commands.get("give"));
     }
 
-    // -> tab completion
+    // tab completion
 
     @Test
     void givenPartialInput_whenComplete_thenSuggestsAnvilPlayersAndAmounts() {

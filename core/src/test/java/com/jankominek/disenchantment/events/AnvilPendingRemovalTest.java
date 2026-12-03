@@ -34,7 +34,7 @@ class AnvilPendingRemovalTest extends DisenchantmentTestBase {
         return new ItemStack(Material.BOOK, amount);
     }
 
-    // -> pending flag lifecycle
+    // pending flag lifecycle
 
     @Test
     void givenScheduledRemoval_whenTwoTicksPass_thenPendingClearsAndStackIsDecremented() {
@@ -64,7 +64,7 @@ class AnvilPendingRemovalTest extends DisenchantmentTestBase {
         Mockito.verify(anvil).setItem(1, null);
     }
 
-    // -> closing the anvil settles immediately and only once
+    // closing the anvil settles immediately and only once
 
     @Test
     void givenPendingRemoval_whenAnvilClosedEarly_thenSettledOnceAndDeferredTaskIsNoOp() {
@@ -84,7 +84,7 @@ class AnvilPendingRemovalTest extends DisenchantmentTestBase {
         assertEquals(2, written.getValue().getAmount(), "Early close must leave the player with one book fewer");
     }
 
-    // -> slot 1 changed meanwhile: never overwrite a foreign item, never resurrect more than is left
+    // slot 1 changed meanwhile: never overwrite a foreign item, never resurrect more than is left
 
     @Test
     void givenForeignItemInSlot1_whenRemovalRuns_thenSlotLeftUntouched() {
@@ -111,7 +111,7 @@ class AnvilPendingRemovalTest extends DisenchantmentTestBase {
         assertEquals(1, written.getValue().getAmount(), "Must not write back more books than the slot still holds");
     }
 
-    // -> lock listener
+    // lock listener
 
     @Test
     void givenPendingRemoval_whenOtherClickOrDragArrives_thenCancelledButOriginClickIsExempt() {

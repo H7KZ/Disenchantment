@@ -90,7 +90,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
         return book;
     }
 
-    // -> issue #73: with a namespace-scoped adapter (Vane) active, the split enchantment
+    // issue #73: with a namespace-scoped adapter (Vane) active, the split enchantment
     //    must still be stripped from the source book. Otherwise the split book is delivered
     //    while the source keeps every enchantment — a dupe.
 
@@ -116,7 +116,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
                 "Non-split enchantment must remain on the source book");
     }
 
-    // -> issue #76: an above-vanilla-max source level must survive to the delivered split book,
+    // issue #76: an above-vanilla-max source level must survive to the delivered split book,
     //    even when the anvil result slot carries a clamped-down level (simulates the server
     //    clamping the level during the PrepareAnvilEvent → result-slot round-trip).
 
@@ -141,7 +141,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
                 "Delivered book must carry the raw source level (4), not the clamped result-slot level (3) — issue #76");
     }
 
-    // -> a failed write is refunded AND the click is cancelled, or vanilla's own take would charge XP and eat the inputs
+    // a failed write is refunded AND the click is cancelled, or vanilla's own take would charge XP and eat the inputs
 
     @Test
     void givenWriteFailsAfterTheCharge_whenShatterClick_thenRefundedAndClickCancelled() {
@@ -167,7 +167,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> maintenance: the click on the (nulled) result slot of a genuine operation tells the player
+    // maintenance: the click on the (nulled) result slot of a genuine operation tells the player
 
     @Test
     void givenMaintenance_whenClickGenuineShatterSlot_thenPlayerMessagedAndNothingChanges() {
@@ -204,7 +204,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> economy: the charge and PreShatterEvent must cover only the split-off subset in the result
+    // economy: the charge and PreShatterEvent must cover only the split-off subset in the result
     //    book, not every eligible enchantment of the source book
 
     @Test
@@ -248,7 +248,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> economy robustness: a failed withdrawal must abort the operation
+    // economy robustness: a failed withdrawal must abort the operation
 
     @Test
     void givenWithdrawalFails_whenShatter_thenNothingHappensAndPlayerIsTold() {
@@ -273,7 +273,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> economy robustness: abortable preconditions run before the player is charged
+    // economy robustness: abortable preconditions run before the player is charged
 
     @Test
     void givenResultWithoutItemMeta_whenShatter_thenPlayerIsNotCharged() {
@@ -297,7 +297,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> a second operation is refused while the first one's blank-book removal is still pending
+    // a second operation is refused while the first one's blank-book removal is still pending
 
     @Test
     void givenPendingBookRemoval_whenSecondClickOnSameAnvil_thenRefusedUntilRemovalRan() {
@@ -323,7 +323,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
         assertFalse(AnvilEventGuards.isOperationPending(anvil), "Pending clears after the deferred removal");
     }
 
-    // -> success chance of 0.0 on the split enchantment: plain book + message, never an empty enchanted book
+    // success chance of 0.0 on the split enchantment: plain book + message, never an empty enchanted book
 
     @Test
     void givenZeroSuccessChance_whenShatter_thenPlainBookDeliveredWithMessage() {
@@ -338,7 +338,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
         assertNotNull(player.nextMessage(), "Player must be told the transfer failed");
     }
 
-    // -> unsafe click types are cancelled WITH feedback
+    // unsafe click types are cancelled WITH feedback
 
     @Test
     void givenNumberKeyClickOnGenuineShatter_whenClickResult_thenCancelledAndPlayerTold() {
@@ -353,7 +353,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
         Mockito.verify(lastMockAnvil, Mockito.never()).setItem(eq(0), Mockito.any());
         assertNotNull(player.nextMessage(), "Player must be told to take the result with a normal click");
     }
-    // -> Too Expensive!: the handler delivers ahead of vanilla's own pick-up check, so it enforces the 40 cap itself
+    // Too Expensive!: the handler delivers ahead of vanilla's own pick-up check, so it enforces the 40 cap itself
 
     @Test
     void givenCostOver40AndBypassOff_whenClick_thenRefusedAndNothingChanges() {
@@ -384,7 +384,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
         assertEquals(Material.ENCHANTED_BOOK, player.getItemOnCursor().getType());
     }
 
-    // -> an earlier veto (protection/shop plugin) wins
+    // an earlier veto (protection/shop plugin) wins
 
     @Test
     void givenClickAlreadyCancelled_whenClick_thenNothingIsChargedOrMoved() {

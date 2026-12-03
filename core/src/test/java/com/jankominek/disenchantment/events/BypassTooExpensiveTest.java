@@ -80,7 +80,7 @@ class BypassTooExpensiveTest extends DisenchantmentTestBase {
         return book;
     }
 
-    // -> real cost above the player's level: the click is cancelled WITH feedback naming the real cost
+    // real cost above the player's level: the click is cancelled WITH feedback naming the real cost
 
     @Test
     void givenBypassedCostAbovePlayerLevel_whenClickResult_thenPlayerToldTheRealCost() {
@@ -119,7 +119,7 @@ class BypassTooExpensiveTest extends DisenchantmentTestBase {
         assertTrue(message.contains("7"), "Message must name the required levels, got: " + message);
     }
 
-    // -> cached bypass cost must not outlive the anvil session
+    // cached bypass cost must not outlive the anvil session
 
     @Test
     void givenCachedBypassCost_whenPlayerQuits_thenCacheEntryRemoved() {

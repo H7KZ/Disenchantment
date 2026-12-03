@@ -45,7 +45,7 @@ class EraseUtilsTest extends DisenchantmentTestBase {
         return enchantments.stream().map(IPluginEnchantment::getKey).sorted().toList();
     }
 
-    // -> catalyst parsing
+    // catalyst parsing
 
     @Test
     void givenMixedCatalystList_whenParse_thenUnknownAndForbiddenSkipped() {
@@ -92,7 +92,7 @@ class EraseUtilsTest extends DisenchantmentTestBase {
         assertTrue(EraseUtils.isActive());
     }
 
-    // -> catalyst matching
+    // catalyst matching
 
     @Test
     void givenCatalystItem_whenIsCatalyst_thenMatchedByMaterialOnly() {
@@ -124,7 +124,7 @@ class EraseUtilsTest extends DisenchantmentTestBase {
         assertEquals(List.of("sharpness"), keys(EraseUtils.getErasableEnchantments(sword, new ItemStack(Material.AMETHYST_SHARD))));
     }
 
-    // -> basic selection
+    // basic selection
 
     @Test
     void givenEnchantedSwordAndCatalyst_whenGetErasable_thenAllEnchantmentsReturned() {
@@ -167,7 +167,7 @@ class EraseUtilsTest extends DisenchantmentTestBase {
         assertTrue(EraseUtils.getErasableEnchantments(tools, shard()).isEmpty());
     }
 
-    // -> enchantment states
+    // enchantment states
 
     @Test
     void givenKeepState_whenGetErasable_thenThatEnchantmentStays() {
@@ -216,7 +216,7 @@ class EraseUtilsTest extends DisenchantmentTestBase {
         assertEquals(List.of("sharpness"), keys(EraseUtils.getErasableEnchantments(enchantedSword("sharpness", 5), shard())));
     }
 
-    // -> curses
+    // curses
 
     @Test
     void givenCurse_whenGetErasable_thenCurseStaysByDefault() {
@@ -266,7 +266,7 @@ class EraseUtilsTest extends DisenchantmentTestBase {
         assertTrue(EraseUtils.isCurse(custom));
     }
 
-    // -> restrictions
+    // restrictions
 
     @Test
     void givenMaterialInDenylist_whenGetErasable_thenEmpty() {
@@ -297,7 +297,7 @@ class EraseUtilsTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> adapters
+    // adapters
 
     @Test
     void givenAdapter_whenGetErasable_thenAdapterEnchantmentsFiltered() {
@@ -317,7 +317,7 @@ class EraseUtilsTest extends DisenchantmentTestBase {
                 new ItemStack(Material.DIAMOND_SWORD), new ItemStack(Material.DIAMOND), false, adapter, world()).isEmpty());
     }
 
-    // -> result
+    // result
 
     @Test
     void givenSelection_whenBuildResult_thenErasedRemovedOthersAndMetaKept() {
@@ -340,7 +340,7 @@ class EraseUtilsTest extends DisenchantmentTestBase {
         assertTrue(sword.containsEnchantment(enchantment("sharpness")), "The source item must not be mutated");
     }
 
-    // -> prepared-result marker
+    // prepared-result marker
 
     @Test
     void givenBuiltResult_whenMarked_thenRecognisedAndSourceIsNot() {

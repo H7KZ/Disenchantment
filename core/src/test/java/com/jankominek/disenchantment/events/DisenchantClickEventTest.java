@@ -91,7 +91,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         return book;
     }
 
-    // -> B3: null secondItem must abort before slot 0 is touched
+    // B3: null secondItem must abort before slot 0 is touched
 
     @Test
     void givenNullSecondSlot_whenClickResult_thenSlot0NotModified() {
@@ -104,7 +104,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         Mockito.verify(lastMockAnvil, Mockito.never()).setItem(eq(0), Mockito.any());
     }
 
-    // -> cancelling PreDisenchantEvent aborts the operation
+    // cancelling PreDisenchantEvent aborts the operation
 
     @Test
     void givenListenerCancelsPreEvent_whenClickResult_thenSlot0NotModified() {
@@ -125,7 +125,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         assertTrue(player.getItemOnCursor().getType().isAir(), "Cursor must stay empty when operation is cancelled");
     }
 
-    // -> getSlot() == 2 on the player's own inventory (third hotbar slot) is not the result slot
+    // getSlot() == 2 on the player's own inventory (third hotbar slot) is not the result slot
 
     @Test
     void givenClickOnPlayerInventorySlotTwo_whenClickResult_thenNoOperation() {
@@ -141,7 +141,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         assertEquals(10, player.getLevel(), "XP must not be charged for a non-result-slot click");
     }
 
-    // -> cooldown must not block vanilla anvil results (repair/rename)
+    // cooldown must not block vanilla anvil results (repair/rename)
 
     @Test
     void givenPlayerOnCooldown_whenClickVanillaAnvilResult_thenClickNotCancelled() {
@@ -160,7 +160,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> cooldown still blocks a genuine disenchant
+    // cooldown still blocks a genuine disenchant
 
     @Test
     void givenPlayerOnCooldown_whenClickDisenchantResult_thenCancelled() {
@@ -181,7 +181,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> happy path: enchantment removed from source item
+    // happy path: enchantment removed from source item
 
     @Test
     void givenValidDisenchant_whenClickResult_thenEnchantmentRemovedFromSource() {
@@ -197,7 +197,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         assertFalse(captor.getValue().containsEnchantment(sharpness), "Sharpness must be removed from source item");
     }
 
-    // -> happy path: result book lands on cursor
+    // happy path: result book lands on cursor
 
     @Test
     void givenValidDisenchant_whenClickResult_thenBookPlacedOnCursor() {
@@ -210,7 +210,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         assertEquals(Material.ENCHANTED_BOOK, player.getItemOnCursor().getType(), "Result book must be placed on cursor");
     }
 
-    // -> issue #73: with a namespace-scoped adapter (Vane) active, a vanilla enchantment
+    // issue #73: with a namespace-scoped adapter (Vane) active, a vanilla enchantment
     //    must still be stripped from the source item. Otherwise the book is delivered while
     //    the item keeps its enchantment — a dupe.
 
@@ -230,7 +230,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
                 "Sharpness must be removed from source item even when a namespace-scoped adapter is active (issue #73)");
     }
 
-    // -> plugin disabled
+    // plugin disabled
 
     @Test
     void givenPluginDisabled_whenClickResult_thenNoChanges() {
@@ -244,7 +244,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         Mockito.verify(lastMockAnvil, Mockito.never()).setItem(eq(0), Mockito.any());
     }
 
-    // -> Creative-mode: PostDisenchantEvent must report xpCost=0 and economyCost=0
+    // Creative-mode: PostDisenchantEvent must report xpCost=0 and economyCost=0
 
     @Test
     void givenCreativePlayer_whenDisenchant_thenPostEventReportsZeroCosts() {
@@ -268,7 +268,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         assertEquals(0.0, captured.get().getEconomyCost(), "Creative players must report economyCost=0");
     }
 
-    // -> success chance of 0.0 on every enchantment: the player gets a plain book and a message,
+    // success chance of 0.0 on every enchantment: the player gets a plain book and a message,
     //    never an empty enchanted book
 
     @Test
@@ -313,7 +313,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         assertNull(player.nextMessage(), "No failure message when something transferred");
     }
 
-    // -> issue #76: an above-vanilla-max source level must survive to the delivered book, even
+    // issue #76: an above-vanilla-max source level must survive to the delivered book, even
     //    when the anvil result slot carries a clamped-down level (simulates the server clamping
     //    the level during the PrepareAnvilEvent → result-slot round-trip).
 
@@ -337,7 +337,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
                 "Delivered book must carry the raw source level (4), not the clamped result-slot level (3) — issue #76");
     }
 
-    // -> PreDisenchantEvent enchantment list: removing from list prevents that DELETE from running
+    // PreDisenchantEvent enchantment list: removing from list prevents that DELETE from running
 
     @Test
     void givenListenerRemovesDeleteEnchantmentFromPreEvent_thenEnchantmentNotDeletedFromSource() {
@@ -368,7 +368,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
                 "Mending must remain on source when removed from PreDisenchantEvent list");
     }
 
-    // -> a failed write is refunded AND the click is cancelled, or vanilla's own take would charge XP and eat the inputs
+    // a failed write is refunded AND the click is cancelled, or vanilla's own take would charge XP and eat the inputs
 
     @Test
     void givenWriteFailsAfterTheCharge_whenDisenchantClick_thenRefundedAndClickCancelled() {
@@ -394,7 +394,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> a failure AFTER the items were delivered (a Post listener) is not a write failure: items stay delivered, click not cancelled
+    // a failure AFTER the items were delivered (a Post listener) is not a write failure: items stay delivered, click not cancelled
 
     @Test
     void givenPostListenerThrows_whenDisenchantClick_thenItemsStayDeliveredAndClickNotCancelled() {
@@ -417,7 +417,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         Mockito.verify(event, Mockito.never()).setCancelled(true);
     }
 
-    // -> maintenance: the click on the (nulled) result slot of a genuine operation tells the player
+    // maintenance: the click on the (nulled) result slot of a genuine operation tells the player
 
     @Test
     void givenMaintenance_whenClickGenuineDisenchantSlot_thenPlayerMessagedAndNothingChanges() {
@@ -455,7 +455,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> economy: the charge must cover exactly the enchantments transferred to the result book
+    // economy: the charge must cover exactly the enchantments transferred to the result book
     //    (what the Prepare action bar showed), not DELETE-state enchantments that are only destroyed
 
     @Test
@@ -499,7 +499,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> economy robustness: a failed withdrawal must abort the operation
+    // economy robustness: a failed withdrawal must abort the operation
 
     @Test
     void givenWithdrawalFails_whenDisenchant_thenNothingHappensAndPlayerIsTold() {
@@ -524,7 +524,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> economy robustness: abortable preconditions run before the player is charged
+    // economy robustness: abortable preconditions run before the player is charged
 
     @Test
     void givenResultWithoutItemMeta_whenDisenchant_thenPlayerIsNotCharged() {
@@ -548,7 +548,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> a second operation is refused while the first one's blank-book removal is still pending
+    // a second operation is refused while the first one's blank-book removal is still pending
 
     @Test
     void givenPendingBookRemoval_whenSecondClickOnSameAnvil_thenRefusedUntilRemovalRan() {
@@ -575,7 +575,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         assertFalse(AnvilEventGuards.isOperationPending(anvil), "Pending clears after the deferred removal");
     }
 
-    // -> unsafe click types are cancelled WITH feedback
+    // unsafe click types are cancelled WITH feedback
 
     @Test
     void givenShiftClickOnGenuineDisenchant_whenClickResult_thenCancelledAndPlayerTold() {
@@ -604,7 +604,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         assertNull(player.nextMessage());
     }
 
-    // -> feedback: refused clicks play the failure sound, the message is debounced
+    // feedback: refused clicks play the failure sound, the message is debounced
 
     @Test
     void givenNotEnoughLevels_whenClickResult_thenCancelledWithFailureSoundAndOneDebouncedMessage() {
@@ -669,7 +669,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
 
         assertTrue(player.getHeardSounds().isEmpty());
     }
-    // -> Too Expensive!: the handler delivers ahead of vanilla's own pick-up check, so it enforces the 40 cap itself
+    // Too Expensive!: the handler delivers ahead of vanilla's own pick-up check, so it enforces the 40 cap itself
 
     @Test
     void givenCostOver40AndBypassOff_whenClick_thenRefusedAndNothingChanges() {
@@ -700,7 +700,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         assertEquals(Material.ENCHANTED_BOOK, player.getItemOnCursor().getType());
     }
 
-    // -> an earlier veto (protection/shop plugin) wins
+    // an earlier veto (protection/shop plugin) wins
 
     @Test
     void givenClickAlreadyCancelled_whenClick_thenNothingIsChargedOrMoved() {

@@ -89,7 +89,7 @@ class PreviewLoreFlowTest extends DisenchantmentTestBase {
         return lore == null ? List.of() : lore;
     }
 
-    // -> Prepare (disenchant)
+    // Prepare (disenchant)
 
     @Test
     void givenDefaults_whenPrepareDisenchant_thenResultListsTransfersAndCostAsMarkedPreview() {
@@ -160,7 +160,7 @@ class PreviewLoreFlowTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> Prepare (shatter)
+    // Prepare (shatter)
 
     @Test
     void givenDefaults_whenPrepareShatter_thenResultIsMarkedPreview() {
@@ -175,7 +175,7 @@ class PreviewLoreFlowTest extends DisenchantmentTestBase {
         assertTrue(lore(result).get(0).contains("Transfers"), lore(result).get(0));
     }
 
-    // -> Click (disenchant): the delivered book is clean
+    // Click (disenchant): the delivered book is clean
 
     @Test
     void givenPreparedBook_whenClickDisenchant_thenDeliveredBookHasNoPreviewLore() {
@@ -248,7 +248,7 @@ class PreviewLoreFlowTest extends DisenchantmentTestBase {
         assertTrue(player.getItemOnCursor().getType().isAir());
     }
 
-    // -> Click (shatter)
+    // Click (shatter)
 
     @Test
     void givenPreparedShatterBook_whenClickShatter_thenDeliveredBookHasNoPreviewLore() {

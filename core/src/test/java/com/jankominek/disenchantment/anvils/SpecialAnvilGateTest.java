@@ -46,7 +46,7 @@ class SpecialAnvilGateTest extends DisenchantmentTestBase {
         player.setLevel(30);
     }
 
-    // -> helpers
+    // helpers
 
     private AnvilInventory anvilInventory(Location location) {
         AnvilInventory inv = Mockito.mock(AnvilInventory.class);
@@ -110,7 +110,7 @@ class SpecialAnvilGateTest extends DisenchantmentTestBase {
         return event;
     }
 
-    // -> gate: ALL
+    // gate: ALL
 
     @Test
     void givenAllMode_whenCheckedAnywhere_thenAllowed() {
@@ -119,7 +119,7 @@ class SpecialAnvilGateTest extends DisenchantmentTestBase {
         assertTrue(AnvilEventGuards.isAnvilAllowed(null, player));
     }
 
-    // -> gate: MARKED
+    // gate: MARKED
 
     @Test
     void givenMarkedMode_whenAnvilMarked_thenAllowed() {
@@ -169,7 +169,7 @@ class SpecialAnvilGateTest extends DisenchantmentTestBase {
         assertTrue(AnvilEventGuards.isAnvilAllowed(anvilInventory(stone.getLocation()), player));
     }
 
-    // -> gate: BLOCK_BELOW
+    // gate: BLOCK_BELOW
 
     @Test
     void givenBlockBelowMode_whenStandingOnConfiguredBlock_thenAllowed() {
@@ -208,7 +208,7 @@ class SpecialAnvilGateTest extends DisenchantmentTestBase {
         assertFalse(AnvilEventGuards.isAnvilAllowed(anvilInventory(anvilLocation()), player));
     }
 
-    // -> disenchant prepare
+    // disenchant prepare
 
     @Test
     void givenMarkedMode_whenDisenchantPrepareAtUnmarkedAnvil_thenNoPluginResult() {
@@ -255,7 +255,7 @@ class SpecialAnvilGateTest extends DisenchantmentTestBase {
         assertNotNull(accepted.getResult());
     }
 
-    // -> shatter prepare
+    // shatter prepare
 
     @Test
     void givenMarkedMode_whenShatterPrepareAtUnmarkedAnvil_thenNoPluginResult() {
@@ -278,7 +278,7 @@ class SpecialAnvilGateTest extends DisenchantmentTestBase {
         assertNotNull(event.getResult());
     }
 
-    // -> vanilla anvil use is untouched
+    // vanilla anvil use is untouched
 
     @Test
     void givenMarkedMode_whenVanillaRepairPrepareAtAnyAnvil_thenNeverTouched() {
@@ -306,7 +306,7 @@ class SpecialAnvilGateTest extends DisenchantmentTestBase {
         Mockito.verify(lastClickAnvil, Mockito.never()).setItem(Mockito.anyInt(), Mockito.any());
     }
 
-    // -> disenchant / shatter click
+    // disenchant / shatter click
 
     @Test
     void givenMarkedMode_whenDisenchantClickAtUnmarkedAnvil_thenRefusedAndNothingChanges() {
@@ -406,7 +406,7 @@ class SpecialAnvilGateTest extends DisenchantmentTestBase {
         assertEquals(30, player.getLevel());
     }
 
-    // -> hint message
+    // hint message
 
     @Test
     void givenHintEnabled_whenDisenchantPrepareAtRefusedAnvil_thenHintSentOnceAndNoResult() {

@@ -61,7 +61,7 @@ class SettleOrderingTest extends DisenchantmentTestBase {
         setConfig("erase.economy.cost", 75.0);
     }
 
-    // -> the item is built before anything is charged
+    // the item is built before anything is charged
 
     @Test
     void givenAdapterThrowsWhileBuildingEraseResult_whenSettle_thenNothingWasCharged() {
@@ -82,7 +82,7 @@ class SettleOrderingTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> a failure while writing refunds both payments
+    // a failure while writing refunds both payments
 
     @Test
     void givenWriteFailsAfterPayment_whenSettleErase_thenXpAndMoneyAreGivenBack() {
@@ -143,7 +143,7 @@ class SettleOrderingTest extends DisenchantmentTestBase {
         assertEquals(13, player.getLevel());
     }
 
-    // -> the XP is re-checked once the economy has been charged
+    // the XP is re-checked once the economy has been charged
 
     @Test
     void givenLevelsVanishDuringEconomyWithdrawal_whenSettle_thenMoneyRefundedAndNothingWritten() {
@@ -192,7 +192,7 @@ class SettleOrderingTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> a failed write restores the three input slots, the cursor and the pending removal, not only the payment
+    // a failed write restores the three input slots, the cursor and the pending removal, not only the payment
 
     /** An anvil whose slots 0-2 live in an array, so a restore is observable. */
     private static AnvilInventory statefulAnvil(ItemStack... slots) {

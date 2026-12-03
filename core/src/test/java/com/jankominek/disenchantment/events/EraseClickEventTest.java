@@ -104,7 +104,7 @@ class EraseClickEventTest extends DisenchantmentTestBase {
         assertEquals(level, player.getLevel(), "XP must not be charged");
     }
 
-    // -> happy path
+    // happy path
 
     @Test
     void givenValidErase_whenClick_thenCancelledAndResultOnCursorWithoutEnchantments() {
@@ -203,7 +203,7 @@ class EraseClickEventTest extends DisenchantmentTestBase {
         assertEquals(0.0, captured.get().getEconomyCost());
     }
 
-    // -> API events
+    // API events
 
     @Test
     void givenValidErase_whenClick_thenPostEventCarriesResultErasedAndCosts() {
@@ -282,7 +282,7 @@ class EraseClickEventTest extends DisenchantmentTestBase {
         assertTrue(cursor.containsEnchantment(enchantment("unbreaking")));
     }
 
-    // -> refusals leave everything untouched (no dupe, no loss)
+    // refusals leave everything untouched (no dupe, no loss)
 
     @Test
     void givenNotEnoughLevels_whenClick_thenCancelledNothingChangedAndPlayerTold() {
@@ -386,7 +386,7 @@ class EraseClickEventTest extends DisenchantmentTestBase {
         assertNothingChanged(player, 20);
     }
 
-    // -> not an erase: stay out of the way
+    // not an erase: stay out of the way
 
     @Test
     void givenEraseDisabled_whenClick_thenIgnored() {
@@ -481,7 +481,7 @@ class EraseClickEventTest extends DisenchantmentTestBase {
         assertNothingChanged(player, 20);
     }
 
-    // -> economy
+    // economy
 
     @Test
     void givenEconomyEnabled_whenClick_thenChargedFromEraseEconomyBlock() {
@@ -549,7 +549,7 @@ class EraseClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // -> special anvils: the gate fails closed at click time
+    // special anvils: the gate fails closed at click time
 
     @Test
     void givenMarkedModeAndVirtualAnvil_whenClick_thenCancelledResultClearedInputsUntouched() {
@@ -595,7 +595,7 @@ class EraseClickEventTest extends DisenchantmentTestBase {
         assertNothingChanged(player, 20);
     }
 
-    // -> Too Expensive!
+    // Too Expensive!
 
     @Test
     void givenCostOver40AndBypassOff_whenClick_thenRefusedLikeVanilla() {
@@ -642,7 +642,7 @@ class EraseClickEventTest extends DisenchantmentTestBase {
         assertEquals(21, player.getLevel());
     }
 
-    // -> an earlier veto wins
+    // an earlier veto wins
 
     @Test
     void givenClickAlreadyCancelled_whenClick_thenNothingIsChargedOrMoved() {
@@ -657,7 +657,7 @@ class EraseClickEventTest extends DisenchantmentTestBase {
         assertNull(player.nextMessage());
     }
 
-    // -> a failed LATER write (slot 2, after slots 0 and 1 were already written) is rolled back and the click cancelled
+    // a failed LATER write (slot 2, after slots 0 and 1 were already written) is rolled back and the click cancelled
 
     @Test
     void givenSlot2WriteFailsAfterTheCharge_whenEraseClick_thenSlotsRestoredRefundedAndClickCancelled() {

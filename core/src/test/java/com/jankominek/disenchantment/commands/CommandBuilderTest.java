@@ -26,7 +26,7 @@ class CommandBuilderTest extends DisenchantmentTestBase {
         );
     }
 
-    // -> argument validation
+    // argument validation
 
     @Test
     void givenValidArg_whenExecute_thenCommandRuns() {

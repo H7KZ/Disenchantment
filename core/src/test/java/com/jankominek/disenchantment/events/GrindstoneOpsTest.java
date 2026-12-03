@@ -42,7 +42,7 @@ class GrindstoneOpsTest extends DisenchantmentTestBase {
         return GrindstoneOps.computeTransfer(source, target, server.addPlayer());
     }
 
-    // -> extraction: reuses the disenchant pipeline
+    // extraction: reuses the disenchant pipeline
 
     @Test
     void givenEnchantedSwordAndBlankBook_whenCollectExtract_thenEnchantmentsCollected() {
@@ -129,7 +129,7 @@ class GrindstoneOpsTest extends DisenchantmentTestBase {
         assertEquals(1, meta.getStoredEnchantLevel(enchantment("mending")));
     }
 
-    // -> transfer
+    // transfer
 
     @Test
     void givenCompatibleEnchantments_whenComputeTransfer_thenOnlyCompatibleMove() {

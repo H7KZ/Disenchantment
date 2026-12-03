@@ -32,7 +32,7 @@ class Migration12Test extends DisenchantmentTestBase {
         return template;
     }
 
-    // -> populated old lists move into nested list with DENYLIST mode; stale flat keys dropped
+    // populated old lists move into nested list with DENYLIST mode; stale flat keys dropped
 
     @Test
     void givenPopulatedFlatLists_whenMigrated_thenMovedToNestedWithDenylist() {
@@ -61,7 +61,7 @@ class Migration12Test extends DisenchantmentTestBase {
         assertFalse(result.contains("shatterment.disabled-materials"), "stale flat key must be removed");
     }
 
-    // -> empty/absent old lists still yield empty nested lists with DENYLIST mode (behaviour unchanged)
+    // empty/absent old lists still yield empty nested lists with DENYLIST mode (behaviour unchanged)
 
     @Test
     void givenEmptyFlatLists_whenMigrated_thenEmptyNestedListsWithDenylist() {

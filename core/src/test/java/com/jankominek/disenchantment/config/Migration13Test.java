@@ -43,7 +43,7 @@ class Migration13Test extends DisenchantmentTestBase {
         return old;
     }
 
-    // -> new keys
+    // new keys
 
     @Test
     void givenV12Config_whenMigrated_thenNewKeysGetDefaults() {
@@ -144,7 +144,7 @@ class Migration13Test extends DisenchantmentTestBase {
         assertEquals(30, result.getInt("feedback.particles.count"), "Untouched siblings keep the template default");
     }
 
-    // -> existing values preserved
+    // existing values preserved
 
     @Test
     void givenV12Config_whenMigrated_thenExistingValuesPreserved() {
@@ -176,7 +176,7 @@ class Migration13Test extends DisenchantmentTestBase {
         assertEquals(30, result.getInt("logging.operations-retention-days"));
     }
 
-    // -> chain through the real orchestrator against the bundled config.yml
+    // chain through the real orchestrator against the bundled config.yml
 
     @Test
     void givenV12Config_whenFullMigrationApplied_thenMatchesBundledSchema() {
@@ -194,7 +194,7 @@ class Migration13Test extends DisenchantmentTestBase {
                 "Migrated config must contain every key of the bundled config.yml");
     }
 
-    // -> special anvils section
+    // special anvils section
 
     @Test
     void givenV12Config_whenMigrated_thenSpecialAnvilsGetDefaults() {
@@ -226,7 +226,7 @@ class Migration13Test extends DisenchantmentTestBase {
         assertEquals("LAPIS_BLOCK", result.getString("special-anvils.block-below"), "untouched keys keep defaults");
     }
 
-    // -> accessors
+    // accessors
 
     @Test
     void givenDefaults_whenReadAccessors_thenDefaults() {
@@ -251,7 +251,7 @@ class Migration13Test extends DisenchantmentTestBase {
         assertEquals(0, Config.getOperationsRetentionDays());
     }
 
-    // -> grindstone section
+    // grindstone section
 
     @Test
     void givenV12Config_whenMigrated_thenGrindstoneDefaultsAreOffAndPrioritiesPresent() {
@@ -324,7 +324,7 @@ class Migration13Test extends DisenchantmentTestBase {
         return keys;
     }
 
-    // -> locales follows the template, never a stale list from the old config
+    // locales follows the template, never a stale list from the old config
 
     @Test
     void givenV12ConfigWithStaleLocales_whenMigrated_thenTemplateLocalesKept() {

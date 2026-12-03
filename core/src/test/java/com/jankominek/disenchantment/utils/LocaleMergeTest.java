@@ -37,7 +37,7 @@ class LocaleMergeTest extends DisenchantmentTestBase {
         return keys;
     }
 
-    // -> merge behaviour
+    // merge behaviour
 
     @Test
     void givenOldLocaleMissingKeys_whenSetup_thenMissingKeysAddedAndUserValuesKept() throws IOException {
@@ -81,7 +81,7 @@ class LocaleMergeTest extends DisenchantmentTestBase {
         assertEquals(broken, Files.readString(localeFile("en").toPath(), StandardCharsets.UTF_8));
     }
 
-    // -> bundled locales stay in sync
+    // bundled locales stay in sync
 
     @Test
     void bundledLocalesDefineTheSameKeys() {

@@ -52,7 +52,7 @@ class AnvilCommandTest extends DisenchantmentTestBase {
         new CommandRegister().onCommand(sender, pluginCommand, "disenchant", args);
     }
 
-    // -> the command itself
+    // the command itself
 
     @Test
     void givenBedrockPlayerWithDefaults_whenAnvil_thenMenuOpens() {
@@ -116,7 +116,7 @@ class AnvilCommandTest extends DisenchantmentTestBase {
         assertEquals(prefixed(I18n.Messages.specialAnvilRequired()), plain(bedrock.nextMessage()));
     }
 
-    // -> permissions
+    // permissions
 
     @Test
     void givenDefaultPermissions_thenEveryPlayerMayRunAnvil() {
@@ -169,7 +169,7 @@ class AnvilCommandTest extends DisenchantmentTestBase {
         assertEquals(prefixed(I18n.Messages.requiresPermission()), plain(user.nextMessage()));
     }
 
-    // -> tab completion and help
+    // tab completion and help
 
     @Test
     void givenNonOp_whenTabCompleting_thenOnlyAnvilIsSuggested() {
