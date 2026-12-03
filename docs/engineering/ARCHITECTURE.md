@@ -80,7 +80,7 @@ MINECRAFT_1_21_4((byte) 20, "1_21_4", "1.21.4", "v1_21_R1"),
 //               ordinal    underlined  dotted    nmsModule
 ```
 
-The `ordinal` (byte) enables `currentVersionOlderThan` / `currentVersionNewerThan` comparisons used in features that
+The byte `value` enables `currentVersionAtMost` / `currentVersionAtLeast` comparisons used in features that
 need to vary behaviour by MC version without adding another NMS module.
 
 **Version mapping table:**

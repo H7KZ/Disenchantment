@@ -116,7 +116,7 @@ Maps every supported Minecraft release to its NMS module.
 | `MINECRAFT_1_18`    | 1          | `1.18`        | `v1_18_R1` |
 | `INCOMPATIBLE`      | -1         | null          | null       |
 
-The `value` (byte) field is used only for `currentVersionOlderThan()` / `currentVersionNewerThan()` comparisons.
+The `value` (byte) field is used only for `currentVersionAtMost()` / `currentVersionAtLeast()` comparisons.
 
 ### Version Detection (`resolve()`)
 
@@ -131,18 +131,18 @@ dotted version; enum order does not matter.
 4. No version can be parsed, or older than every entry (below 1.18) -> `INCOMPATIBLE` (`nmsVersion` is `null`, so
    `NMSMapper.setup()` returns `null` and the plugin disables itself).
 
-The byte `value` exists only for `currentVersionOlderThan()` / `currentVersionNewerThan()`. Values must not decrease
+The byte `value` exists only for `currentVersionAtMost()` / `currentVersionAtLeast()`. Values must not decrease
 from older to newer releases; releases the code never needs to tell apart may share one (1.21.9 to 1.21.11 share 25).
 Both comparisons are inclusive (`<=` / `>=`). Tests: `MinecraftVersionDetectionTest`, `MinecraftVersionTest`.
 
 ### Utility Methods
 
 ```java
-public static boolean currentVersionOlderThan(MinecraftVersion version)
+public static boolean currentVersionAtMost(MinecraftVersion version)
 // Returns true if serverVersion.value <= version.value.
 // Returns false if serverVersion is INCOMPATIBLE.
 
-public static boolean currentVersionNewerThan(MinecraftVersion version)
+public static boolean currentVersionAtLeast(MinecraftVersion version)
 // Returns true if serverVersion.value >= version.value.
 // Returns false if serverVersion is INCOMPATIBLE.
 

@@ -36,7 +36,7 @@ This is the most common case for patch releases.
 
 A patch release of a known line (for example 1.21.12) already resolves to that line's module, and a newer line resolves
 to `LATEST`; see [internals/NMS.md](../internals/NMS.md#version-detection-resolve). Add an entry only when code must
-compare against the new version (`currentVersionOlderThan` / `currentVersionNewerThan`) or for clarity in diagnostics.
+compare against the new version (`currentVersionAtMost` / `currentVersionAtLeast`) or for clarity in diagnostics.
 No BuildTools run is needed: the build only uses the Spigot version each module pins in its `pom.xml`.
 
 ### Step 2 - Add an entry to MinecraftVersion.java

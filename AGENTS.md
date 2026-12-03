@@ -64,14 +64,14 @@ updated.
   registration, `migration: 14`). Missing config keys are not merged in; missing locale keys are.
 - **Version detection is numeric.** A patch of a known line already maps to that line's module, and anything newer than
   the table maps to `LATEST`. Often no code change is needed for a new Minecraft version.
-- **`currentVersionOlderThan` / `NewerThan` are inclusive** (`<=` / `>=`).
+- **`MinecraftVersion.currentVersionAtMost` / `AtLeast` compare the byte `value`**, inclusively; versions that share a
+  value (1.21.9 to 1.21.11) compare as equal.
 - **Commands use colons** (`disenchant:worlds`), and `CommandRegister` checks `disenchantment.command.use` for every
   subcommand except `anvil`.
 - **Adapters live in a top-level `plugins` package** of each `v1_*` module, with their JARs in `libs/` as `system`
   dependencies.
 - **The blank-book removal waits 2 ticks** because EnchantsSquared rewrites the slot one tick later; do not make it
   synchronous.
-- **Handlers read `Config.isPluginEnabled()`**, not the `Disenchantment.enabled` static.
 - **Tests extend `DisenchantmentTestBase`** (MockBukkit + `MockNMS`); it resets the static globals. Use
   `setConfig(key, value)`, which also clears config caches.
 

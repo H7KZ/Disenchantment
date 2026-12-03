@@ -1,9 +1,12 @@
 package com.jankominek.disenchantment.nms;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Version detection must be numeric and exact - a substring match would map 1.21.12 to
@@ -46,5 +49,23 @@ class MinecraftVersionTest {
     })
     void resolve(String serverVersion, String bukkitVersion, MinecraftVersion expected) {
         assertEquals(expected, MinecraftVersion.resolve(serverVersion, bukkitVersion));
+    }
+
+    @Test
+    void atMostAndAtLeastAreInclusive() {
+        MinecraftVersion v = MinecraftVersion.MINECRAFT_1_21_4;
+
+        assertTrue(MinecraftVersion.isAtMost(v, v));
+        assertTrue(MinecraftVersion.isAtLeast(v, v));
+        assertTrue(MinecraftVersion.isAtMost(MinecraftVersion.MINECRAFT_1_20_6, v));
+        assertFalse(MinecraftVersion.isAtLeast(MinecraftVersion.MINECRAFT_1_20_6, v));
+        assertTrue(MinecraftVersion.isAtLeast(MinecraftVersion.LATEST, v));
+        assertFalse(MinecraftVersion.isAtMost(MinecraftVersion.LATEST, v));
+    }
+
+    @Test
+    void anIncompatibleServerIsNeitherOlderNorNewer() {
+        assertFalse(MinecraftVersion.isAtMost(MinecraftVersion.INCOMPATIBLE, MinecraftVersion.LATEST));
+        assertFalse(MinecraftVersion.isAtLeast(MinecraftVersion.INCOMPATIBLE, MinecraftVersion.MINECRAFT_1_18));
     }
 }

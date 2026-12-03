@@ -165,27 +165,37 @@ public enum MinecraftVersion {
     }
 
     /**
-     * Checks whether the current server version is older than or equal to the given version.
+     * Checks whether the current server version is at most the given version (inclusive). Versions that
+     * share a {@code value} compare as equal.
      *
      * @param version the version to compare against
      * @return {@code true} if the server version is older than or equal to {@code version},
      * or {@code false} if the server version is incompatible
      */
-    public static boolean currentVersionOlderThan(MinecraftVersion version) {
-        if (Holder.SERVER_VERSION == MinecraftVersion.INCOMPATIBLE) return false;
-        return Holder.SERVER_VERSION.value <= version.value;
+    public static boolean currentVersionAtMost(MinecraftVersion version) {
+        return isAtMost(Holder.SERVER_VERSION, version);
     }
 
     /**
-     * Checks whether the current server version is newer than or equal to the given version.
+     * Checks whether the current server version is at least the given version (inclusive). Versions that
+     * share a {@code value} compare as equal.
      *
      * @param version the version to compare against
      * @return {@code true} if the server version is newer than or equal to {@code version},
      * or {@code false} if the server version is incompatible
      */
-    public static boolean currentVersionNewerThan(MinecraftVersion version) {
-        if (Holder.SERVER_VERSION == MinecraftVersion.INCOMPATIBLE) return false;
-        return Holder.SERVER_VERSION.value >= version.value;
+    public static boolean currentVersionAtLeast(MinecraftVersion version) {
+        return isAtLeast(Holder.SERVER_VERSION, version);
+    }
+
+    static boolean isAtMost(MinecraftVersion server, MinecraftVersion version) {
+        if (server == MinecraftVersion.INCOMPATIBLE) return false;
+        return server.value <= version.value;
+    }
+
+    static boolean isAtLeast(MinecraftVersion server, MinecraftVersion version) {
+        if (server == MinecraftVersion.INCOMPATIBLE) return false;
+        return server.value >= version.value;
     }
 
     /**
