@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # PlaceholderAPI Integration
 
 Disenchantment registers a PlaceholderAPI expansion under the `disenchantment` identifier. These placeholders can be

@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Disenchantment Documentation
 
 Disenchantment is a Spigot/Paper/Folia plugin that extends the vanilla anvil with two mechanics: **disenchanting**

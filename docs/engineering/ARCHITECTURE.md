@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Architecture
 
 This document describes the technical design of the Disenchantment plugin. See [SETUP.md](SETUP.md) to get your

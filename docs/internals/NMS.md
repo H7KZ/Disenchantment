@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # NMS Abstraction System
 
 `core/src/main/java/com/jankominek/disenchantment/nms/`

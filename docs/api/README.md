@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Disenchantment API
 
 Disenchantment exposes a public Java API for other plugins to integrate with its disenchant and shatter mechanics. The

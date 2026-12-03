@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Config and I18n System
 
 `core/src/main/java/com/jankominek/disenchantment/config/`

@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Engineering Documentation
 
 This directory contains technical documentation for contributors and developers working on the Disenchantment plugin

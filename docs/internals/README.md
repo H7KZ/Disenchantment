@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Disenchantment - Internals Reference
 
 Deep-dive documentation for engineers and LLM agents working on the Disenchantment codebase. Each file covers a specific

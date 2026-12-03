@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Utilities Reference
 
 `core/src/main/java/com/jankominek/disenchantment/utils/`

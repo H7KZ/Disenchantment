@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Event System
 
 `core/src/main/java/com/jankominek/disenchantment/events/`

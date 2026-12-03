@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # How-To Guide
 
 A practical cookbook of common admin tasks. Each section gives you the exact commands or config changes needed to get

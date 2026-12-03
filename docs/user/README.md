@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # User Guide
 
 Welcome to the Disenchantment user documentation. Disenchantment is a Spigot/Paper/Folia plugin that adds two features

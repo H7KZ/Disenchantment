@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Adding a New Minecraft Version
 
 This guide walks through every step required to add support for a new Minecraft version.

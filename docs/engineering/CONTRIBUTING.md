@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Contributing to Disenchantment
 
 Thank you for contributing. This document covers the developer-side details - code style, PR process, testing

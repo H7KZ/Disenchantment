@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Getting Started
 
 This is the first thing to read after installing Disenchantment. You will be up and running in five minutes.

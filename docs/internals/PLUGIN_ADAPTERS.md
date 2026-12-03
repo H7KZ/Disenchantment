@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Plugin Adapter System
 
 `core/src/main/java/com/jankominek/disenchantment/plugins/`

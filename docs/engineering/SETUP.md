@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Developer Environment Setup
 
 This guide walks through setting up a complete local development environment for Disenchantment.

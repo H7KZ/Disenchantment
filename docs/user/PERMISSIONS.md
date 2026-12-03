@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Permissions
 
 All permission nodes for Disenchantment, their defaults, and what they control.

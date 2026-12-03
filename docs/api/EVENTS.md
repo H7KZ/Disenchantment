@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # API Events
 
 Disenchantment fires eight public Bukkit events that other plugins can listen to. Two events are fired for the disenchant

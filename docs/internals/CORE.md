@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Core Plugin Class
 
 `core/src/main/java/com/jankominek/disenchantment/Disenchantment.java`

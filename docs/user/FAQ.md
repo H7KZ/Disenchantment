@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Frequently Asked Questions
 
 Common issues and questions about Disenchantment.

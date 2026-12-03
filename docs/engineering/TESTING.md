@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Testing
 
 This document describes the test structure, how to run tests, what is covered, and how to write new tests.

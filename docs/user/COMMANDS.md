@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Commands
 
 Full reference for all `/disenchantment` commands. The alias `/disenchant` works everywhere.

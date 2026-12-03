@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Installation
 
 Step-by-step guide for installing Disenchantment on your Minecraft server.

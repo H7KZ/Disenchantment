@@ -1,5 +1,3 @@
-<!-- generated-by: gsd-doc-writer -->
-
 # Configuration Reference
 
 Complete reference for `plugins/Disenchantment/config.yml`. All settings can also be changed in-game
