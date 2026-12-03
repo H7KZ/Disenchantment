@@ -9,11 +9,13 @@ Technical documentation for contributors working on the Disenchantment codebase.
 |------------------------------------------------|---------------------------------------------------------------------------------------------------|
 | [ARCHITECTURE.md](ARCHITECTURE.md)             | System design, module dependency diagram, NMS abstraction layer, event flow, and key patterns     |
 | [SETUP.md](SETUP.md)                           | Developer environment setup - JDK, Maven, Spigot BuildTools, IDE configuration                    |
-| [CONTRIBUTING.md](CONTRIBUTING.md)             | Contribution guide - reporting issues, code style, PR process, adding custom enchantment adapters |
+| [CONTRIBUTING.md](CONTRIBUTING.md)             | Contribution guide - reporting issues, code style, PR process, releasing                          |
 | [CONVENTIONS.md](CONVENTIONS.md)               | Comment, Javadoc, typography, naming and documentation rules, and how they are checked            |
 | [TESTING.md](TESTING.md)                       | Test structure, how to run tests, what is tested, and how to write new tests                      |
 | [E2E.md](E2E.md)                               | Real-server e2e suite on Proofstone (`e2e/`): scenarios, cells, how to run it                     |
 | [ADDING_NEW_VERSION.md](ADDING_NEW_VERSION.md) | Step-by-step guide for adding support for a new Minecraft version                                 |
+| [RECIPES.md](RECIPES.md)                       | Checklists for common changes: subcommand, config option, locale message, API event, listener     |
+| [GLOSSARY.md](GLOSSARY.md)                     | Domain terms used in code, config and docs                                                        |
 
 ## Quick orientation
 
@@ -24,6 +26,7 @@ version-specific NMS implementations; `dist/` shades everything into the final J
 - **Understand the codebase:** [ARCHITECTURE.md](ARCHITECTURE.md)
 - **Submit a PR:** [CONTRIBUTING.md](CONTRIBUTING.md) and [CONVENTIONS.md](CONVENTIONS.md)
 - **Add a new MC version:** [ADDING_NEW_VERSION.md](ADDING_NEW_VERSION.md)
+- **Add a command, config option, event ...:** [RECIPES.md](RECIPES.md)
 
 ## Repository layout
 

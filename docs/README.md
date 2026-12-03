@@ -1,8 +1,8 @@
 # Disenchantment Documentation
 
 Disenchantment is a Spigot/Paper/Folia plugin that extends the vanilla anvil with two mechanics: **disenchanting**
-(strip enchantments from gear onto books) and **shattering** (split multi-enchantment books into individual ones). It
-supports Minecraft 1.18 through 26.x and integrates with custom enchantment plugins, Vault, and PlaceholderAPI.
+(strip enchantments from gear onto books) and **shattering** (split multi-enchantment books into individual ones), plus
+opt-in erase and grindstone modes. It supports Minecraft 1.18 through 26.x and integrates with custom enchantment plugins, Vault, and PlaceholderAPI.
 
 This page is the index of every current document. Type follows [Diataxis](https://diataxis.fr/): tutorial (learn by
 doing), how-to (solve one task), reference (look up facts), explanation (understand why). All listed documents are
@@ -43,6 +43,8 @@ current; nothing is archived.
 | [engineering/E2E.md](engineering/E2E.md)                               | reference   | Real-server e2e suite on Proofstone (`e2e/`)                |
 | [engineering/ADDING_NEW_VERSION.md](engineering/ADDING_NEW_VERSION.md) | how-to      | Adding support for a new Minecraft version                  |
 | [engineering/ARCHITECTURE.md](engineering/ARCHITECTURE.md)             | explanation | System design, module structure, NMS abstraction, event flow |
+| [engineering/RECIPES.md](engineering/RECIPES.md)                       | how-to      | Checklists: subcommand, config option, locale message, event |
+| [engineering/GLOSSARY.md](engineering/GLOSSARY.md)                     | reference   | Domain terms (shatterment, catalyst, states, cells, ...)     |
 
 ## Internals Reference
 
@@ -59,6 +61,8 @@ Per-subsystem detail for contributors and agents.
 | [internals/NMS.md](internals/NMS.md)                         | reference   | `NMS` interface, `NMSMapper`, and `MinecraftVersion`                |
 | [internals/PLUGIN_ADAPTERS.md](internals/PLUGIN_ADAPTERS.md) | reference   | Custom enchantment plugin adapters and `ISupportedPlugin`           |
 | [internals/UTILS.md](internals/UTILS.md)                     | reference   | `AnvilCostUtils`, `EnchantmentUtils`, `SchedulerUtils`, and more    |
+
+Agents start at [`../AGENTS.md`](../AGENTS.md): commands, invariants, traps and pointers into these docs.
 
 ## Store Pages and Media
 
