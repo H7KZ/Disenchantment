@@ -133,6 +133,8 @@ iterates `items` and calls `item.onClick(event)` on the matching slot.
 | 15     | Sound                          | Left-click -> `SoundGUI(DISENCHANTMENT)`, Right-click -> `SoundGUI(SHATTERMENT)`     |
 | 16     | Spigot link                    | Sends SpigotMC URL to player and closes inventory                                  |
 | 22     | Economy                        | Left-click -> `EconomyGUI(DISENCHANTMENT)`, Right-click -> `EconomyGUI(SHATTERMENT)` |
+| 23     | Stats                          | Opens `StatsGUI` (permission group `GUI_STATUS`)                                   |
+| 24     | Split count                    | Opens `SplitCountGUI` (permission group `GUI_SHATTER_REPAIR`)                      |
 | Border | Glass panes                    | No action                                                                          |
 
 ### `WorldsGUI`
@@ -177,6 +179,15 @@ Takes `AnvilFeature feature`. Shows four items:
 - Cost value (click to change)
 - Show-cost toggle (action bar display)
 - Charge-message toggle (chat confirmation)
+
+### `StatsGUI`
+
+Read-only totals from `StatsCache`: disenchants, shatters, XP and money spent, top enchantment. Works only while
+`logging.operations` is on (`StatsManager` is otherwise `null`).
+
+### `SplitCountGUI`
+
+Edits `shatterment.split-count`: a fixed count or a random `min`/`max` range.
 
 ### `BedrockAnvilGUI`
 
