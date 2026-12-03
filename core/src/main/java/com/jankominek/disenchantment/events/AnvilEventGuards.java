@@ -621,8 +621,8 @@ public final class AnvilEventGuards {
      * "operation pending" until it ran.
      * <p>
      * <strong>Why deferred.</strong> The click handlers run before vanilla finishes the take, which
-     * itself clears slot 1, and EnchantsSquared additionally nulls slot 1 one tick later (commit
-     * e86f4a2). A synchronous write is therefore overwritten; the stack is re-written 2 ticks later
+     * itself clears slot 1, and EnchantsSquared additionally nulls slot 1 one tick later. A
+     * synchronous write is therefore overwritten; the stack is re-written 2 ticks later
      * with one book fewer. It cannot be done synchronously without losing the remaining books.
      * <p>
      * <strong>Closing the window.</strong> Until it ran, the anvil is registered as pending: new

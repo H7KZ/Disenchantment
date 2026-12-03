@@ -189,8 +189,7 @@ anvil cost and ignores server updates without the additional tick.
 public static void scheduleSecondItemRemoval(Player p, AnvilInventory anvilInventory, ItemStack secondItem)
 ```
 
-Schedules a **2-tick** deferred consumption of one blank book from anvil slot 1. The delay is intentional (commit
-`e86f4a2`): the click handlers run before vanilla finishes the take, which itself clears slot 1, and EnchantsSquared nulls
+Schedules a **2-tick** deferred consumption of one blank book from anvil slot 1. The delay is intentional: the click handlers run before vanilla finishes the take, which itself clears slot 1, and EnchantsSquared nulls
 slot 1 one tick later, so a synchronous (or 1-tick) write is overwritten. The stack is therefore re-written with one book
 fewer after 2 ticks. It cannot simply be made synchronous without losing the remaining books of a stack.
 
