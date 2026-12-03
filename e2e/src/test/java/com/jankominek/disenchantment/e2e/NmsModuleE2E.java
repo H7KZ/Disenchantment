@@ -13,7 +13,7 @@ import java.util.Map;
 
 /**
  * The per-cell NMS-module expectation, read from the plugin's start-up line {@code NMS module: <class>} with
- * {@code Agent.bootLogLines()} (Proofstone T-M11-03; the agent loads at server startup, before the plugin enables).
+ * {@code Agent.bootLogLines()} (the agent loads at server startup, before the plugin enables).
  * The expected module of each Minecraft version is {@code MinecraftVersion}'s mapping, written out here as literals.
  */
 @Proofstone(plugins = "target/plugin-under-test/Disenchantment-*.jar")

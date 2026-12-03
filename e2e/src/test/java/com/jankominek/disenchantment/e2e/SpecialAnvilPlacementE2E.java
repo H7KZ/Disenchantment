@@ -19,7 +19,7 @@ import java.util.Map;
 import org.junit.jupiter.api.Assumptions;
 
 /**
- * Special anvils that a player really places and breaks ({@code Client.placeBlock} / {@code breakBlock}, Proofstone T-M11-04): the
+ * Special anvils that a player really places and breaks ({@code Client.placeBlock} / {@code breakBlock}): the
  * chunk-PDC mark written by {@code SpecialAnvilStore} on a {@code BlockPlaceEvent}, {@code MARKED} mode on that block, and the drop swap
  * on breaking. Every block is placed against plain stone (placing against an anvil would open it). The mark itself is not readable from
  * outside, so its oracle is behaviour: in {@code MARKED} mode a placed special anvil offers a result and a placed plain anvil at the same

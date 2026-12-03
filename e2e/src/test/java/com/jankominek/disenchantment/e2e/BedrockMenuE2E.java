@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 /**
- * The Bedrock fallback's chest menu, asserted from the server side with {@code PlayerState.openWindow} (Proofstone T-M11-02).
+ * The Bedrock fallback's chest menu, asserted from the server side with {@code PlayerState.openWindow}.
  * Detection is the PREFIX method only: the player's own name is the configured prefix, so the test needs no Floodgate or Geyser.
  * Layout constants are those of {@code BedrockAnvilGUI}. Cells: paper@26.3 and folia@26.3 (the cells this suite runs on 26.x).
  */

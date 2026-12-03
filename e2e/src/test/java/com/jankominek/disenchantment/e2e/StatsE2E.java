@@ -23,7 +23,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Operation counters (commit fa978b1: grindstone operations have their own counters next to the disenchant and shatter
+ * Operation counters (grindstone operations have their own counters next to the disenchant and shatter
  * ones). The counters are read the way an admin does, through {@code /disenchantment stats} as an operator, and every
  * number is compared before and after an operation: a grindstone extract moves only "Grind extract", a transfer only
  * "Grind transfer", an anvil disenchant only "Disenchants". Counters are server-wide and persist in the stats database across the class's tests, so every check is a delta from a read taken just before.

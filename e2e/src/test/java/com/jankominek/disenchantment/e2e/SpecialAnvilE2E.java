@@ -25,8 +25,8 @@ import java.util.regex.Pattern;
  * The item itself comes from {@code /disenchantment give anvil} and from the crafting recipe, and is identified by its
  * configured name and lore and by the persistent-data byte {@code disenchantment:special_anvil} (ItemView.pdc). The recipe test
  * reloads through a player command: on Folia that runs on the
- * player's region thread, which is the case commit e2970b6 fixed (the recipe manager belongs to the global region, so the
- * reload has to hand the registration to the global scheduler).
+ * player's region thread, while the recipe manager belongs to the global region, so the reload has to hand the
+ * registration to the global scheduler.
  *
  * <p>Placing and breaking a special anvil (the chunk mark, MARKED mode on it, the drop swap) is {@link SpecialAnvilPlacementE2E}.
  */

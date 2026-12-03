@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 class SkippedScenariosE2E {
 
     @Test
-    @Disabled("grindstone tick-fallback refresh on drags (commit 5460349): the fallback and its InventoryDragEvent listener are "
+    @Disabled("grindstone tick-fallback refresh on drags: the fallback and its InventoryDragEvent listener are "
             + "registered only when the server has no PrepareGrindstoneEvent; every Paper and Folia cell has one (Paper ships "
             + "its own since 1.16), so on those cells a drag into the grindstone is answered by the normal prepare-event path "
             + "and a test would pass with or without the fallback code (a mutation of it cannot go red). Window.drag now "

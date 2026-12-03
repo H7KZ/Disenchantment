@@ -21,9 +21,9 @@ import io.github.h7kz.proofstone.api.Window;
 import java.util.Map;
 
 /**
- * The refund when writing the result fails (commit 4352679). Disenchantment charges the economy and the XP and only then
+ * The refund when writing the result fails. Disenchantment charges the economy and the XP and only then
  * writes the anvil slots, and a failure of that write must give both back. No installable plugin makes that write fail, and
- * Proofstone's ADR-0002 keeps fault injection out of the agent (its spike found no event on the plugin's inventory writes),
+ * Proofstone keeps fault injection out of its agent (there is no event on the plugin's inventory writes to hook),
  * so the e2e hooks plugin does it from a {@code PreDisenchantEvent} listener, the way an API consumer could: while
  * {@code failWrite.PreDisenchantEvent} is true it swaps the java.util.List inside the anvil container's NonNullList (found by
  * type by reflection, no mapped names) for one whose next {@code set(...)} throws once and then puts the original back. The
@@ -105,9 +105,8 @@ class RefundOnWriteFailureE2E {
     }
 
     /**
-     * Levels and items: after the failed write nothing may have been taken from the player. This was a finding (the click was
-     * not cancelled after the refund, so vanilla charged its own XP and consumed the sword); fixed by PR #88, which rolls back
-     * partial writes and cancels the click on a write failure. The assertions are unchanged.
+     * Levels and items: after the failed write nothing may have been taken from the player. The plugin rolls back partial
+     * writes and cancels the click on a write failure; otherwise vanilla would charge its own XP and consume the sword.
      */
     @CellTest
     void aFailedWriteLeavesTheLevelsAndTheItemsAsTheyWere(Agent agent, Client client) {

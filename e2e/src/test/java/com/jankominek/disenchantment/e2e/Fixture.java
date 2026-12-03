@@ -36,7 +36,7 @@ final class Fixture {
     /**
      * Waits for the server to log a line that matches {@code done} (logged after the operation under test, because a log read
      * is a snapshot and not a barrier), then asserts that no line logged since the test started is a WARN or worse, an
-     * exception or a stack-trace frame. Uses {@code Agent.logLines} (Proofstone T-M11-01).
+     * exception or a stack-trace frame. Uses {@code Agent.logLines}.
      */
     static void assertNothingProblematicLogged(Agent agent, Pattern done) {
         assertThat(agent.logLines(done, Duration.ofSeconds(10))).as("the line that ends the operation").isNotEmpty();
