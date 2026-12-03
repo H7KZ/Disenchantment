@@ -118,53 +118,22 @@ Maps every supported Minecraft release to its NMS module.
 
 The `value` (byte) field is used only for `currentVersionOlderThan()` / `currentVersionNewerThan()` comparisons.
 
-### Version Detection Algorithm (`init()`)
+### Version Detection (`resolve()`)
 
-The static field `serverVersion` is initialized once via `init()` at class-load time (which happens during
-`NMSMapper.setup()` called from `Disenchantment.enable()`).
+Detection reads the numeric version from the `(MC: x.y[.z])` token of `Server#getVersion()` (falling back to the
+leading `x.y[.z]` of `getBukkitVersion()`, then of `getVersion()`), and compares it numerically with every entry's
+dotted version; enum order does not matter.
 
-`init()` reads `Disenchantment.plugin.getServer().getVersion()` - a string like `"git-Paper-406 (MC: 1.21.4)"`.
+1. An exact match returns that entry.
+2. Newer than every known entry -> `LATEST` (the newest module).
+3. A patch release missing from the table (e.g. 1.21.12) gets the newest known entry of its `major.minor` line, so it
+   uses that line's module. An unknown line at 1.21 or later -> `LATEST`.
+4. No version can be parsed, or older than every entry (below 1.18) -> `INCOMPATIBLE` (`nmsVersion` is `null`, so
+   `NMSMapper.setup()` returns `null` and the plugin disables itself).
 
-**Step 1 - exact substring match:**
-
-```java
-for (MinecraftVersion version : MinecraftVersion.values()) {
-    if (version.versionDotted == null) continue;
-    if (v.contains(version.versionDotted)) return version;
-}
-```
-
-Enum values are ordered most-specific first (`1.21.11` before `1.21.1` before `1.21`), so the first match is always the
-most precise.
-
-**Step 2 - regex extraction for unknown future versions:**
-
-```java
-Matcher m = Pattern.compile("MC: (\\d+)\\.(\\d+)").matcher(v);
-if (m.find()) {
-    int major = Integer.parseInt(m.group(1));
-    int minor = Integer.parseInt(m.group(2));
-    if (major >= 2 || minor >= 21) return LATEST;
-}
-```
-
-Handles strings like `"MC: 26.1.1"` (major version ≥ 2) or `"MC: 1.21.x"` (minor ≥ 21).
-
-**Step 3 - fallback dot-split:**
-
-```java
-int minorVersion = Integer.parseInt(v.split("\\.")[1]);
-if (minorVersion >= 21) return LATEST;
-```
-
-**Step 4 - fallback underscore-split:**
-
-```java
-int minorVersion = Integer.parseInt(v.split("_")[1]);
-if (minorVersion >= 21) return LATEST;
-```
-
-**Step 5 - INCOMPATIBLE** if all above fail (versions < 1.18).
+The byte `value` exists only for `currentVersionOlderThan()` / `currentVersionNewerThan()`. Values must not decrease
+from older to newer releases; releases the code never needs to tell apart may share one (1.21.9 to 1.21.11 share 25).
+Both comparisons are inclusive (`<=` / `>=`). Tests: `MinecraftVersionDetectionTest`, `MinecraftVersionTest`.
 
 ### Utility Methods
 

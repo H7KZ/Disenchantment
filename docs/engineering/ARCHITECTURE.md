@@ -70,9 +70,8 @@ override only the methods they need:
 
 ### MinecraftVersion enum (`core/.../nms/MinecraftVersion.java`)
 
-The enum maps every known Minecraft version string to an NMS module identifier. It is ordered most-specific first so
-that substring matching on the server version string (e.g. `"git-Paper-406 (MC: 1.21.4)"`) finds `1.21.4` before it
-would accidentally match `1.21`.
+The enum maps every known Minecraft version to an NMS module identifier. How the server version is matched, and the
+rules for the byte `value`, are in [internals/NMS.md](../internals/NMS.md#version-detection-resolve).
 
 Each entry carries four fields:
 
@@ -94,12 +93,9 @@ need to vary behaviour by MC version without adding another NMS module.
 | `v1_21_R4` | 1.21.5, 1.21.6, 1.21.7                             | 21   |
 | `v1_21_R5` | 1.21.8 - 1.21.11+, 26.x.x, **LATEST**              | 21   |
 
-**LATEST fallback:** Any version not matched by a named entry is detected by the `init()` fallback logic. If the MC
-minor version is >= 21, or the major version is >= 2, `LATEST` is returned. `LATEST` maps to `v1_21_R5`, so future patch
-releases and the new 26.x.x numbering scheme work out of the box without a code change.
-
-**`INCOMPATIBLE`:** Returned for versions below 1.18. `NMSMapper.setup()` returns `null` when the nmsVersion field is
-`null` (as it is for `INCOMPATIBLE`), and the plugin disables itself.
+**LATEST and INCOMPATIBLE:** a version newer than every entry, or an unknown line at 1.21 or later, maps to `LATEST`
+(`v1_21_R5`), so new releases such as 26.x work without a code change. Versions below 1.18 map to `INCOMPATIBLE` and
+the plugin disables itself.
 
 ## Disenchanting - end-to-end flow
 

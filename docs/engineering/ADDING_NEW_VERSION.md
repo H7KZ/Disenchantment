@@ -32,56 +32,27 @@ whether a new module is needed.
 
 This is the most common case for patch releases.
 
-### Step 1 - Install the Spigot NMS artifact
+### Step 1 - Check whether anything is needed
 
-Run BuildTools for the new version to install the JAR into your local Maven repository:
-
-```bash
-java -jar BuildTools.jar --rev <new-version>
-# e.g. java -jar BuildTools.jar --rev 1.21.12
-```
-
-This is required even if the existing NMS module will be reused, because `mvn clean package` may attempt to resolve the
-new version's JAR for verification.
+A patch release of a known line (for example 1.21.12) already resolves to that line's module, and a newer line resolves
+to `LATEST`; see [internals/NMS.md](../internals/NMS.md#version-detection-resolve). Add an entry only when code must
+compare against the new version (`currentVersionOlderThan` / `currentVersionNewerThan`) or for clarity in diagnostics.
+No BuildTools run is needed: the build only uses the Spigot version each module pins in its `pom.xml`.
 
 ### Step 2 - Add an entry to MinecraftVersion.java
 
-Open `core/src/main/java/com/jankominek/disenchantment/nms/MinecraftVersion.java`.
-
-Find the section for the appropriate NMS module and add the new version entry. **Order matters:** the enum is iterated
-top-to-bottom and uses substring matching against the server version string. More-specific versions (e.g. `1.21.12`)
-must appear before less-specific ones (e.g. `1.21`).
-
-The enum entry constructor signature is:
+Open `core/src/main/java/com/jankominek/disenchantment/nms/MinecraftVersion.java` and add, next to its neighbours:
 
 ```java
-ENUM_CONSTANT((byte) ordinal, "underlined_version", "dotted.version", "nmsModule"),
+MINECRAFT_1_21_12((byte) 25, "1_21_12", "1.21.12", "v1_21_R5"),
 ```
 
-- `ordinal` - a unique byte used for version comparison. Assign the next integer after the current highest-ordinal entry
-  in that module's block. For example, if `MINECRAFT_1_21_11` has ordinal `25`, the new entry gets `(byte) 26` (but
-  check that `26` is not already used by a 26.x.x entry further up the file).
-- `underlined_version` - the version string with underscores: `"1_21_12"`.
-- `dotted_version` - the version string with dots: `"1.21.12"`. This is what gets matched against the server version
-  string.
-- `nmsModule` - the NMS module string: `"v1_21_R5"` (or whichever module handles this version).
+- `value` (byte): must not be lower than any older release's value or higher than any newer release's. Reuse the
+  neighbour's value when nothing needs to tell the two apart (1.21.9 to 1.21.11 all use 25); 26.x already uses 26 and up.
+- `versionUnderlined` / `versionDotted`: the version with underscores / dots.
+- `nmsVersion`: the module that handles it.
 
-**Example** - adding 1.21.12 as a `v1_21_R5` version:
-
-```java
-// In the // 1_21_R5 section, above MINECRAFT_1_21_11:
-MINECRAFT_1_21_12((byte) 26, "1_21_12", "1.21.12", "v1_21_R5"),
-MINECRAFT_1_21_11((byte) 25, "1_21_11", "1.21.11", "v1_21_R5"),
-MINECRAFT_1_21_10((byte) 25, "1_21_10", "1.21.10", "v1_21_R5"),
-// ...
-```
-
-Wait - ordinal `26` is already used by `MINECRAFT_26_1`. Check the file carefully. The byte ordinal just needs to be
-unique across all entries; you can use any unused byte value. The convention is to assign ordinals sequentially within a
-version family.
-
-> **Tip:** Scan the entire enum for the ordinal value you intend to use before assigning it. Two entries with the same
-> ordinal value will cause incorrect `currentVersionOlderThan` / `currentVersionNewerThan` results.
+Add a case to `MinecraftVersionDetectionTest`.
 
 That is all that is required for Case A. Rebuild and test.
 
@@ -301,15 +272,14 @@ Follow the same instructions as Case A, Step 2. Map the new version to the new N
 
 ### Step 8 - Update the LATEST fallback if needed
 
-If the new module should become the fallback for all unknown future versions, update `MinecraftVersion.java`:
+If the new module should handle every version newer than the table, point `LATEST` at it:
 
 ```java
-LATEST((byte) 127, null, null, "v{X}_{Y}_R{Z}"),  // was "v1_21_R5"
+LATEST((byte) 127, null, null, "v{X}_{Y}_R{Z}"),
 ```
 
-The LATEST fallback is used by the detection logic when the server version is >= 1.21 (minor) or >= 2 (major) and does
-not match any named entry. Only change LATEST to a newer module when that module is stable and intended to handle
-unknown future versions.
+Also update the e2e expectations (`NmsModuleE2E`) and, if the module pins a new Spigot version, the BuildTools list and
+cache check in `.github/workflows/ci.yml`, `release.yml` and `e2e.yml`, and the table in [SETUP.md](SETUP.md).
 
 ### Step 9 - Build and test
 
@@ -329,25 +299,7 @@ Copy `target/Disenchantment-<version>.jar` to a test server running the new Mine
 
 ## LATEST fallback: how unknown versions are handled
 
-The `MinecraftVersion.init()` method uses substring matching to find a named entry for the server version string. When
-no match is found, it falls back to this regex:
-
-```java
-Matcher m = Pattern.compile("MC: (\\d+)\\.(\\d+)").matcher(serverVersionString);
-if (m.find()) {
-    int major = Integer.parseInt(m.group(1));
-    int minor = Integer.parseInt(m.group(2));
-    if (major >= 2 || minor >= 21) return LATEST;
-}
-```
-
-This means any version with a minor number >= 21 (or a major number >= 2, which covers the new 26.x.x scheme)
-automatically uses the LATEST module. This gives full backward compatibility for future patch releases without requiring
-a code change - you only need to add the explicit enum entry if you want accurate version reporting in the logs or need
-to branch behaviour based on the exact version using `currentVersionOlderThan` / `currentVersionNewerThan`.
-
-For versions below 1.18, the fallback returns `INCOMPATIBLE`, which causes `NMSMapper.setup()` to return `null` and the
-plugin to disable itself with a descriptive console message.
+See [internals/NMS.md](../internals/NMS.md#version-detection-resolve).
 
 ---
 
@@ -355,8 +307,9 @@ plugin to disable itself with a descriptive console message.
 
 ### Case A (enum entry only)
 
-- [ ] BuildTools run for the new version
-- [ ] `MinecraftVersion.java` entry added with correct ordinal, strings, and nmsModule
+- [ ] Entry needed at all (see Step 1)
+- [ ] `MinecraftVersion.java` entry added with a non-decreasing `value`, strings, and nmsModule
+- [ ] Case added to `MinecraftVersionDetectionTest`
 - [ ] Build passes (`mvn clean package`)
 - [ ] Tested on a server running the new version
 
@@ -372,5 +325,6 @@ plugin to disable itself with a descriptive console message.
 - [ ] New module added to root `pom.xml` `<modules>`
 - [ ] New module added to `dist/pom.xml` dependencies
 - [ ] LATEST fallback updated if this is the new latest module
+- [ ] BuildTools list in the workflows and SETUP.md updated; `NmsModuleE2E` expectations updated
 - [ ] Build passes (`mvn clean package`)
 - [ ] Tested on a server running the new version (disenchant, shatter, adapters)

@@ -25,23 +25,30 @@ cd Disenchantment
 Disenchantment compiles against Spigot's internals (`remapped-mojang` classifier). These JARs are not on Maven Central;
 you must install them locally using BuildTools.
 
-Download `BuildTools.jar` from the [SpigotMC wiki](https://www.spigotmc.org/wiki/buildtools/) and run it for each of the
-five required versions. You only need to do this once (or when a new NMS module is added).
+Download `BuildTools.jar` from the [SpigotMC wiki](https://www.spigotmc.org/wiki/buildtools/) and run it for the four
+Spigot versions the NMS modules compile against (the same list CI uses). You only need to do this once, or when a module
+changes its Spigot version (`<artifactId>spigot</artifactId>` in `v1_*/pom.xml`).
+
+| Module               | Spigot artifact          |
+|----------------------|--------------------------|
+| `v1_18_R1`           | `1.18-R0.1-SNAPSHOT`     |
+| `v1_20_R4`           | `1.20.6-R0.1-SNAPSHOT`   |
+| `v1_21_R1`, `v1_21_R4` | `1.21.1-R0.1-SNAPSHOT` |
+| `v1_21_R5`           | `1.21.8-R0.1-SNAPSHOT`   |
 
 ```bash
-# Run each of these from a dedicated BuildTools directory (not inside the Disenchantment repo)
-java -jar BuildTools.jar --rev 1.18
-java -jar BuildTools.jar --rev 1.20.5
-java -jar BuildTools.jar --rev 1.21
-java -jar BuildTools.jar --rev 1.21.5
-java -jar BuildTools.jar --rev 1.21.8
+# Run from a dedicated BuildTools directory (not inside the Disenchantment repo).
+# 1.18 needs Java 17; the others need Java 21.
+java -jar BuildTools.jar --rev 1.18 --remapped
+java -jar BuildTools.jar --rev 1.20.6 --remapped
+java -jar BuildTools.jar --rev 1.21.1 --remapped
+java -jar BuildTools.jar --rev 1.21.8 --remapped
 ```
 
 Each command installs the corresponding Spigot NMS artifact into `~/.m2/repository/org/spigotmc/`. This takes several
 minutes per version on first run (BuildTools compiles Spigot from source).
 
-> **Note:** Versions 1.21.8, 1.21.9, 1.21.10, and 1.21.11 all share the `v1_21_R5` module, so installing 1.21.8 is
-> sufficient for that entire range.
+Each module compiles against one Spigot version and runs on its whole range (see [internals/NMS.md](../internals/NMS.md)).
 
 ## Step 3 - Build the plugin
 
@@ -74,7 +81,7 @@ mvn test
 4. Maven tool window (`View > Tool Windows > Maven`) - run `Reload All Maven Projects` if any modules show errors after
    the first import.
 
-**Module compiler settings:** The parent POM sets source/target to Java 17 globally. The `v1_21_R1`, `v1_21_R4`, and
+**Module compiler settings:** The parent POM sets source/target to Java 17 globally. The `v1_20_R4`, `v1_21_R1`, `v1_21_R4` and
 `v1_21_R5` modules override this to Java 21 in their own POMs. IntelliJ respects these per-module settings
 automatically.
 
