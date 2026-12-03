@@ -3,7 +3,8 @@
 `core/src/main/java/com/jankominek/disenchantment/plugins/`
 
 The adapter system allows Disenchantment to read and manipulate enchantments added by third-party enchantment plugins.
-Each supported plugin gets a dedicated adapter class in the `plugins/` subpackage of each NMS module.
+Each supported plugin gets an adapter class in the `plugins` package (`<module>/src/main/java/plugins/`) of each NMS
+module that supports it.
 
 ---
 
@@ -47,7 +48,7 @@ third-party plugin.
 public interface IPluginEnchantment {
 
     String getKey();
-    // Unique enchantment key. For vanilla: the NamespacedKey string (e.g. "minecraft:mending").
+    // Unique enchantment key. For vanilla: the lower-case key without namespace (e.g. "mending").
     // For third-party: the plugin-specific ID or key.
     // Used as the map key in enchantment state lookups and deduplication.
 
@@ -156,10 +157,10 @@ releases work.
 
 ## Adapter Class Naming Convention
 
-Each adapter is in the NMS module's `plugins/` subpackage:
+Each adapter is `<Plugin>_<module>` in the module's top-level `plugins` package:
 
 ```
-v1_21_R1/src/main/java/com/jankominek/disenchantment/nms/plugins/
+v1_21_R1/src/main/java/plugins/
     AdvancedEnchantments_v1_21_R1.java
     EcoEnchants_v1_21_R1.java
     EnchantsSquared_v1_21_R1.java
@@ -169,9 +170,7 @@ v1_21_R1/src/main/java/com/jankominek/disenchantment/nms/plugins/
     Zenchantments_v1_21_R1.java
 ```
 
-Note: even though these classes are in `com.jankominek.disenchantment.nms.plugins`, they are referenced using
-unqualified names (`new plugins.AdvancedEnchantments_v1_21_R1()`) from within the same package in the NMS
-implementation.
+`NMS_<module>.getSupportedPlugins()` instantiates them as `new plugins.AdvancedEnchantments_v1_21_R1()`.
 
 ---
 
@@ -226,8 +225,10 @@ formatting plugins).
 
 2. Add a system-scope Maven dependency in `<target-module>/pom.xml`.
 
-3. Create the adapter class in `<target-module>/src/main/java/com/jankominek/disenchantment/nms/plugins/`:
+3. Create the adapter class in `<target-module>/src/main/java/plugins/`:
    ```java
+   package plugins;
+
    public class MyPlugin_v1_21_R1 implements ISupportedPlugin {
 
        @Override
@@ -263,9 +264,15 @@ formatting plugins).
    ```
 
 5. If you need to support all NMS modules, repeat steps 1-4 for each module. The adapter class can often be identical;
-   only the JAR reference and class name suffix change.
+   only the JAR reference and class name suffix change. Put adapters that need newer APIs only in the modules that
+   have them (ExcellentEnchants, Vane and Zenchantments are `v1_21_*` only).
 
-6. Add the plugin to the user docs (`docs/user/FAQ.md`, README support list) and, if possible, an e2e scenario.
+6. Add the plugin name to `softdepend` in `core/src/main/resources/plugin.yml`, so Bukkit loads it first.
+
+7. Build and start a server with the plugin installed. The startup log lists active adapters
+   (`Plugin adapters active: MyPlugin`); `logging.level: DEBUG` traces activation (`ADAPTER`).
+
+8. Add the plugin to the user docs (`docs/user/FAQ.md`, README support list) and, if possible, an e2e scenario.
 
 A plugin that rewrites anvil slots a tick later (as EnchantsSquared does) is already covered: the blank-book removal in
 `AnvilEventGuards.scheduleSecondItemRemoval()` waits 2 ticks.

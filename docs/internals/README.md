@@ -9,8 +9,8 @@ subsystem in detail, including method signatures, data flows, and guidance for e
 |------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [CORE.md](CORE.md)                       | Main plugin class (`Disenchantment.java`), startup/shutdown sequence, static globals, `onToggle()`, task management                                  |
 | [COMMAND_SYSTEM.md](COMMAND_SYSTEM.md)   | `CommandRegister`, `CommandBuilder`, `CommandCompleter`, interfaces, all subcommands, how to add a new command                                       |
-| [CONFIG_SYSTEM.md](CONFIG_SYSTEM.md)     | `Config.java` inner class hierarchy, `ConfigKeys` enum, `I18n.java`, migration system (Migration1 - Migration9), how to add config keys and migrations |
-| [EVENTS.md](EVENTS.md)                   | Anvil event flows (disenchant + shatter), `AnvilEventGuards`, public API events (`PreDisenchantEvent` etc.), EventExecutor pattern, `GUIClickEvent`  |
+| [CONFIG_SYSTEM.md](CONFIG_SYSTEM.md)     | `Config.java` inner class hierarchy, `ConfigKeys` enum, `I18n.java`, migration system (steps 1-13), `ConfigSpec`/`ConfigValidator`, how to add keys and migrations |
+| [EVENTS.md](EVENTS.md)                   | Anvil, erase and grindstone event flows, `AnvilEventGuards`, settlement, API event firing, EventExecutor pattern, `GUIClickEvent` |
 | [GUI_SYSTEM.md](GUI_SYSTEM.md)           | GUI framework (`InventoryBuilder`, `ItemBuilder`, `HeadBuilder`, `GUIItem`, `GUIComponent`), all GUI screens, how to add a new screen                |
 | [NMS.md](NMS.md)                         | `NMS` interface methods, `NMSMapper` reflective loading, `MinecraftVersion` enum + detection algorithm, per-module differences                       |
 | [PLUGIN_ADAPTERS.md](PLUGIN_ADAPTERS.md) | `ISupportedPlugin`, `IPluginEnchantment`, `SupportedPluginManager`, per-version support matrix, how to add a new adapter                             |
