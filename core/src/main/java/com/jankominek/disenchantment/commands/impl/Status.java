@@ -64,7 +64,7 @@ public class Status {
         boolean shatterEnabled = Config.Shatterment.isEnabled();
         boolean economyConnected = EconomyUtils.isAvailable();
 
-        // ponytail: no Vault API call for name - derive from registered provider class name
+        // Vault has no API for the provider name, so derive it from the registered provider class.
         String economyPluginName = "null";
         if (economyConnected) {
             try {

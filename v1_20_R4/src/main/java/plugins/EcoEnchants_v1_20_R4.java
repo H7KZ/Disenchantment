@@ -134,7 +134,7 @@ public class EcoEnchants_v1_20_R4 implements ISupportedPlugin {
         SchedulerUtils.runGlobal(plugin, this::delayActivation);
     }
 
-    // Just activate but later bc eco enchant is a... weirdly constructed plugin...
+    // Deferred to the next tick so EcoEnchants has registered the listeners that are moved below.
     private void delayActivation() {
         PluginManager pm = Bukkit.getServer().getPluginManager();
         Plugin ecoEnchant = pm.getPlugin(this.getName());

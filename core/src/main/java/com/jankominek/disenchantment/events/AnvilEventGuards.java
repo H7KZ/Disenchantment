@@ -496,7 +496,7 @@ public final class AnvilEventGuards {
 
     // "Too Expensive!" bypass
 
-    // ponytail: ConcurrentHashMap for Folia region-thread safety
+    // Concurrent: on Folia, region threads access this map in parallel.
     private static final Map<UUID, Integer> bypassCostCache = new ConcurrentHashMap<>();
 
     /**

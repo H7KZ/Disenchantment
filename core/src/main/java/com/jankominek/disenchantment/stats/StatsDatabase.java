@@ -21,7 +21,7 @@ public class StatsDatabase {
     private volatile boolean openFailed;
     /** Set by {@link #close()} when it gave up waiting, so an open still in flight closes its own connection instead of leaking it. */
     private volatile boolean closed;
-    // ponytail: single-threaded executor serialises writes - avoids SQLite locking
+    // A single-threaded executor serialises writes, which avoids SQLite lock contention.
     private final ExecutorService writeExecutor = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "Disenchantment-Stats-Writer");
         t.setDaemon(true);
