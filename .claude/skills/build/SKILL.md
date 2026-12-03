@@ -19,4 +19,4 @@ Then report:
 2. If failed: the exact error messages and which module failed
 3. If succeeded: the output JAR location (`target/Disenchantment-*.jar`)
 
-Do not attempt to fix errors automatically — report them and wait for instructions.
+Do not attempt to fix errors automatically - report them and wait for instructions.

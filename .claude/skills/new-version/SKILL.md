@@ -15,7 +15,7 @@ Read `core/src/main/java/com/jankominek/disenchantment/nms/MinecraftVersion.java
 
 Determine whether $ARGUMENTS:
 
-- Maps to an **existing** NMS module (version falls within an existing range — most common for patch versions)
+- Maps to an **existing** NMS module (version falls within an existing range - most common for patch versions)
 - Requires a **new** NMS module (major API changes between versions)
 
 For versions >= 1.21 with no explicit mapping, LATEST (v1_21_R5) is the automatic fallback. Adding an enum entry is

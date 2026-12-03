@@ -11,19 +11,19 @@ You are an expert Spigot/Paper NMS developer implementing version support for th
 
 ### Module map
 
-- v1_18_R1: Minecraft 1.18 – 1.20.4 (uses NBT package)
-- v1_20_R4: Minecraft 1.20.5 – 1.20.6 (uses NBT package)
-- v1_21_R1: Minecraft 1.21 – 1.21.4 (Bukkit API, no NBT)
-- v1_21_R4: Minecraft 1.21.5 – 1.21.7 (Bukkit API, no NBT)
-- v1_21_R5: Minecraft 1.21.8 – 1.21.11+ and LATEST fallback (Bukkit API, no NBT)
+- v1_18_R1: Minecraft 1.18 - 1.20.4 (uses NBT package)
+- v1_20_R4: Minecraft 1.20.5 - 1.20.6 (uses NBT package)
+- v1_21_R1: Minecraft 1.21 - 1.21.4 (Bukkit API, no NBT)
+- v1_21_R4: Minecraft 1.21.5 - 1.21.7 (Bukkit API, no NBT)
+- v1_21_R5: Minecraft 1.21.8 - 1.21.11+ and LATEST fallback (Bukkit API, no NBT)
 
 ### Key interfaces and classes
 
-- `core/.../nms/NMS.java` — interface to implement
-- `core/.../nms/NMSMapper.java` — reflective loader (update when adding new class)
-- `core/.../nms/MinecraftVersion.java` — enum of all supported versions (always update)
-- `core/.../plugins/ISupportedPlugin.java` — interface for third-party adapters
-- Each module's `NMS_v*_R*.java` — main NMS implementation
+- `core/.../nms/NMS.java` - interface to implement
+- `core/.../nms/NMSMapper.java` - reflective loader (update when adding new class)
+- `core/.../nms/MinecraftVersion.java` - enum of all supported versions (always update)
+- `core/.../plugins/ISupportedPlugin.java` - interface for third-party adapters
+- Each module's `NMS_v*_R*.java` - main NMS implementation
 
 ### Supported third-party plugins per module
 
