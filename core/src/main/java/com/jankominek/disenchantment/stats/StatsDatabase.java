@@ -21,7 +21,7 @@ public class StatsDatabase {
     private volatile boolean openFailed;
     /** Set by {@link #close()} when it gave up waiting, so an open still in flight closes its own connection instead of leaking it. */
     private volatile boolean closed;
-    // ponytail: single-threaded executor serialises writes — avoids SQLite locking
+    // ponytail: single-threaded executor serialises writes - avoids SQLite locking
     private final ExecutorService writeExecutor = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "Disenchantment-Stats-Writer");
         t.setDaemon(true);
@@ -29,14 +29,14 @@ public class StatsDatabase {
     });
 
     /**
-     * Production constructor — opens plugins/Disenchantment/stats.db.
+     * Production constructor - opens plugins/Disenchantment/stats.db.
      */
     public StatsDatabase(java.io.File dataFolder) throws SQLException {
         this("jdbc:sqlite:" + new java.io.File(dataFolder, "stats.db").getAbsolutePath());
     }
 
     /**
-     * Package-private for tests — accepts any JDBC URL (e.g. "jdbc:sqlite::memory:").
+     * Package-private for tests - accepts any JDBC URL (e.g. "jdbc:sqlite::memory:").
      */
     StatsDatabase(String jdbcUrl) throws SQLException {
         open(jdbcUrl);
@@ -136,7 +136,7 @@ public class StatsDatabase {
     }
 
     /**
-     * Synchronous insert — used by tests and the async executor.
+     * Synchronous insert - used by tests and the async executor.
      */
     void insertSync(OperationRecord r) throws SQLException {
         try (PreparedStatement ps = connection().prepareStatement(
@@ -201,7 +201,7 @@ public class StatsDatabase {
             }
         }
 
-        // Enchantment counts — aggregate comma-separated keys in Java
+        // Enchantment counts - aggregate comma-separated keys in Java
         try (Statement st = connection().createStatement();
              ResultSet rs = st.executeQuery("SELECT enchantment_keys FROM operations")) {
             while (rs.next()) {
@@ -229,7 +229,7 @@ public class StatsDatabase {
             } catch (SQLException e) {
                 onError.accept(e);
             } catch (RuntimeException e) {
-                // Executor.submit swallows exceptions silently — always log them.
+                // Executor.submit swallows exceptions silently - always log them.
                 Logger.getLogger("Disenchantment").log(java.util.logging.Level.SEVERE, "StatsDatabase boot load failed", e);
             }
         });

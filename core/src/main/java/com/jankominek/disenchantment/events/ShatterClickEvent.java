@@ -103,7 +103,7 @@ public class ShatterClickEvent {
 
         // Genuine shatter operation confirmed. Block non-standard result-slot clicks
         // (shift/number-key/swap/double-click/drop/etc.) that would otherwise let vanilla deliver a
-        // second copy of the result in addition to the one the plugin puts on the cursor — item-dupe.
+        // second copy of the result in addition to the one the plugin puts on the cursor - item-dupe.
         if (AnvilEventGuards.isUnsafeResultClick(e)) {
             DiagnosticUtils.debug("SHATTER", () -> "Click: unsafe click type " + e.getClick() + " → CANCELLED");
             e.setCancelled(true);
@@ -111,7 +111,7 @@ public class ShatterClickEvent {
             return;
         }
 
-        // A previous operation on this anvil has not consumed its blank book yet — a second one now
+        // A previous operation on this anvil has not consumed its blank book yet - a second one now
         // would be paid for with the same book.
         if (AnvilEventGuards.isOperationPending(anvilInventory)) {
             DiagnosticUtils.debug("SHATTER", "Click: operation still pending on this anvil → CANCELLED");
@@ -119,7 +119,7 @@ public class ShatterClickEvent {
             return;
         }
 
-        // Only gate genuine plugin operations — a vanilla repair/rename must not be blocked by
+        // Only gate genuine plugin operations - a vanilla repair/rename must not be blocked by
         // a disenchant/shatter cooldown.
         if (AnvilEventGuards.isOnCooldown(p)) {
             DiagnosticUtils.debug("SHATTER", "Click: player on cooldown → CANCELLED");

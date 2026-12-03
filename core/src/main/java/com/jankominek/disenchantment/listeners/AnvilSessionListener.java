@@ -20,8 +20,8 @@ import org.bukkit.event.player.PlayerQuitEvent;
  * <ul>
  *   <li>While a removal is pending, clicks and drags on that anvil are cancelled, so the player
  *   cannot pull the books or the source item out during the 2-tick window.</li>
- *   <li>Closing the anvil settles the pending removal immediately — before the server hands slot
- *   contents back to the player — so the consumed book cannot be duplicated by closing early.</li>
+ *   <li>Closing the anvil settles the pending removal immediately - before the server hands slot
+ *   contents back to the player - so the consumed book cannot be duplicated by closing early.</li>
  *   <li>Closing the anvil or quitting drops the player's cached "Too Expensive!" bypass cost and
  *   cached shatter split selection.</li>
  * </ul>

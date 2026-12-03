@@ -47,7 +47,7 @@ public final class GrindstoneOps {
      * Collects the enchantments an extraction would move from {@code source} onto the blank book
      * {@code book}. Goes through the same pipeline as the anvil disenchantment (world/material
      * restrictions, enchantment states, plugin adapters) and then drops curses unless
-     * {@code grindstone.curses} is enabled — a curse stays on the item exactly like in the vanilla grindstone.
+     * {@code grindstone.curses} is enabled - a curse stays on the item exactly like in the vanilla grindstone.
      *
      * @param source    the item in grindstone slot 0
      * @param book      the item in grindstone slot 1
@@ -95,7 +95,7 @@ public final class GrindstoneOps {
      * are lowered unless {@code grindstone.transfer.allow-over-max} is true. {@code KEEP} enchantments
      * stay on the source, a {@code DISABLE} enchantment on the source blocks the whole transfer, curses
      * stay unless {@code grindstone.curses} is true, and at most {@code grindstone.transfer.max-enchantments}
-     * (default 16) move at once — highest levels first.
+     * (default 16) move at once - highest levels first.
      *
      * @param source the item in grindstone slot 0
      * @param target the item in grindstone slot 1

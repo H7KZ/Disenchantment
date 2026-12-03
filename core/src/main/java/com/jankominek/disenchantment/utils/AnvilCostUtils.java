@@ -71,7 +71,7 @@ public class AnvilCostUtils {
      * @param level      the enchantment level
      * @param base       the base cost from config
      * @param multiplier the per-enchantment multiplier
-     * @param overrides  map of enchantment key → fixed cost overrides
+     * @param overrides  map of enchantment key -> fixed cost overrides
      * @return the cost for this enchantment
      */
     public static int costForEnchantment(String key, int level, double base, double multiplier, Map<String, Integer> overrides) {
@@ -194,11 +194,11 @@ public class AnvilCostUtils {
             String key = enchantment.getKey() != null ? enchantment.getKey().toLowerCase(java.util.Locale.ROOT) : "";
             String shortKey = key.contains(":") ? key.substring(key.indexOf(':') + 1) : key;
             if (overrides.containsKey(key) || overrides.containsKey(shortKey)) {
-                // fixed override cost — does not interact with the level*multiplier formula
+                // fixed override cost - does not interact with the level*multiplier formula
                 totalCost += overrides.containsKey(key) ? overrides.get(key) : overrides.get(shortKey);
                 // do NOT advance multiplier for overridden enchantments
             } else {
-                // formula path — delegate to costForEnchantment with base=0 (base already seeded into totalCost)
+                // formula path - delegate to costForEnchantment with base=0 (base already seeded into totalCost)
                 totalCost += costForEnchantment(key, enchantment.getLevel(), 0, multiplier.get(), Map.of());
                 multiplier.set(multiplier.get() + baseMultiplier);
             }
@@ -238,7 +238,7 @@ public class AnvilCostUtils {
      *
      * @param enchantments     the enchantments involved in the operation
      * @param flatCost         the configured flat economy cost (economy.cost)
-     * @param economyOverrides map of enchantment key → per-enchantment economy cost override
+     * @param economyOverrides map of enchantment key -> per-enchantment economy cost override
      * @return the total economy cost to charge (never negative)
      */
     public static double economyCostForEnchantments(List<IPluginEnchantment> enchantments, double flatCost, Map<String, Double> economyOverrides) {

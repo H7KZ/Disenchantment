@@ -99,7 +99,7 @@ public enum MinecraftVersion {
      * {@code Server#getVersion()} (e.g. {@code "git-Paper-406 (MC: 1.21.4)"},
      * {@code "26.1.2-48-abcdef (MC: 26.1.2)"}), falling back to the leading
      * {@code x.y[.z]} of {@code Server#getBukkitVersion()} (e.g. {@code "1.21.4-R0.1-SNAPSHOT"}).
-     * Versions are compared numerically — never by substring, so {@code 1.21.12} cannot be
+     * Versions are compared numerically - never by substring, so {@code 1.21.12} cannot be
      * mistaken for {@code 1.21.1}. A version without an exact entry maps to the newest known
      * version below it; anything newer than every known 1.21+ version maps to {@link #LATEST},
      * and anything below 1.18 (or unparseable) is {@link #INCOMPATIBLE}.</p>
@@ -129,7 +129,7 @@ public enum MinecraftVersion {
             }
         }
 
-        // Newer than every known version → newest NMS module.
+        // Newer than every known version -> newest NMS module.
         if (newestKnown != null && compare(parsed, newestKnown) > 0) return LATEST;
 
         if (best == null) return INCOMPATIBLE;
@@ -218,7 +218,7 @@ public enum MinecraftVersion {
 
     /**
      * Lazily detects the server version on first use. A holder class (instead of a static field
-     * on the enum) guarantees detection runs only after the enum — including its regex patterns —
+     * on the enum) guarantees detection runs only after the enum - including its regex patterns -
      * is fully initialised. A static field declared before the patterns ran {@code init()} while
      * they were still {@code null}, so every detection failed with a swallowed NPE.
      */

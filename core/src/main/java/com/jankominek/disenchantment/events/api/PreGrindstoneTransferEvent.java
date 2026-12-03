@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 /**
- * Fired immediately before a grindstone item-to-item transfer is executed — after permission and XP
+ * Fired immediately before a grindstone item-to-item transfer is executed - after permission and XP
  * checks pass, but before economy is charged or anything is changed in the grindstone.
  *
  * <p>Cancelling this event prevents the transfer from completing. The player's XP and economy balance

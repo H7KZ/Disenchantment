@@ -27,7 +27,7 @@ public enum RestrictionMode {
     /**
      * Parses a configured mode value case-insensitively. Any unknown or {@code null} value
      * falls back to {@link #DENYLIST} (the safe, behaviour-preserving default). Callers that
-     * want to surface a misconfiguration should validate the raw value separately — this
+     * want to surface a misconfiguration should validate the raw value separately - this
      * method never logs, so it is safe to call on every read.
      *
      * @param name the raw config string (may be {@code null})
@@ -66,7 +66,7 @@ public enum RestrictionMode {
     }
 
     /**
-     * Returns the opposite mode — used by the GUI toggle buttons to cycle between the two modes.
+     * Returns the opposite mode - used by the GUI toggle buttons to cycle between the two modes.
      *
      * @return {@link #ALLOWLIST} when this is {@link #DENYLIST}, and vice versa
      */

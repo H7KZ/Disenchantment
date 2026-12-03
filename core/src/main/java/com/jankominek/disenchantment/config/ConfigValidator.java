@@ -33,7 +33,7 @@ import static com.jankominek.disenchantment.Disenchantment.plugin;
 /**
  * Collects human-readable problems in the loaded {@code config.yml} without ever changing the file.
  * <p>
- * The {@link Config} getters are already total — they replace anything unusable with a safe default or clamp it —
+ * The {@link Config} getters are already total - they replace anything unusable with a safe default or clamp it -
  * so a bad value can never crash the plugin. The validator exists so the server owner finds out <em>that</em> a
  * value was replaced, and why. It reports wrong types, out-of-range numbers, unknown enum names, unknown
  * materials / worlds / enchantments, malformed enchantment-state entries, and unknown or misspelt option names
@@ -185,7 +185,7 @@ public final class ConfigValidator {
             if (known.contains(key)) {
                 ConfigurationSection templateChild = template.getConfigurationSection(key);
                 // An empty template section ({ }) is a user-defined map (chances, costs, groups): any keys are fine.
-                // Recipe ingredients are symbol → material entries the user may freely add to.
+                // Recipe ingredients are symbol -> material entries the user may freely add to.
                 boolean userDefinedMap = (path).equals(ConfigKeys.SPECIAL_ANVILS_RECIPE_INGREDIENTS.getKey());
                 if (!userDefinedMap && templateChild != null && !templateChild.getKeys(false).isEmpty() && user.isConfigurationSection(key)) {
                     checkUnknownKeys(user.getConfigurationSection(key), templateChild, path + ".", issues);
@@ -328,7 +328,7 @@ public final class ConfigValidator {
     }
 
     private static void checkErase(FileConfiguration cfg, List<ConfigIssue> issues) {
-        // The default catalyst (ECHO_SHARD) does not exist before 1.19 — only complain when erase is on.
+        // The default catalyst (ECHO_SHARD) does not exist before 1.19 - only complain when erase is on.
         if (!cfg.getBoolean(ConfigKeys.ERASE_ENABLED.getKey(), false)) return;
 
         String path = ConfigKeys.ERASE_CATALYSTS.getKey();

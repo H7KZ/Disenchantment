@@ -65,7 +65,7 @@ public class LuckPermsUtils {
             return null;
         } catch (Throwable t) {
             // Covers ClassNotFoundException, NoSuchMethodError, NoClassDefFoundError and any
-            // other reflection failure — the LuckPerms API shape differs or isn't resolvable.
+            // other reflection failure - the LuckPerms API shape differs or isn't resolvable.
             DiagnosticUtils.debug("LUCKPERMS", "getMultiplier(" + player.getName() + ") → reflection failed: " + t);
             return null;
         }

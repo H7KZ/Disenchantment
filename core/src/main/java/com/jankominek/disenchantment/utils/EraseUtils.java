@@ -47,7 +47,7 @@ public final class EraseUtils {
     /**
      * Parses catalyst names with {@link Material#matchMaterial(String)} (a {@code minecraft:} prefix is
      * accepted). Unknown names, {@code BOOK}, {@code ENCHANTED_BOOK} and air are skipped (the
-     * {@code ConfigValidator} warns about them) — the books belong to disenchantment and shatterment, so the handlers stay mutually exclusive.
+     * {@code ConfigValidator} warns about them) - the books belong to disenchantment and shatterment, so the handlers stay mutually exclusive.
      *
      * @param names the configured material names
      * @return the accepted materials in config order, without duplicates; empty when nothing usable is left

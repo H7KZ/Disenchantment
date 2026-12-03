@@ -26,8 +26,8 @@ import java.util.function.Consumer;
 /**
  * Handles the grindstone prepare event for the two grindstone operations:
  * <ul>
- *   <li><b>Extract</b> — slot 0 enchanted item + slot 1 plain book: the result is an enchanted book.</li>
- *   <li><b>Transfer</b> — slot 0 enchanted item + slot 1 a different kind of item: the result is the
+ *   <li><b>Extract</b> - slot 0 enchanted item + slot 1 plain book: the result is an enchanted book.</li>
+ *   <li><b>Transfer</b> - slot 0 enchanted item + slot 1 a different kind of item: the result is the
  *   slot 1 item carrying the compatible enchantments.</li>
  * </ul>
  * {@code PrepareGrindstoneEvent} does not exist in the Spigot 1.18 API the core is compiled against,
@@ -224,7 +224,7 @@ public class GrindstoneEvent {
     }
 
     /**
-     * Maintenance and cooldown only block a genuine plugin operation, silently — the click path tells the player.
+     * Maintenance and cooldown only block a genuine plugin operation, silently - the click path tells the player.
      */
     private static boolean isAllowed(Player p) {
         if (AnvilEventGuards.isMaintenanceActiveFor(p)) {

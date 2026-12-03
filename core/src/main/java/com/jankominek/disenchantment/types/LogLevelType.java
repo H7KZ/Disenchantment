@@ -3,9 +3,9 @@ package com.jankominek.disenchantment.types;
 /**
  * Log verbosity levels for the Disenchantment plugin.
  * <ul>
- *   <li>{@link #NONE}  – suppresses all non-fatal startup output</li>
- *   <li>{@link #INFO}  – logs a startup summary (NMS module, activated plugin adapters)</li>
- *   <li>{@link #DEBUG} – logs everything, including per-operation details</li>
+ *   <li>{@link #NONE} - suppresses all non-fatal startup output</li>
+ *   <li>{@link #INFO} - logs a startup summary (NMS module, activated plugin adapters)</li>
+ *   <li>{@link #DEBUG} - logs everything, including per-operation details</li>
  * </ul>
  * Levels are ordered by ascending verbosity; {@link #isAtLeast} can be used to check
  * whether the configured level is verbose enough to emit a given message.

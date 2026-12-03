@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 /**
- * Fired immediately before a book-shattering (splitting) operation is executed —
+ * Fired immediately before a book-shattering (splitting) operation is executed -
  * after permission and XP checks pass, but before economy is charged or any
  * enchantments are moved between books.
  *
@@ -62,7 +62,7 @@ public class PreShatterEvent extends Event implements Cancellable {
     }
 
     /**
-     * @return the enchantments being split off onto the result book — the subset chosen for this
+     * @return the enchantments being split off onto the result book - the subset chosen for this
      * operation, not every enchantment on the source book (DELETE-state enchantments that will be
      * destroyed on the source are listed too); removing entries from this list prevents those
      * enchantments from being removed. The economy charge only covers the split-off subset.

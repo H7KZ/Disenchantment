@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 /**
- * Fired immediately before a grindstone extraction (enchanted item + plain book) is executed — after
+ * Fired immediately before a grindstone extraction (enchanted item + plain book) is executed - after
  * permission and XP checks pass, but before economy is charged or anything is removed from the grindstone.
  *
  * <p>Cancelling this event prevents the extraction from completing. The player's XP and economy balance

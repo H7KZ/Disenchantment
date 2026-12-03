@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 /**
- * Fired immediately before an erase operation is executed — after permission and XP checks pass, but
+ * Fired immediately before an erase operation is executed - after permission and XP checks pass, but
  * before economy is charged or anything is removed from the anvil.
  *
  * <p>Cancelling this event prevents the erase from completing. The player's XP, money and items are

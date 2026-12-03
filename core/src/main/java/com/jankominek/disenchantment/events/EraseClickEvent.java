@@ -25,7 +25,7 @@ import java.util.List;
  * cancelled and the slots and the cursor are mutated synchronously. The disenchant/shatter flow only
  * works because an enchanted book cannot stack, so vanilla's own pick-up of the result is a no-op once
  * the plugin has put the book on the cursor. An erase result is an ordinary (possibly stackable) item,
- * where vanilla would merge a second copy onto the cursor — an item dupe. Cancelling removes any
+ * where vanilla would merge a second copy onto the cursor - an item dupe. Cancelling removes any
  * dependence on vanilla's take, and the catalyst is decremented in the same tick, so no timing window
  * remains.
  */

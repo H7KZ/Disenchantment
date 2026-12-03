@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 /**
- * Fired immediately before the disenchantment operation is executed — after
+ * Fired immediately before the disenchantment operation is executed - after
  * permission and XP checks pass, but before economy is charged or any
  * enchantments are removed from the source item.
  *

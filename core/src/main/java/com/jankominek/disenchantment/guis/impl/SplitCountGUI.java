@@ -59,7 +59,7 @@ public class SplitCountGUI implements InventoryHolder {
                     new GUIItem(15, modeItemFixed(), event -> {
                         event.setCancelled(true);
 
-                        // Switching fixed → range: seed min/max from the current value, nudging
+                        // Switching fixed -> range: seed min/max from the current value, nudging
                         // max up (or min down, if already at the cap) so min != max persists as a range.
                         int newMax = clamp(range.min() + 1);
                         int newMin = newMax == range.min() ? clamp(range.min() - 1) : range.min();

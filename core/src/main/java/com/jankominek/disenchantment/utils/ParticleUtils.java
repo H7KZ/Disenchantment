@@ -18,8 +18,8 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Resolves configured particle names and spawns the success particles of an anvil operation.
  * <p>
- * Names are resolved through {@code Particle.class.getField(name)} — never {@code valueOf} or
- * {@code values} — so a future change of {@link Particle} from an enum to an interface (as happened to
+ * Names are resolved through {@code Particle.class.getField(name)} - never {@code valueOf} or
+ * {@code values} - so a future change of {@link Particle} from an enum to an interface (as happened to
  * {@code Sound} in 1.21.3) cannot throw an {@link IncompatibleClassChangeError}. Only particles that
  * carry no extra data are accepted: dust, block, item and similar particles need a data object that a
  * plain config name cannot supply.

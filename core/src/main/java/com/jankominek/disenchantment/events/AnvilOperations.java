@@ -524,7 +524,7 @@ public final class AnvilOperations {
         String cat = kind.category();
         boolean disenchant = kind == Kind.DISENCHANT;
 
-        // Every abortable precondition must be checked BEFORE the player is charged — nothing below the
+        // Every abortable precondition must be checked BEFORE the player is charged - nothing below the
         // economy step may return without delivering the result.
         if (!(result.getItemMeta() instanceof EnchantmentStorageMeta resultItemMeta)) return Outcome.of(Status.IGNORED);
 
@@ -532,7 +532,7 @@ public final class AnvilOperations {
 
         // The enchantments that really end up on the result book. The click-time collection is wider (it
         // also holds DELETE-state enchantments, and for shatter every split candidate, not just the
-        // randomly chosen subset), so the charge — like the Prepare cost display — must be based on this
+        // randomly chosen subset), so the charge - like the Prepare cost display - must be based on this
         // set, not on the full collection.
         List<IPluginEnchantment> transferred = EventUtils.findTransferredEnchantments(enchantments, result, activatedPlugins, p.getWorld());
         List<IPluginEnchantment> destroyed = disenchant
@@ -569,10 +569,10 @@ public final class AnvilOperations {
                 ? EventUtils.Disenchantment.findEnchantmentsToDelete(approved)
                 : EventUtils.Shatterment.findEnchantmentsToDelete(approved);
 
-        // Always remove the vanilla/Bukkit enchantments recorded on the result book from the source —
+        // Always remove the vanilla/Bukkit enchantments recorded on the result book from the source -
         // this must NOT depend on whether a custom enchantment plugin is active. A namespace-scoped
         // adapter (e.g. Vane) reports no vanilla enchantments, so gating this on "no plugins active"
-        // left them on the source: the book was delivered while the source kept its enchantments — an
+        // left them on the source: the book was delivered while the source kept its enchantments - an
         // item dupe (issue #73).
         finalFirstItem = EnchantmentUtils.removeEnchantments(finalFirstItem, resultItemMeta.getStoredEnchants());
 
@@ -591,12 +591,12 @@ public final class AnvilOperations {
         boolean reset = disenchant ? Config.Disenchantment.Anvil.Repair.isResetEnabled() : Config.Shatterment.Anvil.Repair.isResetEnabled();
         if (reset) AnvilCostUtils.setItemRepairCost(finalFirstItem, 0);
 
-        // Per-enchantment chance roll — failed enchantments are destroyed (already stripped from the
+        // Per-enchantment chance roll - failed enchantments are destroyed (already stripped from the
         // source above via the full stored-enchant set) rather than transferred to the result.
         //
         // In the same pass, restore each surviving enchantment's raw source level. The book pulled
         // from the anvil result slot may have had above-vanilla-max levels clamped down during the
-        // PrepareAnvilEvent → result-slot round-trip (e.g. Unbreaking 4 → 3, issue #76). We re-stamp
+        // PrepareAnvilEvent -> result-slot round-trip (e.g. Unbreaking 4 -> 3, issue #76). We re-stamp
         // from the freshly collected source levels via addStoredEnchant(..., true) and deliver the
         // book straight to the player, so the restored level is not clamped again.
         Map<String, Integer> sourceLevels = new HashMap<>();

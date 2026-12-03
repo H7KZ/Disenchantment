@@ -44,7 +44,7 @@ public class DisenchantEvent {
         if (!(event instanceof PrepareAnvilEvent e)) return;
 
         // Use getViewers() instead of getView().getPlayer() to avoid IncompatibleClassChangeError
-        // in environments without Paper's classloader shim (InventoryView: class→interface in 1.21).
+        // in environments without Paper's classloader shim (InventoryView: class->interface in 1.21).
         if (e.getInventory().getViewers().isEmpty() || !(e.getInventory().getViewers().get(0) instanceof Player p))
             return;
 
@@ -84,7 +84,7 @@ public class DisenchantEvent {
             DiagnosticUtils.debug("DISENCHANT", "PrepareAnvil: enchantments=[" + names + "] (" + pluginEnchantments.size() + " total)");
         }
 
-        // Only a genuine plugin operation is blocked by maintenance mode — vanilla anvil use
+        // Only a genuine plugin operation is blocked by maintenance mode - vanilla anvil use
         // (repair/rename/combine) must keep working. No message here: PrepareAnvilEvent fires on
         // every keystroke, the click handler informs the player.
         if (AnvilEventGuards.isMaintenanceActiveFor(p)) {
@@ -114,7 +114,7 @@ public class DisenchantEvent {
         double economyCost = AnvilOperations.economyCost(AnvilOperations.Kind.DISENCHANT, pluginEnchantments);
 
         // Everything appended here is marked as preview lore and stripped again when the player takes the
-        // book (DisenchantClickEvent) — the chance warning must not stay on the book permanently.
+        // book (DisenchantClickEvent) - the chance warning must not stay on the book permanently.
         List<String> previewLines = PreviewLore.previewLines(p, pluginEnchantments, AnvilEventType.DISENCHANTMENT,
                 Config.Disenchantment.Economy.isEnabled(), Config.Disenchantment.Economy.isShowCostEnabled(), economyCost);
         if (anyChanceBelowOne) previewLines.add(I18n.Messages.someEnchantmentsMayNotTransfer());

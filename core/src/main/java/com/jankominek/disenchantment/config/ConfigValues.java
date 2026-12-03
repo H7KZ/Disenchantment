@@ -24,8 +24,8 @@ import static com.jankominek.disenchantment.Disenchantment.config;
 /**
  * Total (never-throwing) readers for raw {@code config.yml} values.
  * <p>
- * Every method accepts whatever YAML produced — a string where a number was expected, a list where a map was
- * expected, {@code null}, NaN, a huge number — and returns a usable value. The structural parsers
+ * Every method accepts whatever YAML produced - a string where a number was expected, a list where a map was
+ * expected, {@code null}, NaN, a huge number - and returns a usable value. The structural parsers
  * ({@link #parseEnchantmentStates}, {@link #parseChances}, ...) take an optional {@code problems} sink: the
  * {@link Config} getters pass {@code null} (silent), the {@link ConfigValidator} passes a list to collect
  * human-readable messages. Both therefore see exactly the same interpretation of the file.
@@ -332,7 +332,7 @@ public final class ConfigValues {
     /**
      * Parses {@code enchantments-states}. Accepted entry shapes: {@code "key:state"}, {@code "ns:key:state"} and the
      * YAML mistake {@code - key: state} (a one-entry map). Keys are lower-cased. Entries with an unknown state, a
-     * missing state or no key are skipped — they never map to {@code null}.
+     * missing state or no key are skipped - they never map to {@code null}.
      *
      * @param raw      the raw value
      * @param problems receives one message per skipped/odd entry, or {@code null}

@@ -59,7 +59,7 @@ public class Disenchantment extends JavaPlugin {
     public static final int spigotmcId = 110741;
     public static final int bstatsId = 19058;
     public static boolean enabled = true;
-    // Session-only — always false after a restart, never persisted to config.
+    // Session-only - always false after a restart, never persisted to config.
     public static boolean maintenanceEnabled = false;
     public static Instant startedAt;
 
@@ -73,7 +73,7 @@ public class Disenchantment extends JavaPlugin {
     // Tasks
     private final ArrayList<Object> tasks = new ArrayList<>();
 
-    // bStats submitter — kept so it can be shut down on disable/reload (otherwise each reload leaks a live submitter)
+    // bStats submitter - kept so it can be shut down on disable/reload (otherwise each reload leaks a live submitter)
     private BStatsMetrics metrics;
 
     /**
@@ -111,7 +111,7 @@ public class Disenchantment extends JavaPlugin {
         }
         nms = mappedNMS;
 
-        // Locale — extract bundled files to data folder first (best-effort; skips existing files)
+        // Locale - extract bundled files to data folder first (best-effort; skips existing files)
         ConfigUtils.setupLocaleConfigs();
         String locale = Config.getLocale();
         // Fall back to "en" if the configured locale file is not available on disk
@@ -146,7 +146,7 @@ public class Disenchantment extends JavaPlugin {
         // plugins such as Multiverse load their worlds after every plugin has enabled.
         ConfigValidator.validateAndLog(false);
 
-        // Economy (Vault) — hooked via ServerLoadEvent so VaultUnlocked's vault2→vault1 bridge
+        // Economy (Vault) - hooked via ServerLoadEvent so VaultUnlocked's vault2->vault1 bridge
         // has already fired. VaultUnlocked registers the Bukkit service bridge post-Done, after
         // all onEnable() calls; a one-tick delay is still too early on Paper.
         getServer().getPluginManager().registerEvents(new Listener() {

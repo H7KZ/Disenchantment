@@ -15,7 +15,7 @@ import java.util.function.LongSupplier;
  * <p>
  * A refused click can be repeated many times per second (the player keeps clicking the result slot), so
  * messages go through a one-second per-player debounce shared by every refusal reason. The failure sound
- * is intentionally not debounced — it is the immediate "no" the player expects from a click.
+ * is intentionally not debounced - it is the immediate "no" the player expects from a click.
  */
 public final class FeedbackUtils {
 

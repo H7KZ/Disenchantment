@@ -56,7 +56,7 @@ public class EssentialsCooldownDelegate implements CooldownDelegate {
 
             // EssentialsX's IUser does not expose a generic cooldown API for third-party
             // plugins, so we track the timestamp ourselves keyed by the resolved user
-            // object's identity — this still verifies EssentialsX is genuinely present
+            // object's identity - this still verifies EssentialsX is genuinely present
             // and reachable via reflection rather than silently no-op'ing.
             Long last = shadowMap.get(player.getUniqueId());
             if (last == null) return 0;

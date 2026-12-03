@@ -40,7 +40,7 @@ public class EraseEvent {
         if (!(event instanceof PrepareAnvilEvent e)) return;
 
         // Use getViewers() instead of getView().getPlayer() to avoid IncompatibleClassChangeError
-        // in environments without Paper's classloader shim (InventoryView: class→interface in 1.21).
+        // in environments without Paper's classloader shim (InventoryView: class->interface in 1.21).
         if (e.getInventory().getViewers().isEmpty() || !(e.getInventory().getViewers().get(0) instanceof Player p))
             return;
 
@@ -77,7 +77,7 @@ public class EraseEvent {
             DiagnosticUtils.debug("ERASE", "PrepareAnvil: enchantments=[" + names + "] (" + pluginEnchantments.size() + " total)");
         }
 
-        // Only a genuine plugin operation is blocked by maintenance mode — vanilla anvil use
+        // Only a genuine plugin operation is blocked by maintenance mode - vanilla anvil use
         // (repair/rename/combine) must keep working. No message here: PrepareAnvilEvent fires on
         // every keystroke, the click handler informs the player.
         if (AnvilEventGuards.isMaintenanceActiveFor(p)) {

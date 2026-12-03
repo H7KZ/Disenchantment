@@ -406,7 +406,7 @@ public class EventUtils {
     }
 
     /**
-     * Returns the subset of {@code collected} that the anvil result book actually carries — i.e. the
+     * Returns the subset of {@code collected} that the anvil result book actually carries - i.e. the
      * enchantments that are really transferred to the player. This is the one set both the action-bar
      * cost display (Prepare) and the economy charge (Click) must be based on: the click-time
      * collection also contains enchantments that never reach the book (DELETE-state ones, or the
@@ -461,7 +461,7 @@ public class EventUtils {
         return retained;
     }
 
-    // Strips namespace prefix (e.g. "minecraft:mending" → "mending") so config keys written
+    // Strips namespace prefix (e.g. "minecraft:mending" -> "mending") so config keys written
     // with or without a namespace both match server-returned short keys.
     public static String normalizeKey(String key) {
         int colon = key.indexOf(':');

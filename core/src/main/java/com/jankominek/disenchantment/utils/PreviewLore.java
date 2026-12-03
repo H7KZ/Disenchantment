@@ -19,7 +19,7 @@ import java.util.Locale;
 import static com.jankominek.disenchantment.Disenchantment.plugin;
 
 /**
- * Lore lines the plugin adds to the prepared result book while it sits in the anvil — the preview of what
+ * Lore lines the plugin adds to the prepared result book while it sits in the anvil - the preview of what
  * transfers and what it costs, and the "some enchantments may not transfer" warning.
  * <p>
  * The lines are appended after any existing lore and counted in the item's persistent data under

@@ -36,8 +36,8 @@ import java.util.List;
  *   intercepted and exactly one book is placed through the inventory API, which bypasses the slot rule.
  *   On a server that does accept the book this interception is a harmless no-op.</li>
  *   <li><b>Result click.</b> Uses the manual-result pattern: the click is cancelled and everything is done
- *   synchronously — the source goes back into slot 0 stripped of the moved enchantments, the consumed
- *   input leaves slot 1, the result goes to the cursor — so vanilla's own take (which would clear both
+ *   synchronously - the source goes back into slot 0 stripped of the moved enchantments, the consumed
+ *   input leaves slot 1, the result goes to the cursor - so vanilla's own take (which would clear both
  *   inputs and award XP orbs for them) never runs. The result is recomputed from the inputs at click time;
  *   the item sitting in the result slot is only used as a "something is shown" signal.</li>
  * </ul>

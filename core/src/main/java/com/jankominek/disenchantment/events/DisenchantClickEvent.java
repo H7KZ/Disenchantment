@@ -106,7 +106,7 @@ public class DisenchantClickEvent {
 
         // Genuine disenchant operation confirmed. Block non-standard result-slot clicks
         // (shift/number-key/swap/double-click/drop/etc.) that would otherwise let vanilla deliver a
-        // second copy of the result in addition to the one the plugin puts on the cursor — item-dupe.
+        // second copy of the result in addition to the one the plugin puts on the cursor - item-dupe.
         if (AnvilEventGuards.isUnsafeResultClick(e)) {
             DiagnosticUtils.debug("DISENCHANT", () -> "Click: unsafe click type " + e.getClick() + " → CANCELLED");
             e.setCancelled(true);
@@ -114,7 +114,7 @@ public class DisenchantClickEvent {
             return;
         }
 
-        // A previous operation on this anvil has not consumed its blank book yet — a second one now
+        // A previous operation on this anvil has not consumed its blank book yet - a second one now
         // would be paid for with the same book.
         if (AnvilEventGuards.isOperationPending(anvilInventory)) {
             DiagnosticUtils.debug("DISENCHANT", "Click: operation still pending on this anvil → CANCELLED");
@@ -122,7 +122,7 @@ public class DisenchantClickEvent {
             return;
         }
 
-        // Only gate genuine plugin operations — a vanilla repair/rename must not be blocked by
+        // Only gate genuine plugin operations - a vanilla repair/rename must not be blocked by
         // a disenchant/shatter cooldown.
         if (AnvilEventGuards.isOnCooldown(p)) {
             DiagnosticUtils.debug("DISENCHANT", "Click: player on cooldown → CANCELLED");

@@ -70,7 +70,7 @@ public class ShatterEnchantments {
         String key = args[1].toLowerCase();
         String state = args[2].toLowerCase();
 
-        // A group name expands to every enchantment key it contains — write-time expansion,
+        // A group name expands to every enchantment key it contains - write-time expansion,
         // so each member enchantment is stored individually (no group-aware runtime resolution needed).
         List<String> groupMembers = Config.getEnchantmentGroups().get(key);
 

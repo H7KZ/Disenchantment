@@ -76,7 +76,7 @@ public class DisenchantMaterials {
 
         Material material = ConfigValues.matchMaterial(args[1]);
 
-        // Guard against an unknown material name — otherwise a null slips into the list and
+        // Guard against an unknown material name - otherwise a null slips into the list and
         // setDisabledMaterials() NPEs on Material::name (assertions are off in production).
         if (material == null) {
             s.sendMessage(I18n.Messages.invalidArgument());

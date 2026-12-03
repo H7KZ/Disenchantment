@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * anvil event handlers: {@link DisenchantEvent}, {@link ShatterEvent},
  * {@link DisenchantClickEvent}, and {@link ShatterClickEvent}.
  * <p>
- * Almost all methods are pure functions — callers supply the data and decide what to do with
+ * Almost all methods are pure functions - callers supply the data and decide what to do with
  * the result. The only class state is per-anvil / per-player bookkeeping (pending blank-book
  * removals, cached "Too Expensive!" bypass costs).
  */
@@ -54,7 +54,7 @@ public final class AnvilEventGuards {
 
     /**
      * Returns {@code true} when the click is on slot 2 of an anvil inventory and
-     * the player's cursor is empty — the conditions that indicate a result pickup.
+     * the player's cursor is empty - the conditions that indicate a result pickup.
      */
     public static boolean isAnvilResultSlotClick(InventoryClickEvent e, Player p) {
         if (e.getInventory().getType() != InventoryType.ANVIL) return false;
@@ -81,11 +81,11 @@ public final class AnvilEventGuards {
      * The click handlers deliver the result by calling {@code p.setItemOnCursor(result)}
      * without cancelling the event on the normal-pickup path. Any click that also makes
      * vanilla move a <em>second</em> copy of the result elsewhere (into the inventory, a
-     * hotbar slot, the off-hand, or the world) yields two books from one operation — an
+     * hotbar slot, the off-hand, or the world) yields two books from one operation - an
      * item-duplication exploit. Rather than enumerate the dangerous click types, this uses a
      * <strong>whitelist</strong>: only a plain left- or right-click pickup is permitted, so any
      * present or future non-pickup action (shift-click, number-key swap, off-hand swap,
-     * double-click collect, drops, middle/creative clone, …) is treated as unsafe. A {@code null}
+     * double-click collect, drops, middle/creative clone, ...) is treated as unsafe. A {@code null}
      * click only occurs under mocked tests; it is treated as safe so it does not block normal
      * handling there. Callers must {@code setCancelled(true)} and return when this returns
      * {@code true}, and only after confirming the click is a genuine plugin operation (otherwise
@@ -142,7 +142,7 @@ public final class AnvilEventGuards {
 
         // Always collect the vanilla enchantments first, THEN overlay any activated adapters.
         // A namespace-scoped adapter (e.g. Vane) only reports its own enchantments and returns
-        // an empty list for a normal item's minecraft:* enchantments — so gating the vanilla
+        // an empty list for a normal item's minecraft:* enchantments - so gating the vanilla
         // collector on "no plugins active" dropped those enchantments entirely whenever Vane was
         // present, leaving the anvil output empty (issue #73). Deduplicate by key; vanilla seeds
         // each key first (putIfAbsent) and plugin adapters overlay on collision (put) so an
@@ -420,7 +420,7 @@ public final class AnvilEventGuards {
 
     /**
      * Same as {@link #processEconomy(Player, EconomyConfig)} but charges an explicit
-     * {@code cost} instead of {@link EconomyConfig#getCost()} — used when the effective
+     * {@code cost} instead of {@link EconomyConfig#getCost()} - used when the effective
      * cost has been recalculated from per-enchantment economy overrides.
      * <p>
      * The provider's {@link net.milkbowl.vault.economy.EconomyResponse} is honoured: an
@@ -557,7 +557,7 @@ public final class AnvilEventGuards {
 
     /**
      * Returns the cached real cost for {@code p} if a "Too Expensive!" bypass is active,
-     * otherwise {@code displayedCost} unchanged. Does not clear the cache — call
+     * otherwise {@code displayedCost} unchanged. Does not clear the cache - call
      * {@link #clearBypassCost(Player)} once the operation actually completes.
      */
     public static int peekBypassCost(Player p, int displayedCost) {
