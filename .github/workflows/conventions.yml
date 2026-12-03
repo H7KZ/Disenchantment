@@ -1,0 +1,26 @@
+name: Conventions
+
+# Separate from CI so that Markdown-only changes, which CI ignores, are checked too.
+# Rules: docs/engineering/CONVENTIONS.md.
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check conventions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Check comments and developer docs
+        run: python3 .github/scripts/check-conventions.py --warn
