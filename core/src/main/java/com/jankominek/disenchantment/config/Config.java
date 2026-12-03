@@ -152,38 +152,6 @@ public class Config {
     }
 
     /**
-     * Logs startup warnings for misconfigured restriction lists across both features: an
-     * unrecognised {@code mode} value (which silently falls back to {@link RestrictionMode#DENYLIST})
-     * and an {@link RestrictionMode#ALLOWLIST} paired with an empty {@code list} (which blocks the
-     * feature entirely). Intended to be called once after the config is loaded.
-     */
-    public static void validateRestrictions() {
-        warnRestriction("disenchantment.worlds", ConfigKeys.DISENCHANTMENT_WORLDS_MODE, ConfigKeys.DISENCHANTMENT_WORLDS_LIST);
-        warnRestriction("disenchantment.materials", ConfigKeys.DISENCHANTMENT_MATERIALS_MODE, ConfigKeys.DISENCHANTMENT_MATERIALS_LIST);
-        warnRestriction("shatterment.worlds", ConfigKeys.SHATTERMENT_WORLDS_MODE, ConfigKeys.SHATTERMENT_WORLDS_LIST);
-        warnRestriction("shatterment.materials", ConfigKeys.SHATTERMENT_MATERIALS_MODE, ConfigKeys.SHATTERMENT_MATERIALS_LIST);
-    }
-
-    private static void warnRestriction(String label, ConfigKeys modeKey, ConfigKeys listKey) {
-        String rawMode = config.getString(modeKey.getKey());
-
-        if (rawMode != null && !rawMode.isBlank()) {
-            boolean recognised = false;
-            for (RestrictionMode m : RestrictionMode.values()) {
-                if (m.name().equalsIgnoreCase(rawMode.trim())) recognised = true;
-            }
-            if (!recognised) {
-                logger.warning("Config: unknown mode '" + rawMode + "' for " + label + ".mode — defaulting to DENYLIST");
-            }
-        }
-
-        RestrictionMode mode = RestrictionMode.fromConfig(rawMode);
-        if (mode == RestrictionMode.ALLOWLIST && config.getStringList(listKey.getKey()).isEmpty()) {
-            logger.warning("Config: " + label + ".mode is ALLOWLIST but " + label + ".list is empty — this blocks the feature entirely (nothing is allowed).");
-        }
-    }
-
-    /**
      * Checks whether the plugin is globally enabled.
      *
      * @return {@code true} if the plugin is enabled

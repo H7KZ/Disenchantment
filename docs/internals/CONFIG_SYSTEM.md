@@ -344,8 +344,7 @@ Rules the parsers follow:
 - `validate(FileConfiguration, FileConfiguration template)` is the pure, testable core.
 - Checks: every `ConfigSpec` (`spec.problem`); unknown/misspelt keys against the bundled `config.yml` (empty template
   sections such as `enchantment-chances: { }` are user-defined maps and are not recursed; "did you mean" uses edit
-  distance); restriction `mode`/`list` shape; `ALLOWLIST` with an empty list (`Config.validateRestrictions()` still exists
-  but nothing calls it); `erase.catalysts`
+  distance); restriction `mode`/`list` shape; `ALLOWLIST` with an empty list; `erase.catalysts`
   (unknown / BOOK / air / none usable), `special-anvils.block-below` and the recipe (`SpecialAnvilRecipe.validate()`, only while
   enabled), particle lists with no resolvable name (`ParticleUtils.exists`), costs of erase and grindstone; unknown
   materials; worlds not currently loaded (only when at least one world is loaded); enchantment keys in states / chances /
