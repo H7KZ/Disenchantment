@@ -1,9 +1,12 @@
 # API Events
 
-Disenchantment fires eight public Bukkit events that other plugins can listen to. Two events are fired for the disenchant
-operation (removing enchantments from gear onto a book) and two for the shatter operation (splitting a multi-enchantment
-book). Four more cover the opt-in grindstone features ([extract](#pregrindstoneextractevent) and
-[transfer](#pregrindstonetransferevent)).
+Disenchantment fires ten public Bukkit events that other plugins can listen to: a cancellable `Pre*` and a `Post*` event
+for each operation. Disenchant (gear onto a book) and shatter (split a multi-enchantment book) are always available; erase
+([PreEraseEvent](#preeraseevent)) and the grindstone features ([extract](#pregrindstoneextractevent) and
+[transfer](#pregrindstonetransferevent)) are opt-in.
+
+`Pre*` events fire after every check passes and before the player is charged; cancelling one leaves the anvil, XP and
+money untouched. `Post*` events fire after the result is delivered and carry the XP and money actually charged.
 
 All events are in the package `com.jankominek.disenchantment.events.api`.
 
@@ -68,7 +71,7 @@ public class MyListener implements Listener {
 
 **Package:** `com.jankominek.disenchantment.events.api`
 **Cancellable:** No **When it fires:** After a disenchant operation has completed successfully. The result book and
-modified source item have already been placed into the player's inventory.
+modified source item have already been delivered.
 
 ### Methods
 
@@ -77,6 +80,8 @@ modified source item have already been placed into the player's inventory.
 | `Player`    | `getPlayer()`             | The player who performed the disenchant                 |
 | `ItemStack` | `getResultBook()`         | The enchanted book produced by the operation            |
 | `ItemStack` | `getModifiedSourceItem()` | The source item after enchantments were removed from it |
+| `int`       | `getXpCost()`             | XP levels charged                                       |
+| `double`    | `getEconomyCost()`        | Money charged (`0` when economy is off)                 |
 
 ### Code Example
 
@@ -161,7 +166,7 @@ public class MyListener implements Listener {
 
 **Package:** `com.jankominek.disenchantment.events.api`
 **Cancellable:** No **When it fires:** After a shatter operation has completed successfully. The result book containing
-the split enchantment and the modified source book have already been placed into the player's inventory.
+the split enchantment and the modified source book have already been delivered.
 
 ### Methods
 
@@ -170,6 +175,8 @@ the split enchantment and the modified source book have already been placed into
 | `Player`    | `getPlayer()`             | The player who performed the shatter                        |
 | `ItemStack` | `getResultBook()`         | The new book produced, containing the split enchantment     |
 | `ItemStack` | `getModifiedSourceItem()` | The original book after the enchantment was removed from it |
+| `int`       | `getXpCost()`             | XP levels charged                                           |
+| `double`    | `getEconomyCost()`        | Money charged (`0` when economy is off)                     |
 
 ### Code Example
 
@@ -224,6 +231,10 @@ public void onPreErase(PreEraseEvent event) {
     if (SoulboundAPI.isSoulbound(event.getSourceItem())) {
         event.setCancelled(true);
     }
+}
+```
+
+---
 
 ## PreGrindstoneExtractEvent
 

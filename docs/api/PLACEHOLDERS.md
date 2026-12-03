@@ -19,6 +19,21 @@ is detected.
 | `%disenchantment_shatter_enabled%`    | `true` / `false`               | Whether the shatter (book-splitting) feature is currently enabled |
 | `%disenchantment_version%`            | version string (e.g. `6.5.12`) | The currently running version of Disenchantment                   |
 
+### Stats placeholders
+
+Read from the in-memory stats cache. They need `logging.operations: true`; otherwise they return `0` / `none`.
+
+| Placeholder                               | Returns           | Description                                                   |
+|-------------------------------------------|-------------------|---------------------------------------------------------------|
+| `%disenchantment_player_disenchants%`     | number            | Disenchants by this player                                    |
+| `%disenchantment_player_shatters%`        | number            | Shatters by this player                                       |
+| `%disenchantment_player_grindstones%`     | number            | Grindstone extracts and transfers by this player              |
+| `%disenchantment_player_xp_spent%`        | number            | XP levels this player spent                                   |
+| `%disenchantment_player_last_operation%`  | ISO date-time     | Time of this player's last operation (server time zone)       |
+| `%disenchantment_total_operations%`       | number            | Disenchants plus shatters, all players                        |
+| `%disenchantment_total_grindstones%`      | number            | Grindstone extracts plus transfers, all players               |
+| `%disenchantment_top_enchantment%`        | enchantment key   | Most-processed enchantment, all players                       |
+
 All values are returned as plain strings. Boolean values are the lowercase strings `true` or `false`.
 
 ## Example Usage
@@ -48,5 +63,5 @@ value: "Disenchanting is available!"
 ## Expansion Details
 
 The expansion is registered with the identifier `disenchantment` and persists across PlaceholderAPI reloads (
-`persist: true`). Placeholder lookups are not player-specific - the same value is returned for all players and for
-offline players alike, since these reflect global plugin state rather than per-player data.
+`persist: true`). The `player_*` placeholders are per player (offline players included); all others return the same value
+for everyone.
