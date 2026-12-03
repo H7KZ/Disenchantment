@@ -1,7 +1,7 @@
 # Contributing to Disenchantment
 
 Thank you for contributing. This document covers the developer-side details - code style, PR process, testing
-expectations, and how to add new plugin adapters. For environment setup see [SETUP.md](SETUP.md). For a codebase
+expectations and releasing. For environment setup see [SETUP.md](SETUP.md). For a codebase
 overview see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Reporting issues
@@ -23,9 +23,9 @@ Before opening a new issue, search [existing issues](https://github.com/H7KZ/Dis
 See [SETUP.md](SETUP.md) for the full setup walkthrough. Summary:
 
 1. Install JDK 21+ and Apache Maven.
-2. Run Spigot BuildTools for all five required versions (`1.18`, `1.20.5`, `1.21`, `1.21.5`, `1.21.8`).
+2. Run Spigot BuildTools with `--remapped` for `1.18`, `1.20.6`, `1.21.1` and `1.21.8`.
 3. `git clone https://github.com/H7KZ/Disenchantment.git && cd Disenchantment`
-4. `mvn clean package` - output is `target/Disenchantment-<version>.jar`.
+4. `mvn clean verify -B` - output is `target/Disenchantment-<version>.jar`.
 
 ## Project structure
 
@@ -62,7 +62,7 @@ Match the existing formatting throughout. The rules:
    `docs/` prefixes help reviewers at a glance.
 2. Make your changes following the code style above.
 3. Add or update tests for any logic changes. See [TESTING.md](TESTING.md) for guidance.
-4. Test on a real server with at least the Minecraft version (s) your change affects. For NMS changes, test all versions
+4. Test on a real server with at least the Minecraft versions your change affects. For NMS changes, test all versions
    covered by the affected module.
 5. Open a pull request against `master` with a clear description of what was changed and why. Reference any related
    issue numbers.
@@ -77,133 +77,15 @@ There is no formal review SLA but smaller, well-tested PRs merge faster.
 - Do not use real NMS classes in tests. Use `MockNMS` and `MockPluginAdapter`.
 - The NMS layer is mocked via `Mockito.mockStatic(NMSMapper.class)` in `DisenchantmentTestBase.setUpBase()`.
 - Config values can be set per-test with the `setConfig(key, value)` helper.
-- Run all tests with `mvn test`.
+- Run core tests with `mvn test -pl core --offline`; the full build with `mvn clean verify -B --offline`.
 
 See [TESTING.md](TESTING.md) for a complete guide.
 
-## Adding a new custom enchantment plugin adapter
+## Adding a plugin adapter, command, config option or Minecraft version
 
-If a third-party enchantment plugin is not yet supported, here is how to add it.
-
-### 1. Understand the interface
-
-Your adapter must implement `ISupportedPlugin` from `core/src/main/java/com/jankominek/disenchantment/plugins/`:
-
-```java
-public interface ISupportedPlugin {
-    String getName();  // must match the plugin's folder name exactly (case-sensitive)
-    List<IPluginEnchantment> getItemEnchantments(ItemStack item);
-    // optionally override the world-aware overload:
-    default List<IPluginEnchantment> getItemEnchantments(ItemStack item, World world) { ... }
-    default void activate() {}  // called once when the adapter is activated at startup
-}
-```
-
-`IPluginEnchantment` is the common enchantment handle. It provides:
-
-```java
-public interface IPluginEnchantment {
-    NamespacedKey getKey();    // namespaced enchantment key
-    int getLevel();            // enchantment level
-    ItemStack addToBook(ItemStack book);      // add this enchantment to a book item
-    ItemStack removeFromItem(ItemStack item); // remove this enchantment from an item
-}
-```
-
-### 2. Choose which NMS modules to add the adapter to
-
-Adapters that work across all MC versions go in all five `v*` modules. Adapters that require APIs only available in
-newer MC versions go in the relevant modules only (e.g. ExcellentEnchants is in `v1_21_R1`, `v1_21_R4`, `v1_21_R5`).
-
-### 3. Obtain the third-party JAR
-
-Get the third-party plugin JAR for compilation. Copy it into each target module's `libs/` directory:
-
-```
-v1_21_R5/libs/MyEnchantPlugin-1.0.0.jar
-```
-
-### 4. Declare the dependency in the module's pom.xml
-
-```xml
-<dependency>
-    <groupId>com.example</groupId>
-    <artifactId>myenchantplugin</artifactId>
-    <version>1.0.0</version>
-    <scope>system</scope>
-    <systemPath>${pom.basedir}/libs/MyEnchantPlugin-1.0.0.jar</systemPath>
-</dependency>
-```
-
-### 5. Create the adapter class
-
-Name the class after the plugin and the NMS module version, e.g. `MyEnchantPlugin_v1_21_R5.java`. Place it in
-`v1_21_R5/src/main/java/plugins/`:
-
-```java
-package plugins;
-
-import com.jankominek.disenchantment.plugins.IPluginEnchantment;
-import com.jankominek.disenchantment.plugins.ISupportedPlugin;
-import org.bukkit.World;
-import org.bukkit.inventory.ItemStack;
-import java.util.ArrayList;
-import java.util.List;
-
-public class MyEnchantPlugin_v1_21_R5 implements ISupportedPlugin {
-
-    @Override
-    public String getName() {
-        return "MyEnchantPlugin"; // must match the server plugin folder name exactly
-    }
-
-    @Override
-    public List<IPluginEnchantment> getItemEnchantments(ItemStack item) {
-        List<IPluginEnchantment> result = new ArrayList<>();
-        // Use the third-party plugin's API to read enchantments from item
-        // Wrap each enchantment in an IPluginEnchantment implementation
-        return result;
-    }
-}
-```
-
-### 6. Register the adapter in the NMS class
-
-Open the NMS class for the module (e.g. `NMS_v1_21_R5.java`) and add the adapter to `getSupportedPlugins()`:
-
-```java
-@Override
-public List<ISupportedPlugin> getSupportedPlugins() {
-    return new ArrayList<>() {{
-        add(new plugins.AdvancedEnchantments_v1_21_R5());
-        add(new plugins.EcoEnchants_v1_21_R5());
-        // ... existing adapters ...
-        add(new plugins.MyEnchantPlugin_v1_21_R5()); // add here
-    }};
-}
-```
-
-### 7. Add `softdepend` in plugin.yml
-
-Open `core/src/main/resources/plugin.yml` and add the plugin name to the `softdepend` list so Bukkit loads it before
-Disenchantment when present:
-
-```yaml
-softdepend: [ Vault, VaultUnlocked, ExcellentEnchants, EcoEnchants, eco,
-              AdvancedEnchantments, UberEnchant, EnchantsSquared,
-              PlaceholderAPI, MyEnchantPlugin ]
-```
-
-### 8. Test
-
-Build the plugin and test on a server with the third-party plugin installed. Check that the adapter appears in the
-startup log:
-
-```
-[Disenchantment] Plugin adapters active: MyEnchantPlugin
-```
-
-Enable `logging.level: DEBUG` in `config.yml` to trace the adapter's interaction with each anvil event.
+- Plugin adapter: [PLUGIN_ADAPTERS.md](../internals/PLUGIN_ADAPTERS.md#how-to-implement-a-new-plugin-adapter).
+- Command, config option, locale message, API event, GUI screen, listener: [RECIPES.md](RECIPES.md).
+- Minecraft version: [ADDING_NEW_VERSION.md](ADDING_NEW_VERSION.md).
 
 ## Releasing
 
@@ -221,5 +103,5 @@ CurseForge page after CurseForge's moderation.
 Manual runs (Actions -> Release -> Run workflow, from `master`; `tag` with its leading `v`):
 - `curseforge-dry-run`: resolve and print the CurseForge ids and the upload metadata, upload nothing. Use it after changing
   `GAME_VERSIONS`.
-- `curseforge-only`: upload an already released tag to CurseForge only (the GitHub Release and Modrinth are left alone). 6.6.1 was
-  uploaded this way after 6.6.0 and 6.6.1 had been refused under MCReleaser (CurseForge error 1009).
+- `curseforge-only`: upload an already released tag to CurseForge only (the GitHub Release and Modrinth are left alone), e.g.
+  after CurseForge refused an upload.
