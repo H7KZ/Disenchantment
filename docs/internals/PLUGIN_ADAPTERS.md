@@ -3,7 +3,7 @@
 `core/src/main/java/com/jankominek/disenchantment/plugins/`
 
 The adapter system allows Disenchantment to read and manipulate enchantments added by third-party enchantment plugins.
-Each supported plugin gets a dedicated adapter class in the `plugins/` subpackage of the relevant NMS module (s).
+Each supported plugin gets a dedicated adapter class in the `plugins/` subpackage of each NMS module.
 
 ---
 
@@ -125,16 +125,15 @@ Clears `activatedPlugins`. Called during `disable()`.
 
 The vanilla collector runs unconditionally - even when adapters are active - because a namespace-scoped adapter (e.g.
 Vane) reports only its own enchantments and returns an empty list for a normal item's `minecraft:*` enchantments. Gating
-the vanilla collector on "no adapters active" dropped those enchantments entirely whenever such an adapter was present,
-leaving the anvil output empty (issue #73).
+the vanilla collector on "no adapters active" would drop those enchantments whenever such an adapter is present.
 
 Deduplication is by key: vanilla seeds each key first (`putIfAbsent`), then plugin adapters overlay on collision
 (`put`), so an adapter that owns a key keeps its custom add-to-book/lore handling while vanilla supplies the keys no
 adapter claims. This prevents double-charging when both a vanilla wrapper and a plugin wrapper claim the same key.
 
 The click-side removal paths (`DisenchantClickEvent`, `ShatterClickEvent`) mirror this: they always strip the result
-book's vanilla stored enchantments from the source item **and** let each active adapter strip its own keys, so a
-namespace-scoped adapter no longer leaves vanilla enchantments on the source (an item dupe - issue #73).
+book's vanilla stored enchantments from the source item **and** let each active adapter strip its own keys; otherwise a
+namespace-scoped adapter would leave vanilla enchantments on the source (an item dupe).
 
 ---
 
@@ -150,8 +149,8 @@ namespace-scoped adapter no longer leaves vanilla enchantments on the source (an
 | Vane                 | No       | No       | Yes      | Yes      | Yes      |
 | Zenchantments        | No       | No       | Yes      | Yes      | Yes      |
 
-**Note on EcoEnchants:** Requires a patched build of EcoEnchants. The standard release has API incompatibilities with
-anvil events.
+**Note on EcoEnchants:** compiled against `com.willfp:eco` from Maven (no JAR in `libs/`); standard EcoEnchants
+releases work.
 
 ---
 
@@ -182,8 +181,8 @@ Each module that supports a plugin must have the plugin's JAR in `<module>/libs/
 
 ```
 v1_21_R1/libs/
-    AdvancedEnchantments.jar
-    EcoEnchants.jar
+    AdvancedEnchantments-9.21.1.jar
+    EnchantsSquared-2.5.16.jar
     ...
 ```
 
@@ -191,11 +190,11 @@ These are declared as `system`-scope Maven dependencies in the module's `pom.xml
 
 ```xml
 <dependency>
-    <groupId>com.ssomar</groupId>
-    <artifactId>advancedenchantments</artifactId>
-    <version>1.0</version>
+    <groupId>net.advancedplugins</groupId>
+    <artifactId>ae</artifactId>
+    <version>9.21.1</version>
     <scope>system</scope>
-    <systemPath>${project.basedir}/libs/AdvancedEnchantments.jar</systemPath>
+    <systemPath>${pom.basedir}/libs/AdvancedEnchantments-9.21.1.jar</systemPath>
 </dependency>
 ```
 
@@ -266,5 +265,7 @@ formatting plugins).
 5. If you need to support all NMS modules, repeat steps 1-4 for each module. The adapter class can often be identical;
    only the JAR reference and class name suffix change.
 
-6. If the plugin needs special handling around the `EnchantsSquared` 1-tick slot-replacement timing issue, it will be
-   handled automatically by `AnvilEventGuards.scheduleSecondItemRemoval()` which already uses a 2-tick delay.
+6. Add the plugin to the user docs (`docs/user/FAQ.md`, README support list) and, if possible, an e2e scenario.
+
+A plugin that rewrites anvil slots a tick later (as EnchantsSquared does) is already covered: the blank-book removal in
+`AnvilEventGuards.scheduleSecondItemRemoval()` waits 2 ticks.
