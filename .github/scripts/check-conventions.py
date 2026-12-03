@@ -11,13 +11,13 @@ EXEMPT = re.compile(
     r"^(store/|docs/user/|README\.md$|LICENSE$|core/src/main/resources/|\.github/ISSUE_TEMPLATE/"
     r"|v1_\w+/src/main/java/nbt/NBTEditor_\w+\.java$"
     r"|core/src/main/java/com/jankominek/disenchantment/utils/BStatsMetrics\.java$"
-    r"|core/src/main/java/org/geysermc/)"
+    r"|core/src/(main|test)/java/org/geysermc/)"
 )
 CODE_EXT = (".java", ".xml", ".yml", ".yaml", ".py", ".sh", ".properties", ".toml")
 DOC_EXT = (".md",)
 
-CHARS = re.compile("[…—–‘’“”←-⇿×"
-                   "    ​ ﻿]")
+CHARS = re.compile("[\u2026\u2014\u2013\u2018\u2019\u201c\u201d\u2190-\u21ff\u00d7"
+                   "\u00a0\u2002\u2003\u2009\u200b\u202f\ufeff]")
 REFS = re.compile(r"\b(issue #\d+|PR #\d+|\(#\d+\)|ADR-\d+|T-M\d+-\d+|ticket \d+|plan [A-Z]?\d+\b"
                   r"|commit [0-9a-f]{7,40}\b)", re.I)
 TODO = re.compile(r"\b(TODO|FIXME)\b")
