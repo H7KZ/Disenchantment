@@ -3,8 +3,9 @@
 # - Needs the repository variable PROOFSTONE_ACCEPT_EULA=true (setting it is you accepting https://aka.ms/MinecraftEULA).
 #   It is mapped to an environment variable only; it is never written to a file. Unset: the run skips with a notice.
 # - No auto-retry anywhere. A red cell stays red. The optional `repeat` run is a flake REPORT, not a retry.
-# - Proofstone is pinned to a commit of its develop branch (PROOFSTONE_REF, equal to proofstone.ref in e2e/pom.xml) that holds
-#   the event-probe class-loader fix (PR #190), Agent.logLines (T-M11-01), PlayerState.openWindow (T-M11-02), Agent.bootLogLines (T-M11-03), Client.placeBlock/breakBlock and Agent.blockType (T-M11-04) and ItemView.pdc (T-M11-05), and the mcpl client-inventory fixes (T-M11-06, T-M11-07). Tag v0.1.0
+# - Proofstone is pinned to a commit (PROOFSTONE_REF, equal to proofstone.ref in e2e/pom.xml) that holds the event-probe
+#   class-loader fix, the agent and client APIs the tests use (Agent.logLines, PlayerState.openWindow, Agent.bootLogLines,
+#   Client.placeBlock/breakBlock, Agent.blockType, ItemView.pdc) and the mcpl client-inventory fixes. The Central 0.1.0
 #   predates all of them, so the build job builds Proofstone from that checkout (agent jar + publishToMavenLocal) and the e2e
 #   jobs consume the result: the agent jar and the Maven artefacts (artifact proofstone-m2). Bump PROOFSTONE_REF on purpose.
 name: e2e
@@ -51,7 +52,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # Proofstone v0.2.1 (tag on main, d93f08c: release of develop with the ViaProxy join-stall fix T-M12-17 and paper@1.21.4/1.21.7 required). Keep equal to proofstone.ref in e2e/pom.xml.
+  # Proofstone v0.2.1 (tag on main; has the ViaProxy join-stall fix and requires the paper@1.21.4/1.21.7 cells). Keep equal to proofstone.ref in e2e/pom.xml.
   PROOFSTONE_REF: d93f08cbbd1a430ad32964a6328b7de39ac59ddb
 
 jobs:

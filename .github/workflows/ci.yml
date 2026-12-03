@@ -22,7 +22,7 @@ jobs:
   build:
     needs: [runner]
     name: Verify
-    # Hosted: Spigot BuildTools hung/died on the self-hosted 2 vCPU runners (2026-11-24, runs 45362480026, 45384800781).
+    # Hosted: Spigot BuildTools hangs or dies on the 2 vCPU self-hosted runners.
     runs-on: ${{ fromJSON(needs.runner.outputs.labels) }}
 
     # contents:read to check out; pull-requests:write so the PR build link can be
@@ -112,9 +112,8 @@ jobs:
             echo "VERSION=0.0.0-SNAPSHOT" >> "$GITHUB_OUTPUT"
           fi
 
-      # Runs validate -> compile -> test -> package -> verify.
-      # Catches compilation errors and any bound verify-phase plugins
-      # (e.g. Checkstyle, PMD) without publishing anything.
+      # Runs validate -> compile -> test -> package -> verify: fails on a compile error or a failing test,
+      # and publishes nothing.
       # The self-hosted runners ship no Maven (GitHub-hosted ones do); install the pinned release only when it is missing.
       - name: Ensure Maven
         run: |
