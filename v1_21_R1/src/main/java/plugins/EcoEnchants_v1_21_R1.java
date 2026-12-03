@@ -127,7 +127,7 @@ public class EcoEnchants_v1_21_R1 implements ISupportedPlugin {
      * <ol>
      *   <li>Its {@link PrepareAnvilEvent} handler at HIGHEST synchronously clears the result
      *       slot, then re-computes it asynchronously. For disenchant operations (enchanted item
-     *       + blank book) the async result is FAIL, so it leaves the slot alone — meaning
+     *       + blank book) the async result is FAIL, so it leaves the slot alone - meaning
      *       Disenchantment's result survives as long as EcoEnchants fires <em>first</em>.
      *       Since Disenchantment declares EcoEnchants as a soft-dependency, EcoEnchants always
      *       loads (and registers its listeners) before Disenchantment, giving us the correct
