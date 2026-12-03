@@ -7,7 +7,7 @@ subsystem in detail, including method signatures, data flows, and guidance for e
 
 | File                                     | Covers                                                                                                                                               |
 |------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [CORE.md](CORE.md)                       | Main plugin class (`Disenchantment.java`), startup/shutdown sequence, static globals, `onToggle()`, task management                                  |
+| [CORE.md](CORE.md)                       | Main plugin class (`Disenchantment.java`), startup/shutdown sequence, static globals, global on/off switch, task management                          |
 | [COMMAND_SYSTEM.md](COMMAND_SYSTEM.md)   | `CommandRegister`, `CommandBuilder`, `CommandCompleter`, interfaces, all subcommands, how to add a new command                                       |
 | [CONFIG_SYSTEM.md](CONFIG_SYSTEM.md)     | `Config.java` inner class hierarchy, `ConfigKeys` enum, `I18n.java`, migration system (steps 1-13), `ConfigSpec`/`ConfigValidator`, how to add keys and migrations |
 | [EVENTS.md](EVENTS.md)                   | Anvil, erase and grindstone event flows, `AnvilEventGuards`, settlement, API event firing, EventExecutor pattern, `GUIClickEvent` |

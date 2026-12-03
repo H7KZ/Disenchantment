@@ -1,6 +1,5 @@
 package com.jankominek.disenchantment.commands.impl;
 
-import com.jankominek.disenchantment.Disenchantment;
 import com.jankominek.disenchantment.commands.CommandBuilder;
 import com.jankominek.disenchantment.config.Config;
 import com.jankominek.disenchantment.types.PermissionGroupType;
@@ -44,7 +43,6 @@ public class Toggle {
             case "global": {
                 boolean pluginEnabled = !Config.isPluginEnabled();
 
-                Disenchantment.onToggle(pluginEnabled);
                 Config.setPluginEnabled(pluginEnabled);
 
                 Status.execute(s, args);

@@ -54,11 +54,10 @@ import java.util.stream.Collectors;
  * configuration, locale, and logger for use throughout the codebase.</p>
  */
 public class Disenchantment extends JavaPlugin {
-    // Global variables (Should be used with class name, e.g. Disenchantment.enabled)
+    // Global variables (Should be used with class name, e.g. Disenchantment.maintenanceEnabled)
     public static final String commandName = "disenchantment";
     public static final int spigotmcId = 110741;
     public static final int bstatsId = 19058;
-    public static boolean enabled = true;
     // Session-only - always false after a restart, never persisted to config.
     public static boolean maintenanceEnabled = false;
     public static Instant startedAt;
@@ -75,15 +74,6 @@ public class Disenchantment extends JavaPlugin {
 
     // bStats submitter - kept so it can be shut down on disable/reload (otherwise each reload leaks a live submitter)
     private BStatsMetrics metrics;
-
-    /**
-     * Toggles the plugin's enabled state at runtime without unloading it.
-     *
-     * @param enable {@code true} to enable the plugin, {@code false} to disable it
-     */
-    public static void onToggle(boolean enable) {
-        enabled = enable;
-    }
 
     /**
      * Initialises all plugin subsystems: NMS mapping, configuration, locale files,
@@ -135,9 +125,6 @@ public class Disenchantment extends JavaPlugin {
                 return;
             }
         }
-
-        // Set config values
-        Disenchantment.enabled = Config.isPluginEnabled();
 
         // Find and activate supported plugins
         List<String> activatedPlugins = Arrays.stream(getServer().getPluginManager().getPlugins()).toList().stream().map(Plugin::getName).toList();
@@ -322,10 +309,7 @@ public class Disenchantment extends JavaPlugin {
         EconomyUtils.setup();
         LuckPermsUtils.reset();
 
-        // 8. Sync enabled flag
-        Disenchantment.enabled = Config.isPluginEnabled();
-
-        // 9. Stats manager
+        // 8. Stats manager
         StatsManager.shutdown();
 
         // Shut the old bStats submitter down before replacing it, otherwise it keeps running alongside the new one.

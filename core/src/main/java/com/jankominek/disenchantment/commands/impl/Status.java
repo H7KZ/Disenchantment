@@ -16,7 +16,6 @@ import java.time.Instant;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static com.jankominek.disenchantment.Disenchantment.enabled;
 
 /**
  * Handles the "status" subcommand which displays the current enabled/disabled
@@ -52,7 +51,7 @@ public class Status {
         }
         s.sendMessage(I18n.Commands.Status.title());
         s.sendMessage("§7Version: §f" + Disenchantment.plugin.getDescription().getVersion());
-        s.sendMessage(I18n.Commands.Status.global(enabled ? I18n.Commands.Status.States.enabled() : I18n.Commands.Status.States.disabled()));
+        s.sendMessage(I18n.Commands.Status.global(Config.isPluginEnabled() ? I18n.Commands.Status.States.enabled() : I18n.Commands.Status.States.disabled()));
         s.sendMessage(I18n.Commands.Status.disenchantment(Config.Disenchantment.isEnabled() ? I18n.Commands.Status.States.enabled() : I18n.Commands.Status.States.disabled()));
         s.sendMessage(I18n.Commands.Status.shatterment(Config.Shatterment.isEnabled() ? I18n.Commands.Status.States.enabled() : I18n.Commands.Status.States.disabled()));
         s.sendMessage("§7Special anvils: §f" + Config.SpecialAnvils.getMode().name());
@@ -90,7 +89,7 @@ public class Status {
         String serverVersion = Bukkit.getVersion().replace("\"", "\\\"");
 
         return "{" +
-                "\"enabled\":" + enabled + "," +
+                "\"enabled\":" + Config.isPluginEnabled() + "," +
                 "\"version\":\"" + version.replace("\"", "\\\"") + "\"," +
                 "\"disenchant_enabled\":" + disenchantEnabled + "," +
                 "\"shatter_enabled\":" + shatterEnabled + "," +

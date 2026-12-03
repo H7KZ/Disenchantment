@@ -74,7 +74,6 @@ void tearDownBase() {
     Disenchantment.nms = null;
     Disenchantment.config = null;
     Disenchantment.localeConfig = null;
-    Disenchantment.enabled = true;
 
     clearEnchantmentStateCaches();
 }

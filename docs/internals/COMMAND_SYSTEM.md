@@ -144,7 +144,7 @@ Both are implemented inline as lambdas when constructing `CommandBuilder` instan
 
 One class per subcommand; the table above maps names to classes. Notes that are not obvious from the code:
 
-- `Toggle` writes `enabled:` in config (`Config.setPluginEnabled`) and calls `Disenchantment.onToggle`.
+- `Toggle` writes `enabled:` in config (`Config.setPluginEnabled`).
 - `Maintenance` sets the session-only `Disenchantment.maintenanceEnabled`; it is never persisted.
 - `Reload` validates the YAML first (`ConfigUtils.validateConfigFile()`); on a syntax error it reports the error and keeps
   the running config, otherwise it calls `Disenchantment.reload()` and prints the config problem count.

@@ -1,6 +1,5 @@
 package com.jankominek.disenchantment.guis.impl;
 
-import com.jankominek.disenchantment.Disenchantment;
 import com.jankominek.disenchantment.config.Config;
 import com.jankominek.disenchantment.config.I18n;
 import com.jankominek.disenchantment.guis.GUIBorderComponent;
@@ -34,8 +33,6 @@ public class NavigationGUI implements InventoryHolder {
                         if (!PermissionGroupType.GUI_STATUS.hasPermission(event.getWhoClicked(), true)) return;
 
                         boolean pluginEnabled = !Config.isPluginEnabled();
-
-                        Disenchantment.onToggle(pluginEnabled);
 
                         Config.setPluginEnabled(pluginEnabled);
 

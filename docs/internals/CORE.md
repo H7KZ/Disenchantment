@@ -18,7 +18,6 @@ These fields are set once during `enable()` and accessed throughout the codebase
 | `config`       | `FileConfiguration`        | The live plugin config. Set from `getConfig()` after `ConfigUtils.setupConfig()`.               |
 | `localeConfig` | `FileConfiguration`        | The active locale file loaded into memory. Set from `YamlConfiguration.loadConfiguration(...)`. |
 | `logger`       | `java.util.logging.Logger` | The plugin logger. Set from `getLogger()`.                                                      |
-| `enabled`      | `boolean`                  | Runtime toggle mirror of `enabled:` in config. Only `/disenchantment status` reads it; event handlers read `Config.isPluginEnabled()`. |
 | `maintenanceEnabled` | `boolean`            | Session-only maintenance switch (`/disenchantment maintenance`), never persisted; read by `AnvilEventGuards`. |
 | `startedAt`    | `Instant`                  | Captured at start of `enable()`. Used to calculate uptime in diagnostic reports.                |
 | `commandName`  | `String` (static final)    | `"disenchantment"` - the root command registered in `plugin.yml`.                               |
@@ -45,23 +44,22 @@ Thin wrappers around `enable()` / `disable()`. An exception from `enable()` goes
 4. **Locale** - `ConfigUtils.setupLocaleConfigs()` extracts bundled locales (existing files are kept, missing keys merged
    in). The configured locale is loaded from `plugins/Disenchantment/locales/<locale>.yml`, falling back to `en`, then to
    the JAR resource. No locale at all: SEVERE and disable.
-5. **Runtime flag** - `Disenchantment.enabled = Config.isPluginEnabled()`.
-6. **Adapters** - `SupportedPluginManager.activatePlugins(<names of loaded plugins>)`.
-7. **Validation** - `ConfigValidator.validateAndLog(false)`: everything except world names.
-8. **`ServerLoadEvent` hook** (one-shot anonymous listener) - validates world names (world plugins such as Multiverse
+5. **Adapters** - `SupportedPluginManager.activatePlugins(<names of loaded plugins>)`.
+6. **Validation** - `ConfigValidator.validateAndLog(false)`: everything except world names.
+7. **`ServerLoadEvent` hook** (one-shot anonymous listener) - validates world names (world plugins such as Multiverse
    load worlds after every plugin enabled) and calls `EconomyUtils.setup()`. Economy is hooked here because VaultUnlocked
    registers its Vault bridge after all `onEnable()` calls; a one-tick delay is still too early on Paper.
-9. **Startup log** - at INFO: NMS module (`NMS module: <class>`, asserted by the e2e suite) and active adapters; at DEBUG
+8. **Startup log** - at INFO: NMS module (`NMS module: <class>`, asserted by the e2e suite) and active adapters; at DEBUG
    also MC version, Folia flag, locale, priorities and economy settings.
-10. **Listeners** - `DisenchantListener` (also registers `AnvilSessionListener`), `DisenchantClickListener`,
+9. **Listeners** - `DisenchantListener` (also registers `AnvilSessionListener`), `DisenchantClickListener`,
     `ShatterListener`, `ShatterClickListener`, `EraseListener`, `EraseClickListener`, `GrindstoneListener` (each at its
     configured `EventPriority`), then `GUIClickEvent`, `SpecialAnvilListener`, `BedrockListener` as plain `Listener`s.
     Then `SpecialAnvilRecipe.register()`.
-11. **Command** - `CommandRegister` (executor) and `CommandCompleter` (tab completer) on `disenchantment`.
-12. **bStats** - `metrics = new BStatsMetrics(...)`, kept so it can be shut down; then `StatsManager.init(...)` if
+10. **Command** - `CommandRegister` (executor) and `CommandCompleter` (tab completer) on `disenchantment`.
+11. **bStats** - `metrics = new BStatsMetrics(...)`, kept so it can be shut down; then `StatsManager.init(...)` if
     `logging.operations` is true.
-13. **Update checker** - `UpdateChecker.run(...)`, task added to `tasks`.
-14. **PlaceholderAPI** - registers `DisenchantmentPlaceholderExpansion` when the plugin is present.
+12. **Update checker** - `UpdateChecker.run(...)`, task added to `tasks`.
+13. **PlaceholderAPI** - registers `DisenchantmentPlaceholderExpansion` when the plugin is present.
 
 ### `disable()`
 
@@ -74,16 +72,17 @@ then cancel `tasks` and all plugin tasks, deactivate adapters, reset `EconomyUti
 Re-runs config and locale setup and the debug flag, `HandlerList.unregisterAll(plugin)`, clears shatter selections,
 re-registers the same listeners as `enable()` (so new priorities apply), `SpecialAnvilRecipe.reregister()` (hands the
 registration to the global region on Folia), re-activates adapters, `ConfigValidator.validateAndLog()` (with world
-names), re-hooks economy, resets `LuckPermsUtils`, syncs `enabled`, and replaces `StatsManager` and `BStatsMetrics`
+names), re-hooks economy, resets `LuckPermsUtils`, and replaces `StatsManager` and `BStatsMetrics`
 (the old submitter is shut down first). It logs `Disenchantment reloaded.`, which the e2e suite waits for.
 
 **Keep `enable()` and `reload()` in step**: a new listener or subsystem must be added to both, and its state reset in
 `disable()`.
 
-### `onToggle(boolean)` and the `enabled` flag
+### The global on/off switch
 
-`/disenchantment toggle` and the navigation GUI write `enabled:` in config through `Config.setPluginEnabled` and call
-`onToggle`, which only sets the static `enabled`. Event handlers check `Config.isPluginEnabled()`, not the static field.
+`/disenchantment toggle global` and the navigation GUI write `enabled:` through `Config.setPluginEnabled`. Everything,
+including event handlers and `/disenchantment status`, reads it back with `Config.isPluginEnabled()`; there is no
+separate runtime flag.
 
 ---
 

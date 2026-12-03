@@ -125,7 +125,6 @@ public class ConfigUtils {
 
         Config.setReadOnly(!loaded);
         Disenchantment.config = plugin.getConfig();
-        Disenchantment.enabled = Config.isPluginEnabled();
         Config.invalidateCaches();
 
         return loaded;

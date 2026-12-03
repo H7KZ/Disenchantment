@@ -125,7 +125,7 @@ iterates `items` and calls `item.onClick(event)` on the matching slot.
 
 | Slot   | Item                           | Action                                                                             |
 |--------|--------------------------------|------------------------------------------------------------------------------------|
-| 10     | Plugin enabled/disabled toggle | Calls `Disenchantment.onToggle()` + `Config.setPluginEnabled()`                    |
+| 10     | Plugin enabled/disabled toggle | Calls `Config.setPluginEnabled()`                                                  |
 | 11     | Worlds                         | Opens `WorldsGUI(0)`                                                               |
 | 12     | Repair                         | Left-click -> `RepairGUI(DISENCHANTMENT)`, Right-click -> `RepairGUI(SHATTERMENT)`   |
 | 13     | Enchantments                   | Opens `EnchantmentsGUI(0)`                                                         |
