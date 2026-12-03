@@ -1,13 +1,13 @@
 # Disenchantment API
 
 Disenchantment exposes a public Java API for other plugins to integrate with its disenchant and shatter mechanics. The
-API consists of four Bukkit events and a PlaceholderAPI expansion.
+API consists of Bukkit events and a PlaceholderAPI expansion.
 
 ## Contents
 
 | Document                           | Description                                                                                                                                                                  |
 |------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [EVENTS.md](EVENTS.md)             | Full reference for `PreDisenchantEvent`, `PostDisenchantEvent`, `PreShatterEvent`, and `PostShatterEvent` - including all methods, cancellation behaviour, and code examples |
+| [EVENTS.md](EVENTS.md)             | Full reference for the Pre and Post events (disenchant, shatter, erase, grindstone): methods, cancellation behaviour, and code examples |
 | [PLACEHOLDERS.md](PLACEHOLDERS.md) | PlaceholderAPI placeholders registered under the `%disenchantment_*%` identifier                                                                                             |
 
 ## Adding the Dependency
