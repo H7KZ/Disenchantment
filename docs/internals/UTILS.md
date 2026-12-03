@@ -429,11 +429,36 @@ Helper for material-related checks. Used to filter the materials list in GUI and
 
 ---
 
-## `MapUtils`
+## `BedrockUtils`
 
-`utils/MapUtils.java`
+`utils/BedrockUtils.java` - detects Bedrock (Geyser) players with the methods and order from `bedrock.detect`
+(`FLOODGATE`, `GEYSER`, `UUID`, `PREFIX`); the first match wins. Floodgate and Geyser are reached by reflection (no
+compile dependency, nothing shaded) and every failure means "not Bedrock".
 
-General map utility methods. Used for map manipulations in enchantment state processing.
+---
+
+## `CooldownManager` and delegates
+
+`utils/CooldownManager.java` - per-player cooldown between anvil operations (`cooldown.seconds`; `0` skips every check).
+`isOnCooldown`, `getRemainingSeconds`, `recordOperation`, `reset`. The state lives in a `CooldownDelegate`:
+`CmiCooldownDelegate` > `EssentialsCooldownDelegate` > `InternalCooldownDelegate` (in-memory). A configured but
+missing CMI/EssentialsX logs one warning and falls back to the internal delegate.
+
+---
+
+## `CostMultiplierUtils` and `LuckPermsUtils`
+
+`CostMultiplierUtils.getMultiplier(player)` returns the XP cost multiplier: the LuckPerms meta
+`disenchantment_multiplier` (when `cost-multiplier.luckperms` is on and LuckPerms is present), else the highest
+`disenchantment.discount.N` permission (N = 5, 10, ..., 95), else `1.0`. `LuckPermsUtils` is the only place that
+touches LuckPerms, by reflection, so the plugin runs without it; `reset()` drops the cached API on reload.
+
+---
+
+## `InputUtils`
+
+Finite-number parsing for command arguments (`parseFinite`, `parseOrReport`); see
+[COMMAND_SYSTEM.md](COMMAND_SYSTEM.md#numeric-argument-validation-utilsinpututils).
 
 ---
 

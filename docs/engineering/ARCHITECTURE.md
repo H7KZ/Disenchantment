@@ -5,12 +5,18 @@ environment ready, and [ADDING_NEW_VERSION.md](ADDING_NEW_VERSION.md) for the co
 
 ## System overview
 
-Disenchantment is a Spigot/Paper/Folia plugin that intercepts vanilla anvil interactions and adds two new mechanics: *
-*disenchanting** (removing all enchantments from an item onto a blank book) and **shattering** (splitting one
-enchantment off a multi-enchantment book). Both features hook into `PrepareAnvilEvent` to compute and preview a result,
-and `InventoryClickEvent` to execute the transfer when the player takes the result. Version-specific NMS operations
-(repair cost manipulation, enchantment registry access, skull textures) are abstracted behind a single `NMS` interface
-so the same core logic runs across every supported Minecraft version.
+Disenchantment is a Spigot/Paper/Folia plugin that intercepts vanilla anvil and grindstone interactions. Operations:
+
+- **Disenchant**: enchanted item + blank book -> the enchantments move to the book.
+- **Shatter**: multi-enchantment book + blank book -> a random subset splits onto the new book.
+- **Erase** (opt-in): enchanted item + catalyst -> the enchantments are destroyed, no book.
+- **Grindstone extract / transfer** (opt-in): extract onto a book, or move enchantments between items.
+
+Each hooks a prepare event (`PrepareAnvilEvent` / `PrepareGrindstoneEvent`) to compute and preview the result, and
+`InventoryClickEvent` to settle it when the player takes the result. Optional layers: special anvils (only marked
+anvils work), the Bedrock chest-menu fallback (`/disenchantment anvil`), economy, cooldowns, stats and PlaceholderAPI.
+Version-specific operations (repair cost, enchantment registry, skull textures) sit behind the `NMS` interface so the
+same core runs on every supported Minecraft version.
 
 ## Module dependency diagram
 
@@ -117,24 +123,16 @@ releases and the new 26.x.x numbering scheme work out of the box without a code 
 ### Phase 2: Execution (`InventoryClickEvent` -> `DisenchantClickEvent`)
 
 1. `DisenchantClickListener` receives `InventoryClickEvent` at the configured priority.
-2. Guards check: same enabled/world guards, then `AnvilEventGuards.isAnvilResultSlotClick` verifies the click is on slot
-   2 (the output) of an anvil.
-3. The result item must be an `ENCHANTED_BOOK` (set by phase 1).
-4. XP is checked: `p.getLevel() >= repairCost`. If insufficient, the event is cancelled.
-5. Permission is checked.
-6. Economy check: if Vault economy is enabled, `AnvilEventGuards.processEconomy` charges the player. If the plugin is
-   not available or funds are insufficient, the event is cancelled with a message.
-7. A cancellable `PreDisenchantEvent` (custom Bukkit event) is fired. Third-party plugins can cancel the disenchant
-   here.
-8. Enchantments are removed from the source item. If third-party adapters are active, each adapter's `removeFromItem` is
-   called; otherwise `EnchantmentUtils.removeEnchantments` removes vanilla enchantments.
-9. If `disenchantment.anvil.repair.reset` is enabled, the item's repair cost is set to 0 via `nms.setItemRepairCost`.
-10. The source item is updated in slot 0. The blank book in slot 1 is removed (scheduled for next tick to avoid
-    inventory sync issues).
-11. XP is deducted: `p.setLevel(p.getLevel() - repairCost)` (skipped in Creative mode).
-12. The enchanted book is placed on the player's cursor.
-13. A `PostDisenchantEvent` is fired with the resulting book and modified source item.
-14. If the anvil sound is enabled, `Sound.BLOCK_ANVIL_USE` is played.
+2. `DisenchantClickEvent` runs the entry checks: plugin and feature enabled, world, anvil result slot
+   (`AnvilEventGuards`), special anvil, maintenance, unsafe click type (only a plain left/right pickup is allowed, to
+   block item duplication), pending book removal, cooldown, XP and permission.
+3. `AnvilOperations.settle` does the rest, the same way for disenchant, shatter and erase:
+   `PreDisenchantEvent` (cancellable) -> build every item (strip the source, chance rolls, restore levels clamped by
+   the anvil) -> take the payment (economy, then XP) -> write the slots and put the book on the cursor -> cooldown ->
+   `PostDisenchantEvent` (with `xpCost` and `economyCost`) -> sound and particles.
+4. If writing fails after the payment, slots and cursor are restored, XP and money refunded and the click cancelled.
+
+Details: [internals/EVENTS.md](../internals/EVENTS.md#shared-settlement-anviloperations).
 
 ## Shattering - end-to-end flow
 
@@ -145,9 +143,10 @@ The key difference is input validation and result construction:
 
 - Slot 0 must be an `ENCHANTED_BOOK` (not an arbitrary item).
 - Slot 1 must be a regular `BOOK`.
-- `EventUtils.Shatterment.getShatteredEnchantments` selects a subset of enchantments to split off. The number of
-  enchantments taken per shatter is controlled by `shatterment.split-count` (default `1`). Enchantments are shuffled and
-  the first `split-count` are taken.
+- `EventUtils.Shatterment.getShattermentEnchantments` collects the eligible enchantments; `ShatterEvent` picks a random
+  subset of `shatterment.split-count` (a number or a `min-max` range, default `1`) and never empties the source book.
+  The subset is cached per player while the inputs stay the same, because `PrepareAnvilEvent` fires on every rename
+  keystroke and a re-roll would make the preview flicker; `reload()` clears the cache.
 - The result book gets only the selected enchantments; the source book retains the rest.
 - On click, the source book's selected enchantments are removed, and the result is delivered to the cursor.
 - Custom events `PreShatterEvent` and `PostShatterEvent` are fired analogously.
@@ -182,8 +181,9 @@ public void execute(Listener l, Event e) throws EventException {
 }
 ```
 
-This pattern is used for all four anvil event listeners: `DisenchantListener`, `DisenchantClickListener`,
-`ShatterListener`, `ShatterClickListener`.
+This pattern is used for every operation listener: `DisenchantListener`, `DisenchantClickListener`, `ShatterListener`,
+`ShatterClickListener`, `EraseListener`, `EraseClickListener` and `GrindstoneListener` (prepare and click). `GUIClickEvent`,
+`SpecialAnvilListener`, `BedrockListener` and `AnvilSessionListener` use plain `@EventHandler` methods.
 
 ## Economy hook via ServerLoadEvent
 
@@ -205,17 +205,11 @@ VaultUnlocked's bridge is present.
 
 ## Config migration system
 
-The plugin's config schema is versioned. The current version is tracked in `config.yml` under the `migration` key
-(currently `9`). On startup, `ConfigUtils.setupConfig()` compares the user's existing config version against the bundled
-default, then calls `ConfigMigrations.apply()`.
-
-`ConfigMigrations` holds a `Map<Integer, IConfigMigration>` with one handler per migration step. Each step loads a
-template from `core/src/main/resources/migrations/<N>.yml` and calls the `IConfigMigration.migrate(oldConfig, template)`
-method to copy old values into the new schema. Unrecognised step numbers log a warning and are skipped. This means
-config upgrades are additive and non-destructive.
-
-To add a new migration step: create `Migration<N>.java` implementing `IConfigMigration`, create `migrations/<N>.yml`
-template, and register it in `ConfigMigrations.migrations`.
+`config.yml` carries a `migration` number (13 today). On startup `ConfigUtils.setupConfig()` runs every step from the
+user's number up to the bundled one (`ConfigMigrations`, one `IConfigMigration` per step plus a full template
+`migrations/<N>.yml`), backs the old file up as `config.yml.bak` and saves the result. A step with no registered handler
+is logged and skipped. Details and the add-a-key checklist: [internals/CONFIG_SYSTEM.md](../internals/CONFIG_SYSTEM.md)
+and [RECIPES.md](RECIPES.md#add-a-config-option).
 
 ## Plugin adapter system
 
@@ -259,84 +253,25 @@ are on the compile classpath without being published to Maven Central.
 
 ## Core package layout
 
-```
-core/src/main/java/com/jankominek/disenchantment/
-├── Disenchantment.java              Main plugin class (extends JavaPlugin)
-├── commands/
-│   ├── CommandBuilder.java          Fluent builder for command registration
-│   ├── CommandCompleter.java        Tab completion router
-│   ├── CommandRegister.java         Command dispatch router
-│   └── impl/                        Individual command handlers
-│       ├── HelpCommand.java
-│       ├── ToggleCommand.java
-│       ├── StatusCommand.java
-│       ├── GUICommand.java
-│       ├── DiagnosticCommand.java
-│       └── ...
-├── config/
-│   ├── Config.java                  Typed config access (inner classes per feature)
-│   ├── ConfigUtils.java             Config file setup, migration orchestration
-│   ├── I18n.java                    Locale string access
-│   └── migration/
-│       ├── IConfigMigration.java    Migration step interface
-│       ├── ConfigMigrations.java    Step registry and orchestrator
-│       └── steps/
-│           ├── Migration1.java – Migration9.java
-├── events/
-│   ├── DisenchantEvent.java         PrepareAnvilEvent handler for disenchanting
-│   ├── DisenchantClickEvent.java    InventoryClickEvent handler for disenchanting
-│   ├── ShatterEvent.java            PrepareAnvilEvent handler for shattering
-│   ├── ShatterClickEvent.java       InventoryClickEvent handler for shattering
-│   ├── GUIClickEvent.java           GUI interaction handler
-│   └── api/
-│       ├── PreDisenchantEvent.java  Cancellable event before enchantments transfer
-│       ├── PostDisenchantEvent.java Event after enchantments transfer
-│       ├── PreShatterEvent.java     Cancellable event before book split
-│       └── PostShatterEvent.java    Event after book split
-├── guis/
-│   ├── InventoryBuilder.java
-│   ├── ItemBuilder.java
-│   ├── HeadBuilder.java
-│   └── impl/                        GUI screen implementations
-│       ├── NavigationGUI.java
-│       ├── WorldsGUI.java
-│       ├── EnchantmentsGUI.java
-│       └── ...
-├── listeners/
-│   ├── DisenchantListener.java      EventExecutor wrapping DisenchantEvent
-│   ├── DisenchantClickListener.java EventExecutor wrapping DisenchantClickEvent
-│   ├── ShatterListener.java         EventExecutor wrapping ShatterEvent
-│   └── ShatterClickListener.java    EventExecutor wrapping ShatterClickEvent
-├── nms/
-│   ├── NMS.java                     Version-agnostic interface
-│   ├── NMSMapper.java               Reflective loader
-│   └── MinecraftVersion.java        Version → NMS module enum
-├── plugins/
-│   ├── ISupportedPlugin.java        Third-party adapter interface
-│   ├── IPluginEnchantment.java      Common enchantment representation
-│   ├── SupportedPluginManager.java  Adapter activation/deactivation
-│   └── placeholderapi/
-│       └── DisenchantmentPlaceholderExpansion.java
-├── types/
-│   ├── AnvilEventType.java          DISENCHANTMENT / SHATTERMENT enum
-│   ├── AnvilFeature.java
-│   ├── ConfigKeys.java              Typed config key constants
-│   ├── EnchantmentStateType.java    ALLOWED / DISABLED / FORCED enum
-│   ├── I18nKeys.java                Locale string key constants
-│   ├── LogLevelType.java            NONE / INFO / DEBUG enum
-│   └── PermissionGroupType.java
-└── utils/
-    ├── AnvilCostUtils.java          XP cost calculation and NMS delegation
-    ├── AnvilEventGuards.java        Shared validation logic for both anvil event handlers
-    ├── BStatsMetrics.java           bStats integration
-    ├── ConfigUtils.java             Config file setup helpers
-    ├── DiagnosticUtils.java         Structured debug logging and crash reports
-    ├── EconomyUtils.java            Vault economy hook and charge helpers
-    ├── EnchantmentUtils.java        Enchantment manipulation helpers
-    ├── EventUtils.java              Enchantment eligibility logic for disenchant/shatter
-    ├── MapUtils.java
-    ├── MaterialUtils.java
-    ├── PrecisionUtils.java          Rounding for cost formula
-    ├── SchedulerUtils.java          Folia-compatible task scheduler abstraction
-    └── UpdateChecker.java           SpigotMC update check
-```
+`core/src/main/java/com/jankominek/disenchantment/`:
+
+| Package           | Contents                                                                                                                     |
+|-------------------|------------------------------------------------------------------------------------------------------------------------------|
+| (root)            | `Disenchantment` - plugin main class, static globals, `enable`/`disable`/`reload`                                            |
+| `anvils`          | Special anvils: `SpecialAnvilStore` (chunk PDC marks), `SpecialAnvilItem`, `SpecialAnvilListener`, `SpecialAnvilRecipe`        |
+| `commands`        | `CommandRegister` (dispatch), `CommandCompleter`, `CommandBuilder` record, executor/completer interfaces                      |
+| `commands/impl`   | One class per subcommand (`Help`, `Reload`, `DisenchantWorlds`, ...)                                                          |
+| `config`          | `Config` (typed getters/setters), `ConfigSpec`, `ConfigValues`, `ConfigValidator`, `ConfigIssue`, `I18n`                      |
+| `config/migration`| `ConfigMigrations`, `IConfigMigration`, `steps/Migration1..13`                                                               |
+| `events`          | Handlers: `DisenchantEvent`/`DisenchantClickEvent`, `Shatter*`, `Erase*`, `Grindstone*` + `GrindstoneOps`, `GUIClickEvent`; shared `AnvilEventGuards`, `AnvilOperations`, `BedrockOperation` |
+| `events/api`      | Public Pre/Post events for disenchant, shatter, erase, grindstone extract and transfer                                        |
+| `guis`            | `InventoryBuilder`, `ItemBuilder`, `HeadBuilder`, `GUIComponent`, `GUIItem`                                                   |
+| `guis/impl`       | Screens: `NavigationGUI`, `WorldsGUI`, `MaterialsGUI`, `EnchantmentsGUI`, `RepairGUI`, `SoundGUI`, `EconomyGUI`, `SplitCountGUI`, `StatsGUI`, `BedrockAnvilGUI` |
+| `listeners`       | `EventExecutor` wrappers registered at configured priorities, plus `AnvilSessionListener`, `BedrockListener`                  |
+| `nms`             | `NMS` interface, `NMSMapper`, `MinecraftVersion`                                                                             |
+| `plugins`         | `ISupportedPlugin`, `IPluginEnchantment`, `SupportedPluginManager`; `placeholderapi/` expansion                              |
+| `stats`           | SQLite stats: `StatsManager`, `StatsDatabase`, `StatsCache`, `StatsListener`, records                                         |
+| `types`           | Enums: `ConfigKeys`, `I18nKeys`, `PermissionType`, `PermissionGroupType`, `EnchantmentStateType`, `AnvilEventType`, ...        |
+| `utils`           | Cost, economy, cooldown, scheduler (Folia), diagnostics, Bedrock detection, update checker, ... (see [internals/UTILS.md](../internals/UTILS.md)) |
+
+`core/src/main/resources/`: `plugin.yml`, `config.yml`, `locales/{en,cs}.yml`, `migrations/1..13.yml`.

@@ -409,19 +409,16 @@ the cursor) around its four writes and, on a failure, restores it and refunds be
 
 **Known limitation: Bedrock menu.** `BedrockOperation.confirm` passes no inventory to `settle`, so there is no snapshot: a failure while
 the menu writes (`BedrockAnvilGUI.confirm`: the item and second slot, then `giveOrDrop`) refunds the levels and the money but does not
-restore a slot already written or take back an item already given. This is the same as before this change, and it has no click to cancel.
+restore a slot already written or take back an item already given. There is no click to cancel.
 
-**Verification limits.** Unit tests cover the rollback. That a cancelled `InventoryClickEvent` stops vanilla's own take on every
-supported version (1.18 to 26.x) is only proven on paper@26.3 and folia@26.3, by the e2e `RefundOnWriteFailureE2E`. That test is **not part
-of this change**: it lives in Disenchantment PR #85 (branch `test/proofstone-e2e-write-failure`, https://github.com/H7KZ/Disenchantment/pull/85),
-where its strict test is still `@Disabled` until this fix merges. It was run locally against this fix's jar with `@Disabled` removed;
-the e2e does not exercise the grindstone or erase paths. No other version was run.
+**Verification.** Unit tests cover the rollback. That a cancelled `InventoryClickEvent` stops vanilla's own take is
+proven on paper@26.3 and folia@26.3 by the e2e `RefundOnWriteFailureE2E` (disenchant only; grindstone and erase are not
+exercised there).
 
 `Outcome(status, delivered, newFirst, xpCost, economyCost)` reports the result;
 `DONE`, `CANCELLED` (anvil handlers cancel the click), `IGNORED`.
 
-`AnvilOperations.Kind` (`DISENCHANT`, `SHATTER`, `ERASE`) also owns the per-operation bindings that used to be duplicated in
-each handler: the `EconomyConfig`, enabled/world checks, permission group, cost type; and `collect`, `buildBook`,
+`AnvilOperations.Kind` (`DISENCHANT`, `SHATTER`, `ERASE`) also owns the per-operation bindings shared by the handlers: the `EconomyConfig`, enabled/world checks, permission group, cost type; and `collect`, `buildBook`,
 `economyCost`, `decrement`, `consumeCatalyst`. The Prepare handlers use the same `collect`/`buildBook`/`economyCost`.
 
 ## Bedrock menu flow
