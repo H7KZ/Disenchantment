@@ -90,9 +90,9 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
         return book;
     }
 
-    // issue #73: with a namespace-scoped adapter (Vane) active, the split enchantment
-    //    must still be stripped from the source book. Otherwise the split book is delivered
-    //    while the source keeps every enchantment - a dupe.
+    // With a namespace-scoped adapter (Vane) active, the split enchantment must still be
+    // stripped from the source book. Otherwise the split book is delivered while the source
+    // keeps every enchantment: a dupe.
 
     @Test
     void givenNamespaceScopedAdapterActive_whenShatterVanillaBook_thenEnchantmentRemovedFromSource() {
@@ -111,14 +111,14 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
         EnchantmentStorageMeta meta = (EnchantmentStorageMeta) captor.getValue().getItemMeta();
         assertNotNull(meta);
         assertFalse(meta.hasStoredEnchant(enchantment("sharpness")),
-                "Split enchantment must be removed from source book even when a namespace-scoped adapter is active (issue #73)");
+                "Split enchantment must be removed from source book even when a namespace-scoped adapter is active");
         assertTrue(meta.hasStoredEnchant(enchantment("unbreaking")),
                 "Non-split enchantment must remain on the source book");
     }
 
-    // issue #76: an above-vanilla-max source level must survive to the delivered split book,
-    //    even when the anvil result slot carries a clamped-down level (simulates the server
-    //    clamping the level during the PrepareAnvilEvent -> result-slot round-trip).
+    // An above-vanilla-max source level must survive to the delivered split book, even when
+    // the anvil result slot carries a clamped-down level (simulates the server clamping the
+    // level during the PrepareAnvilEvent -> result-slot round-trip).
 
     @Test
     void givenResultSlotBookClampedBelowSourceLevel_whenClickResult_thenDeliveredBookKeepsRawLevel() {
@@ -138,7 +138,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
         EnchantmentStorageMeta meta = (EnchantmentStorageMeta) cursor.getItemMeta();
         assertNotNull(meta, "Result book must have stored-enchant meta");
         assertEquals(4, meta.getStoredEnchantLevel(enchantment("unbreaking")),
-                "Delivered book must carry the raw source level (4), not the clamped result-slot level (3) — issue #76");
+                "Delivered book must carry the raw source level (4), not the clamped result-slot level (3)");
     }
 
     // a failed write is refunded AND the click is cancelled, or vanilla's own take would charge XP and eat the inputs

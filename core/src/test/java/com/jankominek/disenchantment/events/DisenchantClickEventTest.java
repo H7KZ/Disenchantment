@@ -91,7 +91,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         return book;
     }
 
-    // B3: null secondItem must abort before slot 0 is touched
+    // A null secondItem must abort before slot 0 is touched
 
     @Test
     void givenNullSecondSlot_whenClickResult_thenSlot0NotModified() {
@@ -210,9 +210,9 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         assertEquals(Material.ENCHANTED_BOOK, player.getItemOnCursor().getType(), "Result book must be placed on cursor");
     }
 
-    // issue #73: with a namespace-scoped adapter (Vane) active, a vanilla enchantment
-    //    must still be stripped from the source item. Otherwise the book is delivered while
-    //    the item keeps its enchantment - a dupe.
+    // With a namespace-scoped adapter (Vane) active, a vanilla enchantment must still be
+    // stripped from the source item. Otherwise the book is delivered while the item keeps
+    // its enchantment: a dupe.
 
     @Test
     void givenNamespaceScopedAdapterActive_whenDisenchantVanillaItem_thenEnchantmentRemovedFromSource() {
@@ -227,7 +227,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         ArgumentCaptor<ItemStack> captor = ArgumentCaptor.forClass(ItemStack.class);
         Mockito.verify(lastMockAnvil).setItem(eq(0), captor.capture());
         assertFalse(captor.getValue().containsEnchantment(sharpness),
-                "Sharpness must be removed from source item even when a namespace-scoped adapter is active (issue #73)");
+                "Sharpness must be removed from source item even when a namespace-scoped adapter is active");
     }
 
     // plugin disabled
@@ -313,9 +313,9 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         assertNull(player.nextMessage(), "No failure message when something transferred");
     }
 
-    // issue #76: an above-vanilla-max source level must survive to the delivered book, even
-    //    when the anvil result slot carries a clamped-down level (simulates the server clamping
-    //    the level during the PrepareAnvilEvent -> result-slot round-trip).
+    // An above-vanilla-max source level must survive to the delivered book, even when the
+    // anvil result slot carries a clamped-down level (simulates the server clamping the level
+    // during the PrepareAnvilEvent -> result-slot round-trip).
 
     @Test
     void givenResultSlotBookClampedBelowSourceLevel_whenClickResult_thenDeliveredBookKeepsRawLevel() {
@@ -334,7 +334,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
                 (org.bukkit.inventory.meta.EnchantmentStorageMeta) cursor.getItemMeta();
         assertNotNull(meta, "Result book must have stored-enchant meta");
         assertEquals(4, meta.getStoredEnchantLevel(unbreaking),
-                "Delivered book must carry the raw source level (4), not the clamped result-slot level (3) — issue #76");
+                "Delivered book must carry the raw source level (4), not the clamped result-slot level (3)");
     }
 
     // PreDisenchantEvent enchantment list: removing from list prevents that DELETE from running

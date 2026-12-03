@@ -140,13 +140,11 @@ public final class AnvilEventGuards {
 
         List<ISupportedPlugin> activatedPlugins = SupportedPluginManager.getAllActivatedPlugins();
 
-        // Always collect the vanilla enchantments first, THEN overlay any activated adapters.
-        // A namespace-scoped adapter (e.g. Vane) only reports its own enchantments and returns
-        // an empty list for a normal item's minecraft:* enchantments - so gating the vanilla
-        // collector on "no plugins active" dropped those enchantments entirely whenever Vane was
-        // present, leaving the anvil output empty (issue #73). Deduplicate by key; vanilla seeds
-        // each key first (putIfAbsent) and plugin adapters overlay on collision (put) so an
-        // adapter that owns a key keeps its custom add-to-book/lore handling.
+        // Always collect the vanilla enchantments first, then overlay any activated adapters.
+        // A namespace-scoped adapter (e.g. Vane) reports only its own enchantments, so skipping
+        // the vanilla collector while an adapter is active would leave the anvil output empty.
+        // Deduplicate by key: vanilla seeds each key (putIfAbsent) and adapters overlay on
+        // collision (put), so an adapter that owns a key keeps its own add-to-book/lore handling.
         Map<String, IPluginEnchantment> seen = new LinkedHashMap<>();
 
         for (IPluginEnchantment enc : baseCollector.collect(firstItem, secondItem, isPrepare)) {

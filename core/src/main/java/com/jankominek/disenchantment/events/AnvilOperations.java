@@ -569,11 +569,10 @@ public final class AnvilOperations {
                 ? EventUtils.Disenchantment.findEnchantmentsToDelete(approved)
                 : EventUtils.Shatterment.findEnchantmentsToDelete(approved);
 
-        // Always remove the vanilla/Bukkit enchantments recorded on the result book from the source -
-        // this must NOT depend on whether a custom enchantment plugin is active. A namespace-scoped
-        // adapter (e.g. Vane) reports no vanilla enchantments, so gating this on "no plugins active"
-        // left them on the source: the book was delivered while the source kept its enchantments - an
-        // item dupe (issue #73).
+        // Always remove the vanilla enchantments recorded on the result book from the source, whether or
+        // not a custom enchantment plugin is active. A namespace-scoped adapter (e.g. Vane) reports no
+        // vanilla enchantments, so relying on the adapters alone would deliver the book while the source
+        // keeps its enchantments: an item dupe.
         finalFirstItem = EnchantmentUtils.removeEnchantments(finalFirstItem, resultItemMeta.getStoredEnchants());
 
         // Additionally let each active adapter strip its own (e.g. vane:*) enchantments, which are
@@ -596,7 +595,7 @@ public final class AnvilOperations {
         //
         // In the same pass, restore each surviving enchantment's raw source level. The book pulled
         // from the anvil result slot may have had above-vanilla-max levels clamped down during the
-        // PrepareAnvilEvent -> result-slot round-trip (e.g. Unbreaking 4 -> 3, issue #76). We re-stamp
+        // PrepareAnvilEvent -> result-slot round-trip (e.g. Unbreaking 4 -> 3). We re-stamp
         // from the freshly collected source levels via addStoredEnchant(..., true) and deliver the
         // book straight to the player, so the restored level is not clamped again.
         Map<String, Integer> sourceLevels = new HashMap<>();

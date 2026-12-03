@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Unit tests for {@link AnvilEventGuards#isUnsafeResultClick} - the shared guard that
- * blocks the result-slot duplication exploit (issue #71). Any click that lets vanilla move
+ * blocks the result-slot duplication exploit. Any click that lets vanilla move
  * a second copy of the result must be reported unsafe.
  */
 class AnvilEventGuardsTest {
