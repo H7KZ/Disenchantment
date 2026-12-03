@@ -43,3 +43,6 @@ CONTEXT.md
 
 # Env
 **/.env
+
+# Python
+__pycache__/
