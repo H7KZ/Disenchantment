@@ -180,7 +180,7 @@ class EventUtilsDisenchantTest extends DisenchantmentTestBase {
     @Test
     void givenDISABLEOnAbsentEnchantment_whenGetEnchantments_thenProceedsNormally() {
         setDisenchantEnchantmentStates(List.of("mending:disable"));
-        // Item does NOT have mending — DISABLE only blocks if the enchant is present
+        // Item does NOT have mending - DISABLE only blocks if the enchant is present
         ItemStack sword = sword("sharpness", "efficiency");
         List<IPluginEnchantment> result =
                 EventUtils.Disenchantment.getDisenchantedEnchantments(sword, blankBook(), false);

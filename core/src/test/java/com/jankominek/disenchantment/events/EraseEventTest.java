@@ -111,7 +111,7 @@ class EraseEventTest extends DisenchantmentTestBase {
 
         PrepareAnvilEvent event = prepare(player, sword("sharpness", 5), shard());
 
-        // 20 + 5 * 1.0, from the erase block — not the disenchantment one (10 + 5 * 0.25).
+        // 20 + 5 * 1.0, from the erase block - not the disenchantment one (10 + 5 * 0.25).
         Mockito.verify(event.getInventory(), Mockito.atLeastOnce()).setRepairCost(25);
     }
 

@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 /**
  * Verifies migration step 12 restructures the flat {@code disabled-worlds}/{@code disabled-materials}
  * denylists into the nested {@code worlds}/{@code materials} {@code {mode, list}} blocks without
- * changing behaviour (upgrade-safety — acceptance criterion #2 of the issue-71 spec).
+ * changing behaviour (upgrade-safety - acceptance criterion #2 of the issue-71 spec).
  */
 class Migration12Test extends DisenchantmentTestBase {
 

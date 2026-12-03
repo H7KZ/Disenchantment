@@ -21,7 +21,7 @@ import java.util.Objects;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Integration tests for ShatterEvent — fires PrepareAnvilEvent and asserts
+ * Integration tests for ShatterEvent - fires PrepareAnvilEvent and asserts
  * the handler sets the correct split-book result.
  */
 class ShatterEventTest extends DisenchantmentTestBase {
@@ -36,7 +36,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         Mockito.doNothing().when(mockAnvil).setRepairCost(Mockito.anyInt());
         Mockito.when(mockAnvil.getViewers()).thenReturn(List.of(player));
 
-        // InventoryView changed from class → interface in Paper 1.21; AnvilView is a new
+        // InventoryView changed from class -> interface in Paper 1.21; AnvilView is a new
         // sub-interface that PrepareAnvilEvent.getView() returns. Use JDK Proxy so the test
         // code never emits invokevirtual InventoryView.getPlayer (would throw ICCE at runtime).
         List<Class<?>> proxyInterfaces = new ArrayList<>();
@@ -99,7 +99,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         assertNotNull(result);
         EnchantmentStorageMeta meta = (EnchantmentStorageMeta) result.getItemMeta();
         assertNotNull(meta);
-        // 2 enchants → floor(2/2) = 1 split off
+        // 2 enchants -> floor(2/2) = 1 split off
         assertEquals(1, meta.getStoredEnchants().size());
     }
 
@@ -115,7 +115,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         assertNotNull(result);
         EnchantmentStorageMeta meta = (EnchantmentStorageMeta) result.getItemMeta();
         assertNotNull(meta);
-        // 3 enchants → floor(3/2) = 1 split off
+        // 3 enchants -> floor(3/2) = 1 split off
         assertEquals(1, meta.getStoredEnchants().size());
     }
 
@@ -133,7 +133,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         assertNotNull(result);
         EnchantmentStorageMeta meta = (EnchantmentStorageMeta) result.getItemMeta();
         assertNotNull(meta);
-        // default split-count=1 → always splits exactly 1 enchantment off regardless of total count
+        // default split-count=1 -> always splits exactly 1 enchantment off regardless of total count
         assertEquals(1, meta.getStoredEnchants().size());
     }
 
@@ -152,7 +152,7 @@ class ShatterEventTest extends DisenchantmentTestBase {
         assertNotNull(result);
         EnchantmentStorageMeta meta = (EnchantmentStorageMeta) result.getItemMeta();
         assertNotNull(meta);
-        // split-count=2 → 2 enchantments split off
+        // split-count=2 -> 2 enchantments split off
         assertEquals(2, meta.getStoredEnchants().size());
     }
 

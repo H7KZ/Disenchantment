@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Unit tests for {@link AnvilEventGuards#isUnsafeResultClick} — the shared guard that
+ * Unit tests for {@link AnvilEventGuards#isUnsafeResultClick} - the shared guard that
  * blocks the result-slot duplication exploit (issue #71). Any click that lets vanilla move
  * a second copy of the result must be reported unsafe.
  */
@@ -25,7 +25,7 @@ class AnvilEventGuardsTest {
 
     // whitelist: every click type EXCEPT a plain left/right pickup must be blocked
     //    (covers shift/number-key/swap/double-click/drops AND middle/creative clone AND any
-    //    future ClickType added by the API — a whitelist degrades safely to "block")
+    //    future ClickType added by the API - a whitelist degrades safely to "block")
 
     @ParameterizedTest
     @EnumSource(value = ClickType.class, mode = EnumSource.Mode.EXCLUDE, names = {"LEFT", "RIGHT"})

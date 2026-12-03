@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class DisenchantEventAdapterTest extends DisenchantmentTestBase {
 
-    // happy path — one test per supported plugin
+    // happy path - one test per supported plugin
 
     @ParameterizedTest
     @ValueSource(strings = {"EcoEnchants", "AdvancedEnchantments", "EnchantsSquared",

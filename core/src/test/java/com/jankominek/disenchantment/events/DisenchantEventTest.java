@@ -22,7 +22,7 @@ import java.util.Objects;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Integration tests for DisenchantEvent — fires PrepareAnvilEvent and asserts
+ * Integration tests for DisenchantEvent - fires PrepareAnvilEvent and asserts
  * the handler sets the correct enchanted-book result.
  * <p>
  * Strategy: mock PrepareAnvilEvent + AnvilInventory via Mockito so we don't depend
@@ -41,7 +41,7 @@ class DisenchantEventTest extends DisenchantmentTestBase {
         Mockito.doNothing().when(mockAnvil).setRepairCost(Mockito.anyInt());
         Mockito.when(mockAnvil.getViewers()).thenReturn(List.of(player));
 
-        // InventoryView changed from class → interface in Paper 1.21; AnvilView is a new
+        // InventoryView changed from class -> interface in Paper 1.21; AnvilView is a new
         // sub-interface that PrepareAnvilEvent.getView() returns. Use JDK Proxy so the test
         // code never emits invokevirtual InventoryView.getPlayer (would throw ICCE at runtime).
         List<Class<?>> proxyInterfaces = new ArrayList<>();

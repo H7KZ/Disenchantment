@@ -129,7 +129,7 @@ class EventUtilsShatterTest extends DisenchantmentTestBase {
         ItemStack book = enchantedBook("sharpness", "mending");
         List<IPluginEnchantment> result =
                 EventUtils.Shatterment.getShattermentEnchantments(book, blankBook(), false);
-        // sharpness passes through, mending filtered — 1 result returned
+        // sharpness passes through, mending filtered - 1 result returned
         assertEquals(1, result.size());
         assertEquals("sharpness", result.get(0).getKey());
     }

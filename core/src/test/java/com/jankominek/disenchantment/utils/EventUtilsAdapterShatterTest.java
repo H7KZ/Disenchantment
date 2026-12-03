@@ -91,7 +91,7 @@ class EventUtilsAdapterShatterTest extends DisenchantmentTestBase {
 
     @Test
     void givenSecondItemIsEnchantedBook_whenGetShatter_thenReturnsEmpty() {
-        // Adapter returns enchantments for ENCHANTED_BOOK → slot1 not blank
+        // Adapter returns enchantments for ENCHANTED_BOOK -> slot1 not blank
         List<IPluginEnchantment> result =
                 EventUtils.Shatterment.getShattermentEnchantments(
                         enchantedBook(), enchantedBook(), false,

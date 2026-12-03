@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.eq;
 
 /**
- * Integration tests for EraseClickEvent — the manual-result pattern: the click is cancelled and the
+ * Integration tests for EraseClickEvent - the manual-result pattern: the click is cancelled and the
  * slots and the cursor are mutated synchronously.
  */
 class EraseClickEventTest extends DisenchantmentTestBase {

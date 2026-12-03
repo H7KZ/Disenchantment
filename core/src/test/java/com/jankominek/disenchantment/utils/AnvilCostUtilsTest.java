@@ -39,7 +39,7 @@ class AnvilCostUtilsTest extends DisenchantmentTestBase {
     @Test
     void givenSharpnessV_defaultConfig_whenCountCost_thenCorrectTotal() {
         // base=10, multiplier=0.25, enchantment level=5
-        // cost = 10 + (5 * 0.25) = 11.25 → rounded = 11
+        // cost = 10 + (5 * 0.25) = 11.25 -> rounded = 11
         IPluginEnchantment sharpnessV = EnchantmentUtils.remapEnchantment(enchantment("sharpness"), 5);
         int cost = AnvilCostUtils.countAnvilCost(List.of(sharpnessV), AnvilEventType.DISENCHANTMENT);
         assertEquals(11, cost);
@@ -49,7 +49,7 @@ class AnvilCostUtilsTest extends DisenchantmentTestBase {
     void givenTwoEnchantments_whenCountCost_thenHigherLevelComputedFirst() {
         // Sort descending by level: Sharpness V (5), Mending I (1)
         // base=10, multiplier=0.25
-        // cost = 10 + (5 * 0.25) + (1 * 0.50) = 11.75 → rounded = 12
+        // cost = 10 + (5 * 0.25) + (1 * 0.50) = 11.75 -> rounded = 12
         IPluginEnchantment sharpnessV = EnchantmentUtils.remapEnchantment(enchantment("sharpness"), 5);
         IPluginEnchantment mendingI = EnchantmentUtils.remapEnchantment(enchantment("mending"), 1);
         int cost = AnvilCostUtils.countAnvilCost(List.of(mendingI, sharpnessV), AnvilEventType.DISENCHANTMENT);
@@ -66,17 +66,17 @@ class AnvilCostUtilsTest extends DisenchantmentTestBase {
     @Test
     void enchantmentCostOverride_fallsBackToFormula_whenNoOverride() {
         Map<String, Integer> overrides = Map.of();
-        // base=10, level=2, multiply=1.0 → formula: 10 + 2*1.0 = 12
+        // base=10, level=2, multiply=1.0 -> formula: 10 + 2*1.0 = 12
         int cost = AnvilCostUtils.costForEnchantment("minecraft:protection", 2, 10.0, 1.0, overrides);
         assertEquals(12, cost);
     }
 
     @ParameterizedTest
     @CsvSource({
-            "0.0, 0.0,  0",   // base=0, multiplier=0 → always 0
-            "5.0, 0.0,  5",   // base=5, multiplier=0 → just base
-            "0.0, 1.0,  3",   // base=0, multiplier=1 → 3*1 (level 3 enchant)
-            "10.0, 1.0, 13"   // base=10, multiplier=1 → 10 + 3*1
+            "0.0, 0.0,  0",   // base=0, multiplier=0 -> always 0
+            "5.0, 0.0,  5",   // base=5, multiplier=0 -> just base
+            "0.0, 1.0,  3",   // base=0, multiplier=1 -> 3*1 (level 3 enchant)
+            "10.0, 1.0, 13"   // base=10, multiplier=1 -> 10 + 3*1
     })
     void givenCustomBaseAndMultiplier_whenCountCost_thenMatchesFormula(
             double base, double multiply, int expected) {
@@ -91,7 +91,7 @@ class AnvilCostUtilsTest extends DisenchantmentTestBase {
 
     @Test
     void givenMaxCostBelowCalculatedCost_whenCountCost_thenCapsResult() {
-        // base=10, multiplier=0.25, level=5 → 11.25 → 11, capped to 5
+        // base=10, multiplier=0.25, level=5 -> 11.25 -> 11, capped to 5
         setConfig("disenchantment.anvil.repair.max-cost", 5);
         IPluginEnchantment sharpnessV = EnchantmentUtils.remapEnchantment(enchantment("sharpness"), 5);
         int cost = AnvilCostUtils.countAnvilCost(List.of(sharpnessV), AnvilEventType.DISENCHANTMENT);

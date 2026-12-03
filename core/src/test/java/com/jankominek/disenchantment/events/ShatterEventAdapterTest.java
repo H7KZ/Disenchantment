@@ -25,7 +25,7 @@ class ShatterEventAdapterTest extends DisenchantmentTestBase {
         return new ItemStack(Material.ENCHANTED_BOOK);
     }
 
-    // happy path — one test per supported plugin
+    // happy path - one test per supported plugin
 
     @ParameterizedTest
     @ValueSource(strings = {"EcoEnchants", "AdvancedEnchantments", "EnchantsSquared",
@@ -58,7 +58,7 @@ class ShatterEventAdapterTest extends DisenchantmentTestBase {
         assertNotNull(result);
         EnchantmentStorageMeta meta = (EnchantmentStorageMeta) result.getItemMeta();
         assertNotNull(meta);
-        // 2 enchants → floor(2/2) = 1 split off
+        // 2 enchants -> floor(2/2) = 1 split off
         assertEquals(1, meta.getStoredEnchants().size());
     }
 
@@ -67,7 +67,7 @@ class ShatterEventAdapterTest extends DisenchantmentTestBase {
     @Test
     void givenAdapterActive_withKEEPEnchant_thenKEPTEnchantNotInResult() {
         setShatterEnchantmentStates(List.of("sharpness:keep"));
-        // 3 enchants; sharpness kept → 2 eligible → 1 split off
+        // 3 enchants; sharpness kept -> 2 eligible -> 1 split off
         activateMockPlugin(new MockPluginAdapter("EcoEnchants",
                 mockEnchant("sharpness", 1), mockEnchant("mending", 1), mockEnchant("efficiency", 1)));
         PlayerMock player = server.addPlayer("TestPlayer");

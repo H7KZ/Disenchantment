@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.eq;
 
 /**
- * Integration tests for DisenchantClickEvent — simulates a player clicking the
+ * Integration tests for DisenchantClickEvent - simulates a player clicking the
  * anvil result slot and asserts the handler correctly modifies the source item
  * and delivers the result book.
  */
@@ -212,7 +212,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
 
     // issue #73: with a namespace-scoped adapter (Vane) active, a vanilla enchantment
     //    must still be stripped from the source item. Otherwise the book is delivered while
-    //    the item keeps its enchantment — a dupe.
+    //    the item keeps its enchantment - a dupe.
 
     @Test
     void givenNamespaceScopedAdapterActive_whenDisenchantVanillaItem_thenEnchantmentRemovedFromSource() {
@@ -315,7 +315,7 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
 
     // issue #76: an above-vanilla-max source level must survive to the delivered book, even
     //    when the anvil result slot carries a clamped-down level (simulates the server clamping
-    //    the level during the PrepareAnvilEvent → result-slot round-trip).
+    //    the level during the PrepareAnvilEvent -> result-slot round-trip).
 
     @Test
     void givenResultSlotBookClampedBelowSourceLevel_whenClickResult_thenDeliveredBookKeepsRawLevel() {

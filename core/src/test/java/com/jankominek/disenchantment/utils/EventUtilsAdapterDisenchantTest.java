@@ -76,7 +76,7 @@ class EventUtilsAdapterDisenchantTest extends DisenchantmentTestBase {
 
     @Test
     void givenSecondItemIsEnchantedBook_whenGetDisenchanted_thenReturnsEmpty() {
-        // Adapter returns enchantments for ENCHANTED_BOOK → slot1 not blank → rejected
+        // Adapter returns enchantments for ENCHANTED_BOOK -> slot1 not blank -> rejected
         List<IPluginEnchantment> result =
                 EventUtils.Disenchantment.getDisenchantedEnchantments(
                         new ItemStack(Material.DIAMOND_SWORD), new ItemStack(Material.ENCHANTED_BOOK),

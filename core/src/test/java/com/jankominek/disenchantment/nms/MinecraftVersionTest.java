@@ -6,7 +6,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Version detection must be numeric and exact — a substring match would map 1.21.12 to
+ * Version detection must be numeric and exact - a substring match would map 1.21.12 to
  * 1.21.1 (wrong NMS module) and 26.1.10 to 26.1.1.
  */
 class MinecraftVersionTest {
@@ -34,7 +34,7 @@ class MinecraftVersionTest {
             "26.2-1-abcdef (MC: 26.2)              | NULL                  | LATEST",
             "26.3.1-1-abcdef (MC: 26.3.1)          | NULL                  | LATEST",
             "27.1-1-abcdef (MC: 27.1)              | NULL                  | LATEST",
-            // Missing MC token → Bukkit version fallback
+            // Missing MC token -> Bukkit version fallback
             "This server is running CraftBukkit    | 1.21.4-R0.1-SNAPSHOT  | MINECRAFT_1_21_4",
             "custom-fork                           | 26.2-R0.1-SNAPSHOT    | LATEST",
             "1_21_8                                | NULL                  | MINECRAFT_1_21_8",

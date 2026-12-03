@@ -38,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.eq;
 
 /**
- * Integration tests for ShatterClickEvent — simulates a player clicking the anvil
+ * Integration tests for ShatterClickEvent - simulates a player clicking the anvil
  * result slot during a book-splitting operation and asserts the handler strips the
  * split enchantment from the source book and delivers the result book.
  */
@@ -92,7 +92,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
 
     // issue #73: with a namespace-scoped adapter (Vane) active, the split enchantment
     //    must still be stripped from the source book. Otherwise the split book is delivered
-    //    while the source keeps every enchantment — a dupe.
+    //    while the source keeps every enchantment - a dupe.
 
     @Test
     void givenNamespaceScopedAdapterActive_whenShatterVanillaBook_thenEnchantmentRemovedFromSource() {
@@ -118,7 +118,7 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
 
     // issue #76: an above-vanilla-max source level must survive to the delivered split book,
     //    even when the anvil result slot carries a clamped-down level (simulates the server
-    //    clamping the level during the PrepareAnvilEvent → result-slot round-trip).
+    //    clamping the level during the PrepareAnvilEvent -> result-slot round-trip).
 
     @Test
     void givenResultSlotBookClampedBelowSourceLevel_whenClickResult_thenDeliveredBookKeepsRawLevel() {
