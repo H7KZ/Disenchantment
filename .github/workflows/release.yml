@@ -153,7 +153,7 @@ jobs:
         id: jar
         run: echo "JAR_FILE=target/Disenchantment-${{ steps.version.outputs.VERSION }}.jar" >> $GITHUB_OUTPUT
 
-      # Check if the GitHub release already exists. If it does, all publishing is skipped —
+      # Check if the GitHub release already exists. If it does, all publishing is skipped -
       # GitHub is the source of truth. Re-running the workflow won't duplicate anything.
       - name: Check GitHub release
         id: check

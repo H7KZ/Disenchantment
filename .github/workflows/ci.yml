@@ -100,7 +100,7 @@ jobs:
           cd .. && rm -rf buildtools
 
       # PR builds get a self-identifying version (0.0.0-pr<number>-<shortsha>) so
-      # testers can tell one build apart from another — it flows through to the JAR
+      # testers can tell one build apart from another - it flows through to the JAR
       # filename and the in-game plugin version. Pushes keep the plain SNAPSHOT name.
       - name: Compute build version
         id: ver
