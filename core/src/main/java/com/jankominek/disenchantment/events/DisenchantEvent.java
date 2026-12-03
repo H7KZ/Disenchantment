@@ -104,7 +104,6 @@ public class DisenchantEvent {
             return;
         }
 
-        // ----------------------------------------------------------------------------------------------------
         // Disenchantment plugins
 
         ItemStack book = AnvilOperations.buildBook(pluginEnchantments);
@@ -122,7 +121,6 @@ public class DisenchantEvent {
         book = PreviewLore.append(book, previewLines);
 
         // Disenchantment plugins
-        // ----------------------------------------------------------------------------------------------------
 
         e.setResult(book);
 

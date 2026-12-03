@@ -174,7 +174,6 @@ public final class ConfigValidator {
         return issues;
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Structure
 
     private static void checkUnknownKeys(ConfigurationSection user, ConfigurationSection template, String prefix, List<ConfigIssue> issues) {
@@ -457,7 +456,6 @@ public final class ConfigValidator {
         }
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Helpers
 
     /**

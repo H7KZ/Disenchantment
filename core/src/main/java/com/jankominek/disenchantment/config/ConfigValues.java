@@ -51,7 +51,6 @@ public final class ConfigValues {
     private ConfigValues() {
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Scalar options (see ConfigSpec)
 
     /**
@@ -116,7 +115,6 @@ public final class ConfigValues {
         return config.get(key.getKey());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Primitive parsers
 
     /**
@@ -256,7 +254,6 @@ public final class ConfigValues {
         return String.valueOf(raw);
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Restriction lists
 
     /**
@@ -330,7 +327,6 @@ public final class ConfigValues {
         return merged;
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Enchantment maps
 
     /**
@@ -532,7 +528,6 @@ public final class ConfigValues {
         return groups;
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Split count
 
     /**

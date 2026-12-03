@@ -74,7 +74,6 @@ class GrindstoneClickEventTest extends DisenchantmentTestBase {
         Mockito.verify(event, Mockito.never()).setCancelled(true);
     }
 
-    // ====================================================================================================
     // Book placement
 
     @Test
@@ -246,7 +245,6 @@ class GrindstoneClickEventTest extends DisenchantmentTestBase {
         assertNull(grindstone.slot(SECOND));
     }
 
-    // ====================================================================================================
     // Extract: result click
 
     @Test
@@ -621,7 +619,6 @@ class GrindstoneClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // ====================================================================================================
     // Transfer: result click
 
     private void flatTransferCost(int levels) {
@@ -769,7 +766,6 @@ class GrindstoneClickEventTest extends DisenchantmentTestBase {
         assertEquals(30, player.getLevel());
     }
 
-    // ====================================================================================================
     // Guards
 
     @Test
@@ -798,7 +794,6 @@ class GrindstoneClickEventTest extends DisenchantmentTestBase {
         assertEquals(20, player.getLevel());
     }
 
-    // ====================================================================================================
     // An earlier veto (protection or shop plugin) wins
 
     @Test
@@ -861,7 +856,6 @@ class GrindstoneClickEventTest extends DisenchantmentTestBase {
         assertEquals(53, player.getLevel());
     }
 
-    // ====================================================================================================
     // Charge ordering
 
     @Test
@@ -906,7 +900,6 @@ class GrindstoneClickEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // ====================================================================================================
     // A failed write is rolled back: slots, cursor, levels and money exactly as before
 
     /** Makes the next write to {@code slot} throw once, then behave like the fake again. */

@@ -27,7 +27,6 @@ public final class GrindstoneOps {
     private GrindstoneOps() {
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Shared helpers
 
     /**
@@ -42,7 +41,6 @@ public final class GrindstoneOps {
         return key != null && EventUtils.normalizeKey(key).toLowerCase().endsWith("_curse");
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Extraction (enchanted item + plain book -> enchanted book)
 
     /**
@@ -84,7 +82,6 @@ public final class GrindstoneOps {
         return book;
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Transfer (enchanted item + different item -> enriched item)
 
     /**

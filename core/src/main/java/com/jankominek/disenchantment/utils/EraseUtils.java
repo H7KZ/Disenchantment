@@ -38,7 +38,6 @@ public final class EraseUtils {
     private EraseUtils() {
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Catalysts
 
     // Keyed by the raw configured list, so a config change is picked up without a reset and the
@@ -112,7 +111,6 @@ public final class EraseUtils {
         return item != null && !item.getType().isAir() && getCatalysts().contains(item.getType());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Erasable enchantments
 
     /**
@@ -232,7 +230,6 @@ public final class EraseUtils {
         }
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Result
 
     /**
@@ -253,7 +250,6 @@ public final class EraseUtils {
         return result;
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Prepared-result marker
 
     private static NamespacedKey resultKey() {

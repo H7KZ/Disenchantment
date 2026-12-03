@@ -29,7 +29,6 @@ class ConfigValidatorTest extends DisenchantmentTestBase {
         return issues.stream().anyMatch(i -> i.path().equals(path));
     }
 
-    // ----------------------------------------------------------------------------------------------------
 
     @Test
     void givenBundledDefaultConfig_whenValidate_thenNoIssues() {
@@ -53,7 +52,6 @@ class ConfigValidatorTest extends DisenchantmentTestBase {
         assertEquals(List.of(), validate());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Unknown / misspelt keys
 
     @Test
@@ -95,7 +93,6 @@ class ConfigValidatorTest extends DisenchantmentTestBase {
         assertEquals(List.of(), validate());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Scalars
 
     @Test
@@ -160,7 +157,6 @@ class ConfigValidatorTest extends DisenchantmentTestBase {
         assertFalse(hasIssueAt(validate(), "logging.discord-webhook"));
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Restriction lists
 
     @Test
@@ -230,7 +226,6 @@ class ConfigValidatorTest extends DisenchantmentTestBase {
         assertTrue(issueAt(validate(), "disenchantment.materials.list").message().contains("more than once"));
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Enchantments
 
     @Test
@@ -314,7 +309,6 @@ class ConfigValidatorTest extends DisenchantmentTestBase {
         assertTrue(issues.stream().anyMatch(i -> i.path().equals("enchantment-groups") && i.message().contains("\"empty\" has no members")));
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Split count
 
     @Test
@@ -334,7 +328,6 @@ class ConfigValidatorTest extends DisenchantmentTestBase {
         assertFalse(hasIssueAt(validate(), "shatterment.split-count"));
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Logging + exposure
 
     @Test
@@ -397,7 +390,6 @@ class ConfigValidatorTest extends DisenchantmentTestBase {
                 "Catalysts are only checked while erase is enabled (ECHO_SHARD is missing before 1.19)");
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Repair-material catalysts
 
     @Test
@@ -420,7 +412,6 @@ class ConfigValidatorTest extends DisenchantmentTestBase {
         assertFalse(hasIssueAt(validate(), "erase.catalysts"));
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // World names are checked once the server finished loading
 
     @Test

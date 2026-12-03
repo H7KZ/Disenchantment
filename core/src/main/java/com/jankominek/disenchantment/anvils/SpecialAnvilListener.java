@@ -66,7 +66,6 @@ public class SpecialAnvilListener implements Listener {
         PENDING_DROPS.clear();
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Placement and removal
 
     /**
@@ -118,7 +117,6 @@ public class SpecialAnvilListener implements Listener {
         for (Item item : e.getItems()) swapDrop(item);
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Gravity
 
     /**
@@ -159,7 +157,6 @@ public class SpecialAnvilListener implements Listener {
         if (Config.SpecialAnvils.isDropSpecialItem()) swapDrop(e.getItemDrop());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Use
 
     /**
@@ -186,7 +183,6 @@ public class SpecialAnvilListener implements Listener {
         AnvilEventGuards.clearSpecialAnvilHint(e.getPlayer());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Helpers
 
     private static boolean isTagged(FallingBlock falling) {

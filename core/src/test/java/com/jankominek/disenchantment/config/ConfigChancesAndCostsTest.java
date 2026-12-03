@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ConfigChancesAndCostsTest extends DisenchantmentTestBase {
 
-    // ----------------------------------------------------------------------------------------------------
     // Feature 1: enchantment-chances
 
     @Test
@@ -39,7 +38,6 @@ class ConfigChancesAndCostsTest extends DisenchantmentTestBase {
         assertEquals(0.8, Config.Shatterment.getEnchantmentChances().get("sharpness"));
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Feature 2: mixed int/map enchantment-costs format (backward compat)
 
     @Test
@@ -71,7 +69,6 @@ class ConfigChancesAndCostsTest extends DisenchantmentTestBase {
         assertFalse(Config.Disenchantment.Anvil.Repair.getEnchantmentEconomyCosts().containsKey("sharpness"));
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Feature 3: max-cost
 
     @Test

@@ -87,7 +87,6 @@ class AnvilCostUtilsTest extends DisenchantmentTestBase {
         assertEquals(expected, cost);
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // max-cost cap (Feature 3)
 
     @Test
@@ -123,7 +122,6 @@ class AnvilCostUtilsTest extends DisenchantmentTestBase {
         assertEquals(3, cost);
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Per-enchantment economy overrides (Feature 2)
 
     @Test
@@ -150,7 +148,6 @@ class AnvilCostUtilsTest extends DisenchantmentTestBase {
         assertEquals(600.0, cost); // 500 (mending override) + 100 (flat, for sharpness which has no override)
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Negative config values must never pay the player
 
     @Test

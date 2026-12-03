@@ -41,7 +41,6 @@ public class SpecialAnvilStore {
         return new NamespacedKey(plugin, KEY_NAME);
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Packing
 
     /**
@@ -80,7 +79,6 @@ public class SpecialAnvilStore {
         return (int) (packed >> 8) - 2048;
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Material
 
     /**
@@ -93,7 +91,6 @@ public class SpecialAnvilStore {
         return material == Material.ANVIL || material == Material.CHIPPED_ANVIL || material == Material.DAMAGED_ANVIL;
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Marks
 
     /**
@@ -194,7 +191,6 @@ public class SpecialAnvilStore {
         return marks == null ? 0 : marks.length;
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Internals
 
     private static boolean contains(long[] marks, long packed) {

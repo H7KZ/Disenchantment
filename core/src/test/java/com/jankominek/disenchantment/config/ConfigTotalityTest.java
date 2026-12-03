@@ -27,7 +27,6 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class ConfigTotalityTest extends DisenchantmentTestBase {
 
-    // ----------------------------------------------------------------------------------------------------
     // Junk against every scalar option
 
     static Stream<Object> junk() {
@@ -149,7 +148,6 @@ class ConfigTotalityTest extends DisenchantmentTestBase {
         assertTrue(Config.Shatterment.getSplitCount().min() >= 1);
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Sound, costs, numbers
 
     static Stream<Arguments> volumes() {
@@ -261,7 +259,6 @@ class ConfigTotalityTest extends DisenchantmentTestBase {
         assertTrue(Config.Shatterment.isEnabled(), "unusable boolean falls back to the template default (true)");
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Enums
 
     @ParameterizedTest
@@ -329,7 +326,6 @@ class ConfigTotalityTest extends DisenchantmentTestBase {
         assertEquals(RestrictionMode.DENYLIST, Config.Shatterment.getMaterialsMode());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Locales
 
     @Test
@@ -359,7 +355,6 @@ class ConfigTotalityTest extends DisenchantmentTestBase {
         assertEquals(List.of("cs", "en"), Config.getLocales());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Worlds / materials
 
     @Test
@@ -406,7 +401,6 @@ class ConfigTotalityTest extends DisenchantmentTestBase {
         assertTrue(Disenchantment.config.getStringList("disenchantment.materials.list").isEmpty());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Enchantment states
 
     @Test
@@ -458,7 +452,6 @@ class ConfigTotalityTest extends DisenchantmentTestBase {
         assertTrue(Config.Disenchantment.getEnchantmentStates().isEmpty());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Chances / costs
 
     @Test
@@ -517,7 +510,6 @@ class ConfigTotalityTest extends DisenchantmentTestBase {
         assertTrue(Config.Shatterment.Anvil.Repair.getEnchantmentEconomyCosts().isEmpty());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Groups
 
     @Test
@@ -546,7 +538,6 @@ class ConfigTotalityTest extends DisenchantmentTestBase {
         assertTrue(Config.getEnchantmentGroups().isEmpty());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Split count
 
     static Stream<Arguments> splitCounts() {

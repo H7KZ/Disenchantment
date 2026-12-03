@@ -176,7 +176,6 @@ class BedrockAnvilGUITest extends DisenchantmentTestBase {
         return null;
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Layout
 
     @Test
@@ -192,7 +191,6 @@ class BedrockAnvilGUITest extends DisenchantmentTestBase {
         assertEquals(Material.GRAY_STAINED_GLASS_PANE, menu().getItem(0).getType());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Item movement
 
     @Test
@@ -372,7 +370,6 @@ class BedrockAnvilGUITest extends DisenchantmentTestBase {
         assertTrue(drag.isCancelled());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Close, quit, disable: inputs always come back
 
     @Test
@@ -491,7 +488,6 @@ class BedrockAnvilGUITest extends DisenchantmentTestBase {
         assertNotNull(firstOf(Material.DIAMOND_SWORD));
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Preview
 
     @Test
@@ -524,7 +520,6 @@ class BedrockAnvilGUITest extends DisenchantmentTestBase {
         assertEquals(Material.GRAY_DYE, menu().getItem(SLOT_CONFIRM).getType());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Disenchant
 
     private void putSwordAndBook(ItemStack sword) {
@@ -769,7 +764,6 @@ class BedrockAnvilGUITest extends DisenchantmentTestBase {
         assertNull(firstOf(Material.ENCHANTED_BOOK), "it is on the floor");
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Economy
 
     @Test
@@ -812,7 +806,6 @@ class BedrockAnvilGUITest extends DisenchantmentTestBase {
         assertEquals(30, player.getLevel());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Shatter
 
     @Test
@@ -849,7 +842,6 @@ class BedrockAnvilGUITest extends DisenchantmentTestBase {
         assertEquals(previewed.getStoredEnchants(), delivered.getStoredEnchants());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Erase
 
     @Test
@@ -890,7 +882,6 @@ class BedrockAnvilGUITest extends DisenchantmentTestBase {
         assertEquals(Material.ECHO_SHARD, menu().getItem(SLOT_SECOND).getType());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Who may open it
 
     @Test
@@ -934,7 +925,6 @@ class BedrockAnvilGUITest extends DisenchantmentTestBase {
         assertFalse(BedrockAnvilGUI.tryOpen(player, null));
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Special anvils (#62 must not be bypassable): the player must look at one, and be allowed to use it
 
     private org.bukkit.block.Block lookingAt;
@@ -1191,10 +1181,8 @@ class BedrockAnvilGUITest extends DisenchantmentTestBase {
         assertTrue(BedrockAnvilGUI.tryOpen(player, special));
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Listing / sanity
 
-    // ----------------------------------------------------------------------------------------------------
     // Conservation under arbitrary click sequences (no loss, no duplication)
 
     private int enchantmentLevelsEverywhere() {

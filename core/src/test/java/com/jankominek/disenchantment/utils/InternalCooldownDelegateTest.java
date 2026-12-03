@@ -79,7 +79,6 @@ class InternalCooldownDelegateTest extends DisenchantmentTestBase {
         assertFalse(delegate.isOnCooldown(player));
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // CooldownManager orchestration
 
     @Test

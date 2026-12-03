@@ -41,7 +41,6 @@ public final class AnvilEventGuards {
     private AnvilEventGuards() {
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // InventoryClickEvent shared guards
 
     /**
@@ -98,7 +97,6 @@ public final class AnvilEventGuards {
         return click != ClickType.LEFT && click != ClickType.RIGHT;
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Plugin enchantment collection
 
     /**
@@ -185,7 +183,6 @@ public final class AnvilEventGuards {
         }
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Maintenance guard
 
     /**
@@ -211,7 +208,6 @@ public final class AnvilEventGuards {
         return true;
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // World bypass guard
 
     /**
@@ -223,7 +219,6 @@ public final class AnvilEventGuards {
         return !PermissionType.BYPASS_WORLD.hasPermission(p);
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Special anvil guard
 
     private static final long SPECIAL_ANVIL_HINT_INTERVAL_MS = 5000L;
@@ -303,7 +298,6 @@ public final class AnvilEventGuards {
         SPECIAL_ANVIL_HINT_LAST.remove(p.getUniqueId());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Cooldown guard
 
     /**
@@ -338,7 +332,6 @@ public final class AnvilEventGuards {
         CooldownManager.recordOperation(p);
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // XP guard
 
     /**
@@ -349,7 +342,6 @@ public final class AnvilEventGuards {
         return p.getGameMode() == GameMode.CREATIVE || repairCost <= p.getLevel();
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Economy guard
 
     /**
@@ -455,7 +447,6 @@ public final class AnvilEventGuards {
         return EconomyResult.OK;
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Economy action bar (PrepareAnvil)
 
     /**
@@ -478,7 +469,6 @@ public final class AnvilEventGuards {
         }
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // PrepareAnvil cost + scheduled refresh
 
     /**
@@ -506,7 +496,6 @@ public final class AnvilEventGuards {
         });
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // "Too Expensive!" bypass
 
     // ponytail: ConcurrentHashMap for Folia region-thread safety
@@ -584,7 +573,6 @@ public final class AnvilEventGuards {
         bypassCostCache.remove(p.getUniqueId());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Second-item removal (InventoryClickEvent)
 
     /**

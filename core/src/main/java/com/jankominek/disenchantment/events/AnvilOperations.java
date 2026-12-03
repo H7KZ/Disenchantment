@@ -55,7 +55,6 @@ public final class AnvilOperations {
     private AnvilOperations() {
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Operation kinds
 
     /**
@@ -209,7 +208,6 @@ public final class AnvilOperations {
         }
     };
 
-    // ----------------------------------------------------------------------------------------------------
     // Collection, result and price (shared by PrepareAnvil, the click handlers and the Bedrock GUI)
 
     /**
@@ -303,7 +301,6 @@ public final class AnvilOperations {
         return remaining;
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Settlement
 
     /**
@@ -562,7 +559,6 @@ public final class AnvilOperations {
             approved = preEvent.getEnchantments();
         }
 
-        // ----------------------------------------------------------------------------------------------------
         // Build everything first. Adapters can throw here; nothing has been charged or written yet, so such a
         // failure costs the player nothing. The shown result is left untouched until the player has paid.
 
@@ -640,7 +636,6 @@ public final class AnvilOperations {
 
         ItemStack delivered = allTransfersFailed ? new ItemStack(Material.BOOK) : built;
 
-        // ----------------------------------------------------------------------------------------------------
         // Pay, then write. A refusal changes nothing; a failure while writing refunds both payments.
 
         DiagnosticUtils.debug(cat, () -> "Click: economy check — enabled=" + kind.economy().isEnabled() + ", gameMode=" + p.getGameMode());

@@ -122,7 +122,6 @@ public class ShatterEvent {
             DiagnosticUtils.debug("SHATTER", "PrepareAnvil: splitting → selected=[" + splitNames + "]");
         }
 
-        // ----------------------------------------------------------------------------------------------------
         // Disenchantment plugins
 
         ItemStack book = AnvilOperations.buildBook(pluginEnchantments);
@@ -140,7 +139,6 @@ public class ShatterEvent {
         book = PreviewLore.append(book, previewLines);
 
         // Disenchantment plugins
-        // ----------------------------------------------------------------------------------------------------
 
         e.setResult(book);
 
@@ -155,7 +153,6 @@ public class ShatterEvent {
         AnvilEventGuards.showEconomyActionBarCost(p, AnvilOperations.Kind.SHATTER.economy(), economyCost);
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Stable split selection
 
     /**

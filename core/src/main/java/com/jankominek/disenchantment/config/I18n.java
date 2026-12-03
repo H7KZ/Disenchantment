@@ -490,7 +490,6 @@ public class I18n {
             return I18n.translateColors(localeConfig.getString(I18nKeys.MESSAGES_ECONOMY_CHARGE_MESSAGE_IS_DISABLED.getKey()));
         }
 
-        // ------------------------------------------------------------------------------------------
         // Anvil event feedback messages (audit fixes)
 
         /**
@@ -663,7 +662,6 @@ public class I18n {
             );
         }
 
-        // ------------------------------------------------------------------------------------------
         // Bedrock fallback
 
         /**

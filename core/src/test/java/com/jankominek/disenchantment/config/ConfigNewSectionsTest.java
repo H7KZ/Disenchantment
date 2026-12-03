@@ -32,7 +32,6 @@ class ConfigNewSectionsTest extends DisenchantmentTestBase {
         return validate().stream().filter(i -> i.path().equals(path)).toList();
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Totality
 
     @ParameterizedTest
@@ -237,7 +236,6 @@ class ConfigNewSectionsTest extends DisenchantmentTestBase {
         assertEquals(Map.of("fortune", 3), Config.Grindstone.Transfer.Repair.getEnchantmentCosts());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Validator: each problem exactly once
 
     @Test

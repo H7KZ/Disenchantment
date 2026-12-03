@@ -158,7 +158,6 @@ public class BedrockAnvilGUI implements InventoryHolder {
     private final Block anvil;
     private long lastConfirmAt = Long.MIN_VALUE / 2;
 
-    // ----------------------------------------------------------------------------------------------------
     // Opening
 
     /**
@@ -318,7 +317,6 @@ public class BedrockAnvilGUI implements InventoryHolder {
                 LegacyComponentSerializer.legacySection().deserialize(I18n.Messages.bedrockTitle()));
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Items
 
     /**
@@ -398,7 +396,6 @@ public class BedrockAnvilGUI implements InventoryHolder {
         if (gui != null) gui.finish();
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Clicks
 
     /**
@@ -516,7 +513,6 @@ public class BedrockAnvilGUI implements InventoryHolder {
         refresh();
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Rendering
 
     /**

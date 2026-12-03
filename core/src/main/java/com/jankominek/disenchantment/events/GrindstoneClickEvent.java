@@ -99,7 +99,6 @@ public class GrindstoneClickEvent {
         return click == ClickType.SHIFT_LEFT || click == ClickType.SHIFT_RIGHT;
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Book placement (extract input)
 
     /**
@@ -168,7 +167,6 @@ public class GrindstoneClickEvent {
         DiagnosticUtils.debug("GRINDSTONE", () -> "Click: shift-placed one plain book into slot 1 for " + p.getName());
     }
 
-    // ----------------------------------------------------------------------------------------------------
     // Result click
 
     private static void takeResult(InventoryClickEvent e, Player p, GrindstoneInventory inventory) {
@@ -319,7 +317,6 @@ public class GrindstoneClickEvent {
         double economyCost = AnvilCostUtils.economyCostForEnchantments(
                 moving, Config.Grindstone.Economy.getCost(), Config.Grindstone.Repair.getEnchantmentEconomyCosts());
 
-        // ----------------------------------------------------------------------------------------------------
         // Build everything first. An adapter can throw here; nothing has been charged or written yet.
 
         List<IPluginEnchantment> surviving = new ArrayList<>();
@@ -414,7 +411,6 @@ public class GrindstoneClickEvent {
         double economyCost = AnvilCostUtils.economyCostForEnchantments(
                 moving, Config.Grindstone.Transfer.Economy.getCost(), Config.Grindstone.Transfer.Repair.getEnchantmentEconomyCosts());
 
-        // ----------------------------------------------------------------------------------------------------
         // Enchantments are moved, never copied: both new items are built before anything is charged or written
         // (an adapter can throw here), and the source loses exactly what the target gained.
 
