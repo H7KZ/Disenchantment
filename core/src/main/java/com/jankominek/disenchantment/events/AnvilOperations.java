@@ -434,6 +434,11 @@ public final class AnvilOperations {
      * only this) failure, so vanilla's own take cannot run on top. The original failure is the cause.
      */
     public static final class WriteFailedException extends RuntimeException {
+        /**
+         * Wraps the failure of the result write so the click handler can tell it apart from other errors.
+         *
+         * @param cause the exception thrown by the write
+         */
         public WriteFailedException(Throwable cause) {
             super("Writing the operation result failed; the payment and the slots were restored", cause);
         }

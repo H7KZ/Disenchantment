@@ -105,6 +105,14 @@ public final class AnvilEventGuards {
      */
     @FunctionalInterface
     public interface EnchantmentCollector {
+        /**
+         * Returns the enchantments this collector finds for the two anvil items, without the third-party overlay.
+         *
+         * @param first     the item in anvil slot 0
+         * @param second    the item in anvil slot 1 (may be null)
+         * @param isPrepare {@code true} for PrepareAnvilEvent, {@code false} for InventoryClickEvent
+         * @return the collected enchantments, possibly empty
+         */
         List<IPluginEnchantment> collect(ItemStack first, ItemStack second, boolean isPrepare);
     }
 
@@ -113,6 +121,16 @@ public final class AnvilEventGuards {
      */
     @FunctionalInterface
     public interface PluginEnchantmentCollector {
+        /**
+         * Returns the enchantments one activated third-party plugin finds for the two anvil items.
+         *
+         * @param first     the item in anvil slot 0
+         * @param second    the item in anvil slot 1 (may be null)
+         * @param isPrepare {@code true} for PrepareAnvilEvent, {@code false} for InventoryClickEvent
+         * @param plugin    the activated plugin adapter to query
+         * @param world     the player's current world
+         * @return the collected enchantments, possibly empty
+         */
         List<IPluginEnchantment> collect(ItemStack first, ItemStack second, boolean isPrepare, ISupportedPlugin plugin, World world);
     }
 
@@ -346,10 +364,25 @@ public final class AnvilEventGuards {
      * Represents the economy configuration for one feature (Disenchantment or Shatterment).
      */
     public interface EconomyConfig {
+        /**
+         * Returns whether this feature charges the economy at all.
+         *
+         * @return {@code true} if the economy charge applies
+         */
         boolean isEnabled();
 
+        /**
+         * Returns the configured charge per operation, before any per-enchantment overrides.
+         *
+         * @return the cost in the economy's currency
+         */
         double getCost();
 
+        /**
+         * Returns whether the player is told the amount after a successful charge.
+         *
+         * @return {@code true} to send the charge message
+         */
         boolean isChargeMessageEnabled();
 
         /**

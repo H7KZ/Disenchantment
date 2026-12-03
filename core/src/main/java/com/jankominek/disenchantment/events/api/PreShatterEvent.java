@@ -86,6 +86,9 @@ public class PreShatterEvent extends Event implements Cancellable {
         return HANDLERS;
     }
 
+    /**
+     * Returns the handler list Bukkit uses to register listeners for this event.
+     */
     public static HandlerList getHandlerList() {
         return HANDLERS;
     }

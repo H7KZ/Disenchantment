@@ -19,6 +19,9 @@ import java.util.List;
  */
 public record CommandBuilder(String name, PermissionGroupType permission, String[] args, boolean requireArgs,
                              ICommandExecutor executor, ICommandCompleter completer) {
+    /**
+     * Canonical constructor; takes the components as given, with no validation.
+     */
     public CommandBuilder {
     }
 

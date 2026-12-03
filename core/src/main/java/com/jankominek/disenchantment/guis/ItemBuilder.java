@@ -21,6 +21,7 @@ import java.util.stream.Collectors;
  * Supports setting display name, lore, enchantments, item flags, color, glow effect, and more.
  */
 public class ItemBuilder {
+    /** The item being built; the builder methods change it in place and return this builder. */
     protected ItemStack stack;
 
     /**

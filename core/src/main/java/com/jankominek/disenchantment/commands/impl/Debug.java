@@ -15,6 +15,7 @@ import java.util.List;
  * Use {@code logging.level: DEBUG} in config.yml for a persistent setting.
  */
 public class Debug {
+    /** The definition of the debug subcommand, with "on" and "off" as its accepted arguments. */
     public static final CommandBuilder command = new CommandBuilder(
             "debug",
             PermissionGroupType.COMMAND_DEBUG,

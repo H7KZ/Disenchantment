@@ -461,13 +461,25 @@ public class EventUtils {
         return retained;
     }
 
-    // Strips namespace prefix (e.g. "minecraft:mending" -> "mending") so config keys written
-    // with or without a namespace both match server-returned short keys.
+    /**
+     * Strips the namespace from an enchantment key, so {@code minecraft:mending} becomes {@code mending}. Config keys
+     * written with or without a namespace then both match the short keys the server returns.
+     *
+     * @param key the key, with or without a namespace
+     * @return the part after the first colon, or the key unchanged when it has none
+     */
     public static String normalizeKey(String key) {
         int colon = key.indexOf(':');
         return colon >= 0 ? key.substring(colon + 1) : key;
     }
 
+    /**
+     * Returns the configured state for an enchantment, matching keys by their normalized name ignoring case.
+     *
+     * @param states         the configured overrides, keyed by enchantment key
+     * @param enchantmentKey the enchantment key to look up, with or without a namespace
+     * @return the first matching override in map order, or {@link EnchantmentStateType#ENABLE} when none matches
+     */
     public static EnchantmentStateType getStateForKey(Map<String, EnchantmentStateType> states, String enchantmentKey) {
         String normalized = normalizeKey(enchantmentKey);
         for (Map.Entry<String, EnchantmentStateType> entry : states.entrySet()) {

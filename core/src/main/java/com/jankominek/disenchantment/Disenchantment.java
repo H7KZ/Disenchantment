@@ -55,18 +55,30 @@ import java.util.stream.Collectors;
  */
 public class Disenchantment extends JavaPlugin {
     // Global variables (Should be used with class name, e.g. Disenchantment.maintenanceEnabled)
+    /** The root command name, registered in plugin.yml and used to bind the command executor. */
     public static final String commandName = "disenchantment";
+    /** The SpigotMC resource id the update checker queries. */
     public static final int spigotmcId = 110741;
+    /** The bStats plugin id that identifies this plugin's metrics. */
     public static final int bstatsId = 19058;
-    // Session-only - always false after a restart, never persisted to config.
+    /**
+     * Whether maintenance mode is on; players without the maintenance bypass permission are refused anvil operations.
+     * Session-only: false after a restart, never persisted to config.
+     */
     public static boolean maintenanceEnabled = false;
+    /** When the plugin last finished starting, used for uptime in status and debug output; null before enable(). */
     public static Instant startedAt;
 
     // Globally known instances (Does not need to be used with class name)
+    /** The plugin instance, set at the start of enable(). */
     public static Disenchantment plugin;
+    /** The version-specific NMS handler, set by enable() once NMSMapper finds a compatible module. */
     public static NMS nms;
+    /** The main config, reloaded by reload(); read it through Config getters rather than directly. */
     public static FileConfiguration config;
+    /** The active locale file, falling back to en when the configured locale is missing. */
     public static FileConfiguration localeConfig;
+    /** The plugin logger, set at the start of enable(). */
     public static Logger logger;
 
     // Tasks

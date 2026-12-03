@@ -70,14 +70,42 @@ public class Config {
      * and GUIs that operate on either disenchantment or shatterment without knowing which.
      */
     public interface FeatureConfig {
+        /**
+         * Returns whether the feature is switched on in the config.
+         *
+         * @return {@code true} if the feature is enabled
+         */
         boolean isEnabled();
 
+        /**
+         * Returns the worlds the feature is restricted in, skipping names that are not loaded on the server.
+         *
+         * @return the resolved worlds, possibly empty
+         */
         List<World> getDisabledWorlds();
 
+        /**
+         * Replaces the world restriction list and persists it unless a batch or read-only mode is active.
+         *
+         * @param worlds the worlds to restrict
+         * @return {@code true} if reading the list back gives the requested worlds
+         */
         boolean setDisabledWorlds(List<World> worlds);
 
+        /**
+         * Returns the per-enchantment state overrides, cached until the next config reload.
+         *
+         * @return the overrides keyed by enchantment key; the cached map itself, so callers must not modify it
+         */
         HashMap<String, EnchantmentStateType> getEnchantmentStates();
 
+        /**
+         * Replaces the per-enchantment state overrides, updates the cache and persists unless a batch or
+         * read-only mode is active.
+         *
+         * @param enchantmentStates the overrides to store
+         * @return {@code true} if reading the overrides back gives the requested map
+         */
         boolean setEnchantmentStates(HashMap<String, EnchantmentStateType> enchantmentStates);
     }
 
