@@ -146,7 +146,7 @@ public final class PreviewLore {
     /**
      * Formats an enchantment as "Sharpness V": the key without namespace, underscores to spaces, capitalized.
      *
-     * @param enchantment the enchantment
+     * @param enchantment the enchantment to format (key and level)
      * @return the display text
      */
     public static String describe(IPluginEnchantment enchantment) {

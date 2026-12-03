@@ -290,7 +290,7 @@ public final class AnvilOperations {
     /**
      * Returns {@code stack} with one fewer item, or {@code null} when it was the last.
      *
-     * @param stack the stack
+     * @param stack the stack to shrink; not modified, may be {@code null}
      * @return the remainder
      */
     public static ItemStack decrement(ItemStack stack) {

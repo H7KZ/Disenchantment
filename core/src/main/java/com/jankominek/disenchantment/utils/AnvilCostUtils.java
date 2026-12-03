@@ -22,7 +22,7 @@ public class AnvilCostUtils {
     /**
      * Retrieves the current repair cost from the anvil inventory via NMS.
      *
-     * @param anvilInventory the anvil inventory
+     * @param anvilInventory the open anvil whose cost is read or written
      * @param inventoryView  the player's inventory view
      * @return the current repair cost in experience levels
      */
@@ -43,7 +43,7 @@ public class AnvilCostUtils {
     /**
      * Sets the repair cost displayed in the anvil GUI via NMS.
      *
-     * @param anvilInventory the anvil inventory
+     * @param anvilInventory the open anvil whose cost is read or written
      * @param inventoryView  the player's inventory view
      * @param repairCost     the repair cost to set
      */
@@ -55,7 +55,7 @@ public class AnvilCostUtils {
      * Sets a non-blocking (below the vanilla "Too Expensive!" cap) repair cost on the anvil GUI
      * via NMS, used when {@code bypass-too-expensive} is enabled.
      *
-     * @param anvilInventory the anvil inventory
+     * @param anvilInventory the open anvil whose cost is read or written
      * @param inventoryView  the player's inventory view
      * @param repairCost     the displayed repair cost (should be below 40)
      */

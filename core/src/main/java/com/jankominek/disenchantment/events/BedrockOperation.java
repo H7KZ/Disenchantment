@@ -176,7 +176,7 @@ public final class BedrockOperation {
     /**
      * Returns the localized text that explains a status to the player.
      *
-     * @param status the status
+     * @param status the result of planning the current menu contents
      * @return the text
      */
     public static String describe(Status status) {
