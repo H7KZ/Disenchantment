@@ -18,7 +18,8 @@ These fields are set once during `enable()` and accessed throughout the codebase
 | `config`       | `FileConfiguration`        | The live plugin config. Set from `getConfig()` after `ConfigUtils.setupConfig()`.               |
 | `localeConfig` | `FileConfiguration`        | The active locale file loaded into memory. Set from `YamlConfiguration.loadConfiguration(...)`. |
 | `logger`       | `java.util.logging.Logger` | The plugin logger. Set from `getLogger()`.                                                      |
-| `enabled`      | `boolean`                  | Runtime toggle. `true` by default; read by all event handlers before processing.                |
+| `enabled`      | `boolean`                  | Runtime toggle mirror of `enabled:` in config. Only `/disenchantment status` reads it; event handlers read `Config.isPluginEnabled()`. |
+| `maintenanceEnabled` | `boolean`            | Session-only maintenance switch (`/disenchantment maintenance`), never persisted; read by `AnvilEventGuards`. |
 | `startedAt`    | `Instant`                  | Captured at start of `enable()`. Used to calculate uptime in diagnostic reports.                |
 | `commandName`  | `String` (static final)    | `"disenchantment"` - the root command registered in `plugin.yml`.                               |
 | `spigotmcId`   | `int` (static final)       | `110741` - SpigotMC resource ID for the update checker.                                         |
@@ -30,119 +31,67 @@ These fields are set once during `enable()` and accessed throughout the codebase
 
 ### `onEnable()` / `onDisable()`
 
-These are the standard Bukkit lifecycle methods. They are **thin wrappers** that call `enable()` or `disable()` inside a
-try-catch:
+Thin wrappers around `enable()` / `disable()`. An exception from `enable()` goes to `DiagnosticUtils.throwReport(e)`
+(full crash report) and the plugin disables itself, instead of staying half-initialised.
 
-```java
-@Override
-public void onEnable() {
-    try {
-        this.enable();
-    } catch (Exception e) {
-        DiagnosticUtils.throwReport(e);
-        getServer().getPluginManager().disablePlugin(this);
-    }
-}
-```
+### `enable()` - startup sequence
 
-**Why the wrapper?** Bukkit's `onEnable()` does not propagate exceptions cleanly - the plugin silently enters a broken
-state if an unchecked exception escapes. By catching here, the plugin generates a full crash report (including config
-state and server info) and explicitly disables itself.
+1. **Statics** - `plugin`, `logger`, `startedAt`.
+2. **Config** - `ConfigUtils.setupConfig()` (saves the default, parses strictly, applies migrations with a
+   `config.yml.bak` backup). A YAML syntax error never overwrites the file: it is copied to
+   `config.yml.broken-<timestamp>`, defaults are used in memory and saves are suppressed. Config is loaded before NMS so
+   debug logging works during NMS setup; the debug flag is synced from `logging.level`.
+3. **NMS** - `NMSMapper.setup()`; `null` means unsupported version: log SEVERE and disable.
+4. **Locale** - `ConfigUtils.setupLocaleConfigs()` extracts bundled locales (existing files are kept, missing keys merged
+   in). The configured locale is loaded from `plugins/Disenchantment/locales/<locale>.yml`, falling back to `en`, then to
+   the JAR resource. No locale at all: SEVERE and disable.
+5. **Runtime flag** - `Disenchantment.enabled = Config.isPluginEnabled()`.
+6. **Adapters** - `SupportedPluginManager.activatePlugins(<names of loaded plugins>)`.
+7. **Validation** - `ConfigValidator.validateAndLog(false)`: everything except world names.
+8. **`ServerLoadEvent` hook** (one-shot anonymous listener) - validates world names (world plugins such as Multiverse
+   load worlds after every plugin enabled) and calls `EconomyUtils.setup()`. Economy is hooked here because VaultUnlocked
+   registers its Vault bridge after all `onEnable()` calls; a one-tick delay is still too early on Paper.
+9. **Startup log** - at INFO: NMS module (`NMS module: <class>`, asserted by the e2e suite) and active adapters; at DEBUG
+   also MC version, Folia flag, locale, priorities and economy settings.
+10. **Listeners** - `DisenchantListener` (also registers `AnvilSessionListener`), `DisenchantClickListener`,
+    `ShatterListener`, `ShatterClickListener`, `EraseListener`, `EraseClickListener`, `GrindstoneListener` (each at its
+    configured `EventPriority`), then `GUIClickEvent`, `SpecialAnvilListener`, `BedrockListener` as plain `Listener`s.
+    Then `SpecialAnvilRecipe.register()`.
+11. **Command** - `CommandRegister` (executor) and `CommandCompleter` (tab completer) on `disenchantment`.
+12. **bStats** - `metrics = new BStatsMetrics(...)`, kept so it can be shut down; then `StatsManager.init(...)` if
+    `logging.operations` is true.
+13. **Update checker** - `UpdateChecker.run(...)`, task added to `tasks`.
+14. **PlaceholderAPI** - registers `DisenchantmentPlaceholderExpansion` when the plugin is present.
 
----
+### `disable()`
 
-### `enable()` - Startup Sequence
+`BedrockAnvilGUI.closeAll()` first (Bukkit does not close inventories of a disabled plugin, so inputs are handed back),
+then cancel `tasks` and all plugin tasks, deactivate adapters, reset `EconomyUtils`, `LuckPermsUtils`,
+`CooldownManager`, `SpecialAnvilListener`, unregister the recipe, `StatsManager.shutdown()`, `metrics.shutdown()`.
 
-Called from `onEnable()`. Runs the following steps **in order**:
+### `reload()` (`/disenchantment reload`)
 
-1. **Set static instances** - `plugin = this`, `logger = getLogger()`, `startedAt = Instant.now()`.
-2. **Config setup** - `ConfigUtils.setupConfig()` (saves default, strictly parses `config.yml`, applies migrations with a
-   `config.yml.bak` backup, reloads). A YAML syntax error never overwrites the file: the broken file is copied to
-   `config.yml.broken-<timestamp>`, defaults are used in memory and config saves are suppressed. Then
-   `config = getConfig()`.
-3. **NMS loading** - `NMSMapper.setup()` reflectively loads the correct `NMS_v*` implementation. If `null` is returned,
-   the plugin logs a severe error and calls `disablePlugin(this)` immediately.
-4. **Locale setup** - `ConfigUtils.setupLocaleConfigs()` extracts locale files from the JAR (does not overwrite existing
-   ones, but merges in any keys the bundled version has that the existing file lacks). Then the configured locale file is loaded: first from `plugins/Disenchantment/locales/<locale>.yml`, then from
-   the JAR resource. If neither exists, the plugin disables.
-5. **Runtime enabled flag** - `Disenchantment.enabled = Config.isPluginEnabled()`.
-6. **Plugin adapter activation** - Iterates all loaded server plugins by name and calls
-   `SupportedPluginManager.activatePlugins(activatedPlugins)`.
-7. **Economy hook (ServerLoadEvent)** - Registers a one-shot `ServerLoadEvent` listener that calls
-   `EconomyUtils.setup()`. This is deferred because VaultUnlocked registers its bridge after all `onEnable()` calls
-   finish; hooking at `ServerLoadEvent` guarantees the Vault service is available.
-8. **Startup logging** - If log level is INFO or DEBUG, logs NMS module name and active plugin adapters. Debug level
-   additionally logs event priorities, scheduler type, and economy/feature states.
-9. **Listener registration** - Instantiates `DisenchantListener`, `DisenchantClickListener`, `ShatterListener`,
-   `ShatterClickListener` (each with their configured `EventPriority`). Also registers `GUIClickEvent` as a standard
-   `Listener`, and `SpecialAnvilListener` (special anvil lifecycle). Then logs `Config.SpecialAnvils.validate()`
-   warnings and registers the optional crafting recipe (`SpecialAnvilRecipe.register()`; `reload()` repeats both,
-   `disable()` calls `SpecialAnvilRecipe.unregister()`).
-10. **Command registration** - Wires `CommandRegister` as executor and `CommandCompleter` as tab completer for the
-    `disenchantment` command.
-11. **bStats** - `metrics = new BStatsMetrics(plugin, bstatsId)` (stored in a field so it can be shut down later).
-    If `logging.operations` is enabled, `StatsManager.init(dataFolder, metrics)` follows.
-12. **Update checker** - `new UpdateChecker(spigotmcId).run(plugin, version)` - adds the returned task to the `tasks`
-    list. Runs every 8 hours asynchronously.
-13. **PlaceholderAPI** - If `PlaceholderAPI` plugin is present, registers `DisenchantmentPlaceholderExpansion`.
+Re-runs config and locale setup and the debug flag, `HandlerList.unregisterAll(plugin)`, clears shatter selections,
+re-registers the same listeners as `enable()` (so new priorities apply), `SpecialAnvilRecipe.reregister()` (hands the
+registration to the global region on Folia), re-activates adapters, `ConfigValidator.validateAndLog()` (with world
+names), re-hooks economy, resets `LuckPermsUtils`, syncs `enabled`, and replaces `StatsManager` and `BStatsMetrics`
+(the old submitter is shut down first). It logs `Disenchantment reloaded.`, which the e2e suite waits for.
 
----
+**Keep `enable()` and `reload()` in step**: a new listener or subsystem must be added to both, and its state reset in
+`disable()`.
 
-### `disable()` - Shutdown Sequence
+### `onToggle(boolean)` and the `enabled` flag
 
-Called from `onDisable()`. Runs:
-
-1. Iterates `tasks` and calls `SchedulerUtils.cancelTask(task)` for each.
-2. Calls `SchedulerUtils.cancelAllTasks(plugin)` for any tasks not in the list.
-3. Calls `SupportedPluginManager.deactivateAllPlugins()` - clears the activated adapters list.
-4. Calls `EconomyUtils.reset()` - nulls the cached `Economy` provider.
-5. Calls `StatsManager.shutdown()` and `metrics.shutdown()` (the bStats submitter would otherwise keep running).
-
-`reload()` does the same for stats/bStats: it shuts down the old `StatsManager` **and** the old `BStatsMetrics`
-before creating new ones, so reloads never leave duplicate bStats submitters behind.
-
----
-
-### `onToggle(boolean enable)`
-
-```java
-public static void onToggle(boolean enable) {
-    enabled = enable;
-}
-```
-
-A runtime toggle that does **not** reload the plugin. Called by the `/disenchantment toggle` command and the
-NavigationGUI plugin-toggle button. Sets `Disenchantment.enabled` which is checked at the top of every event handler:
-
-```java
-if (!Config.isPluginEnabled() || !Disenchantment.enabled) return;
-// Note: the actual check uses Config.isPluginEnabled() which reads from config,
-// whereas enabled is the in-memory runtime flag for instant toggle without config write.
-```
-
-In practice, event handlers check `Config.isPluginEnabled()` (reads YAML config) and toggle only writes
-`Disenchantment.enabled`. The toggle command also calls `Config.setPluginEnabled(boolean)` to persist the change.
+`/disenchantment toggle` and the navigation GUI write `enabled:` in config through `Config.setPluginEnabled` and call
+`onToggle`, which only sets the static `enabled`. Event handlers check `Config.isPluginEnabled()`, not the static field.
 
 ---
 
 ## Task Management
 
-```java
-private final ArrayList<Object> tasks = new ArrayList<>();
-```
-
-Stored as `Object` (not `BukkitTask`) to support both Folia `ScheduledTask` and Bukkit `BukkitTask` objects through the
-same list. The `SchedulerUtils.cancelTask(Object)` method handles both types via reflection and instanceof checks.
-
-Currently the only task added is the update checker. The list is iterated on disable.
-
----
-
-## Notes for Adding Startup Steps
-
-If you need to run something at startup, add it in `enable()` after step 5 (once `enabled` is set) but before listener
-registration if it affects listener behavior, or after listener registration for background tasks. Always add
-long-running async tasks to `tasks` so they are cancelled on shutdown.
+`tasks` is an `ArrayList<Object>` so it can hold both Folia `ScheduledTask` and Bukkit `BukkitTask`;
+`SchedulerUtils.cancelTask(Object)` handles both. Only the update checker is added today. Add any long-running task
+here so `disable()` cancels it.
 
 ---
 
