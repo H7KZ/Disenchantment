@@ -10,7 +10,7 @@ Run the Maven build and report the result.
 Execute:
 
 ```bash
-mvn clean package 2>&1
+mvn clean verify -B --offline 2>&1
 ```
 
 Then report:
