@@ -3,8 +3,8 @@ migration: 6
 locales: [ "cs", "en" ]
 # ↑ DO NOT EDIT THESE VALUES ↑
 # ----------------------------------------------------------------------------------------
-# For descriptions of each option, see the wiki:
-# https://github.com/H7KZ/Disenchantment/CONFIG.md
+# For descriptions of each option, see:
+# https://github.com/H7KZ/Disenchantment/blob/master/docs/user/CONFIG.md
 # ----------------------------------------------------------------------------------------
 
 enabled: true
