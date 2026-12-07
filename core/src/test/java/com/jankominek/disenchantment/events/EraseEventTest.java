@@ -204,10 +204,19 @@ class EraseEventTest extends DisenchantmentTestBase {
     }
 
     @Test
-    void givenAnvilAllPermissionOnly_whenPrepare_thenResultSet() {
+    void givenEraseDeniedAndAnvilAllAtItsDefault_whenPrepare_thenNoResult() {
         setConfig("erase.enabled", true);
         PlayerMock player = server.addPlayer("TestPlayer");
         player.addAttachment(plugin, "disenchantment.anvil.erase", false);
+
+        // anvil.all defaults to true for everyone; it must not outvote the denied specific node.
+        assertNull(prepare(player, sword("sharpness", 5), shard()).getResult());
+    }
+
+    @Test
+    void givenOnlyAnvilAllGranted_whenPrepare_thenResultSet() {
+        setConfig("erase.enabled", true);
+        PlayerMock player = server.addPlayer("TestPlayer");
         player.addAttachment(plugin, "disenchantment.anvil.all", true);
 
         assertNotNull(prepare(player, sword("sharpness", 5), shard()).getResult());
@@ -227,13 +236,13 @@ class EraseEventTest extends DisenchantmentTestBase {
     }
 
     @Test
-    void givenCooldown_whenPrepare_thenResultCleared() {
+    void givenCooldown_whenPrepare_thenResultStaysForTheClickToRefuse() {
         setConfig("erase.enabled", true);
         setConfig("disenchantment.cooldown.seconds", 30);
         PlayerMock player = server.addPlayer("TestPlayer");
         CooldownManager.recordOperation(player);
         try {
-            assertNull(prepare(player, sword("sharpness", 5), shard()).getResult());
+            assertNotNull(prepare(player, sword("sharpness", 5), shard()).getResult());
         } finally {
             CooldownManager.reset();
         }

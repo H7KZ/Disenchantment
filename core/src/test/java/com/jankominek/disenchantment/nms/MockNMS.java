@@ -30,7 +30,8 @@ public class MockNMS implements NMS {
     public List<Enchantment> getRegisteredEnchantments() {
         List<Enchantment> list = new ArrayList<>();
         Registry.ENCHANTMENT.forEach(list::add);
-        return list;
+        // Immutable like the 1.18 module's list, so a consumer that sorts or edits it in place fails here too.
+        return List.copyOf(list);
     }
 
     @Override

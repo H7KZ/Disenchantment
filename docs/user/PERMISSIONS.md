@@ -6,12 +6,19 @@ Permissions defaulting to `true` are granted to every player automatically. Perm
 player to be a server operator unless explicitly granted via a permission plugin such
 as [LuckPerms](https://luckperms.net/).
 
+**Group nodes.** Each `.all` node (`disenchantment.anvil.all`, `grindstone.all`, `command.all`, `gui.all`) is the parent
+of the specific nodes in its section, and `disenchantment.all` is the parent of the `.all` nodes, the bypass nodes and
+`command.use`. Setting a parent to `false` denies every node below it; setting a specific node to `false` denies just
+that action, even though its `.all` parent is granted by default. For example, `disenchantment.anvil.disenchant: false`
+blocks disenchanting while shattering keeps working.
+
 ## Table of Contents
 
 - [Anvil Usage](#anvil-usage)
 - [Grindstone Usage](#grindstone-usage)
 - [Commands](#commands)
 - [GUI](#gui)
+- [Bypasses and Discounts](#bypasses-and-discounts)
 - [Wildcard Permission](#wildcard-permission)
 
 ---
@@ -118,11 +125,23 @@ These permissions control access to panels within the in-game configuration GUI 
 
 ---
 
+## Bypasses and Discounts
+
+| Permission                          | Description                                                                                   | Default |
+|-------------------------------------|-----------------------------------------------------------------------------------------------|---------|
+| `disenchantment.bypass.world`       | Ignore the `worlds` restriction (either mode).                                                | `op`    |
+| `disenchantment.bypass.material`    | Ignore the `materials` restriction (either mode).                                             | `op`    |
+| `disenchantment.cooldown.bypass`    | Ignore the operation cooldown.                                                                | `op`    |
+| `disenchantment.maintenance.bypass` | Use the plugin while maintenance mode is on.                                                  | `op`    |
+| `disenchantment.discount.N`         | `N` percent off the XP cost (N = 5, 10, ..., 95; the highest granted node counts). Used when `cost-multiplier.luckperms` is off or LuckPerms has no `disenchantment_multiplier` meta. | `false` |
+
+---
+
 ## Wildcard Permission
 
 | Permission           | Description                                     | Default |
 |----------------------|-------------------------------------------------|---------|
-| `disenchantment.all` | Grants every Disenchantment permission at once. | `op`    |
+| `disenchantment.all` | Grants every Disenchantment permission at once (except the `disenchantment.discount.N` cost discounts). | `op`    |
 
 Use this node in LuckPerms or another permission plugin to give an admin group full access without listing individual
 permissions.

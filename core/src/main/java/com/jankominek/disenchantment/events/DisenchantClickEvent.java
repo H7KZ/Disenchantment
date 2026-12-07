@@ -152,7 +152,8 @@ public class DisenchantClickEvent {
         }
 
         if (!PermissionGroupType.DISENCHANT_EVENT.hasPermission(p)) {
-            DiagnosticUtils.debug("DISENCHANT", "Click: permission denied → exit");
+            DiagnosticUtils.debug("DISENCHANT", "Click: permission denied → CANCELLED");
+            e.setCancelled(true);
             return;
         }
 

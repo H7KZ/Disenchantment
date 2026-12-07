@@ -94,6 +94,23 @@ class ShatterClickEventTest extends DisenchantmentTestBase {
     // stripped from the source book. Otherwise the split book is delivered while the source
     // keeps every enchantment: a dupe.
 
+    // a permission revoked after the result was shown: the take is cancelled, so vanilla cannot complete it
+    @Test
+    void givenShatterPermissionDenied_whenClickResult_thenCancelledAndNothingTaken() {
+        PlayerMock player = server.addPlayer("TestPlayer");
+        player.setLevel(10);
+        player.addAttachment(plugin, "disenchantment.anvil.shatter", false);
+
+        InventoryClickEvent event = buildClickEvent(player, enchantedBook("sharpness", "5", "unbreaking", "3"),
+                new ItemStack(Material.BOOK), enchantedBook("sharpness", "5"));
+        ShatterClickEvent.onEvent(event);
+
+        Mockito.verify(event).setCancelled(true);
+        Mockito.verify(lastMockAnvil, Mockito.never()).setItem(Mockito.eq(0), Mockito.any());
+        assertTrue(player.getItemOnCursor().getType().isAir(), "Cursor must stay empty when the permission is denied");
+        assertEquals(10, player.getLevel(), "XP must not be charged when the permission is denied");
+    }
+
     @Test
     void givenNamespaceScopedAdapterActive_whenShatterVanillaBook_thenEnchantmentRemovedFromSource() {
         activateMockPlugin(new MockPluginAdapter("Vane"));

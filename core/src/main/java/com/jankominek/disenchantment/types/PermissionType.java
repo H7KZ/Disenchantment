@@ -116,6 +116,15 @@ public enum PermissionType {
     }
 
     /**
+     * Whether this node covers a whole group of actions ({@code disenchantment.anvil.all} and the like).
+     *
+     * @return {@code true} for a {@code .all} node
+     */
+    public boolean isGroupWide() {
+        return permission.endsWith(".all");
+    }
+
+    /**
      * Checks whether the given permissible holds this permission.
      * If the permission is deprecated and the check succeeds, a deprecation
      * warning is logged (rate-limited to once per 30 minutes).

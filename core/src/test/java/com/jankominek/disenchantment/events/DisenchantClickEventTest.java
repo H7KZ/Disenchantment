@@ -125,6 +125,23 @@ class DisenchantClickEventTest extends DisenchantmentTestBase {
         assertTrue(player.getItemOnCursor().getType().isAir(), "Cursor must stay empty when operation is cancelled");
     }
 
+    // a permission revoked after the result was shown: the take is cancelled, so vanilla cannot complete it
+
+    @Test
+    void givenDisenchantPermissionDenied_whenClickResult_thenCancelledAndNothingTaken() {
+        PlayerMock player = server.addPlayer("TestPlayer");
+        player.setLevel(10);
+        player.addAttachment(plugin, "disenchantment.anvil.disenchant", false);
+
+        InventoryClickEvent event = buildClickEvent(player, sword("sharpness", 5), new ItemStack(Material.BOOK), enchantedBook("sharpness", 5));
+        DisenchantClickEvent.onEvent(event);
+
+        Mockito.verify(event).setCancelled(true);
+        Mockito.verify(lastMockAnvil, Mockito.never()).setItem(eq(0), Mockito.any());
+        assertTrue(player.getItemOnCursor().getType().isAir(), "Cursor must stay empty when the permission is denied");
+        assertEquals(10, player.getLevel(), "XP must not be charged when the permission is denied");
+    }
+
     // getSlot() == 2 on the player's own inventory (third hotbar slot) is not the result slot
 
     @Test

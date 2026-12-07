@@ -404,10 +404,10 @@ class ShatterEventTest extends DisenchantmentTestBase {
         assertTrue(seen.size() > 1, "clearSelection (operation completed) must force a fresh roll");
     }
 
-    // cooldown: Prepare only clears the result, it must not spam the cooldown message
+    // cooldown: the result stays visible so the click can refuse it with the wait message; prepare never messages
 
     @Test
-    void givenPlayerOnCooldown_whenPrepareFiresRepeatedly_thenResultClearedWithoutMessage() {
+    void givenPlayerOnCooldown_whenPrepareFiresRepeatedly_thenResultShownWithoutMessage() {
         setConfig("disenchantment.cooldown.seconds", 30);
         PlayerMock player = server.addPlayer("TestPlayer");
         com.jankominek.disenchantment.utils.CooldownManager.recordOperation(player);
@@ -415,7 +415,8 @@ class ShatterEventTest extends DisenchantmentTestBase {
             for (int i = 0; i < 3; i++) {
                 PrepareAnvilEvent event = buildEvent(player, enchantedBook("sharpness", "mending"), new ItemStack(Material.BOOK));
                 ShatterEvent.onEvent(event);
-                Mockito.verify(event).setResult(null);
+                Mockito.verify(event, Mockito.never()).setResult(null);
+                Mockito.verify(event).setResult(Mockito.argThat(r -> r != null && r.getType() == Material.ENCHANTED_BOOK));
             }
             assertNull(player.nextMessage(), "PrepareAnvilEvent must not message the cooldown");
         } finally {

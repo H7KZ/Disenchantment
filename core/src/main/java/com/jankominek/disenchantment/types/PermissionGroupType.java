@@ -8,9 +8,10 @@ import java.util.stream.Stream;
 
 /**
  * Groups related {@link PermissionType} entries together for permission checks.
- * Each group represents a logical action (e.g., using disenchant anvil, opening GUI)
- * and grants access if the player holds any one of the permissions in the group.
- * This allows backward compatibility with deprecated permission nodes.
+ * Each group represents a logical action (e.g., using disenchant anvil, opening GUI) and is granted when the
+ * player holds the specific node or one of its deprecated aliases. The group's {@code .all} node is a parent of
+ * the specific nodes in plugin.yml, so {@code anvil.all: false} denies them and {@code anvil.disenchant: false}
+ * still denies while {@code anvil.all} keeps its default.
  */
 public enum PermissionGroupType {
     DISENCHANT_EVENT(
@@ -207,7 +208,7 @@ public enum PermissionGroupType {
      * Sends a "requires permission" message if the check fails.
      *
      * @param permissible the entity to check permissions for
-     * @return {@code true} if the permissible holds at least one permission in this group
+     * @return {@code true} if the group is granted (see the class comment for how set and default nodes combine)
      */
     public boolean hasPermission(Permissible permissible) {
         return hasPermission(permissible, true);
@@ -218,14 +219,20 @@ public enum PermissionGroupType {
      *
      * @param permissible the entity to check permissions for
      * @param feedback    if {@code true}, sends a "requires permission" message on failure
-     * @return {@code true} if the permissible holds at least one permission in this group
+     * @return {@code true} if the group is granted (see the class comment for how set and default nodes combine)
      */
     public boolean hasPermission(Permissible permissible, boolean feedback) {
-        if (Stream.of(permissions).anyMatch(p -> p.hasPermission(permissible))) return true;
+        if (isGranted(permissible)) return true;
 
         if (permissible instanceof CommandSender sender && feedback)
             sender.sendMessage(I18n.Messages.requiresPermission());
 
         return false;
+    }
+
+    // The group-wide ".all" node reaches the specific nodes as a plugin.yml parent (children), so only the specific
+    // nodes and their deprecated aliases are asked: or-ing ".all" in would make it outvote a denied specific node.
+    private boolean isGranted(Permissible permissible) {
+        return Stream.of(permissions).filter(p -> !p.isGroupWide()).anyMatch(p -> p.hasPermission(permissible));
     }
 }

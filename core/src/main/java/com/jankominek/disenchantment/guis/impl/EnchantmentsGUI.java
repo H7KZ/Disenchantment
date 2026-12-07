@@ -17,6 +17,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -84,7 +85,8 @@ public class EnchantmentsGUI implements InventoryHolder {
      */
     public EnchantmentsGUI(int page) {
         this.page = page;
-        this.enchantments = EnchantmentUtils.getRegisteredEnchantments();
+        // A copy: the NMS module may return an immutable list (1.18 does), and sorting in place would throw.
+        this.enchantments = new ArrayList<>(EnchantmentUtils.getRegisteredEnchantments());
         this.enchantments.sort(Comparator.comparing(e -> e.getKey().getKey()));
 
         String title = I18n.GUI.Enchantments.inventory() + " " + (page + 1) + "/" + (this.enchantments.size() / 28 + 1);

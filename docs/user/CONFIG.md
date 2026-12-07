@@ -506,26 +506,29 @@ disenchantment:
 | `anvil.repair.enchantment-costs` | Map     | `{}`    | Per-enchantment cost overrides (advanced; managed via GUI).              |
 
 **Cost formula:** Enchantments are sorted from highest level to lowest, then processed in that order. Starting from
-`base`, each enchantment adds `level × multiplier` to the running total. Crucially, the multiplier increments by
-`multiply` after each enchantment, so items with more enchantments cost progressively more.
+`base`, each enchantment adds `level × multiplier`, rounded to a whole level, to the running total. Crucially, the
+multiplier increments by `multiply` after each enchantment, so items with more enchantments cost progressively more.
 
 ```
 totalCost = base
 multiplier = multiply
 
 for each enchantment (sorted highest level first):
-    totalCost += enchantment.level × multiplier
+    totalCost += round(enchantment.level × multiplier)
     multiplier += multiply
 
 final cost = round(totalCost)
 ```
 
+Each term is rounded on its own (halves round up), so `base = 10`, `multiply = 0.5` on three level-1 enchantments costs
+`10 + round(0.5) + round(1.0) + round(1.5) = 10 + 1 + 1 + 2 = 14`, not `round(13.0) = 13`.
+
 **Example:** `base = 10`, `multiply = 0.25`, item has Sharpness V and Fire Aspect II:
 
 ```
 Start:              totalCost = 10,  multiplier = 0.25
-+ Sharpness V:      10 + (5 × 0.25) = 11.25, multiplier → 0.50
-+ Fire Aspect II:   11.25 + (2 × 0.50) = 12.25
++ Sharpness V:      10 + round(5 × 0.25) = 10 + 1 = 11, multiplier → 0.50
++ Fire Aspect II:   11 + round(2 × 0.50) = 11 + 1 = 12
 Final XP cost:      12 levels
 ```
 

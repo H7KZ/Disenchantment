@@ -86,11 +86,8 @@ public class EraseEvent {
             return;
         }
 
-        if (AnvilEventGuards.isOnCooldownQuiet(p)) {
-            DiagnosticUtils.debug("ERASE", "PrepareAnvil: player on cooldown → result cleared (no message, the click path informs)");
-            e.setResult(null);
-            return;
-        }
+        // No cooldown check here: the result stays visible and the click refuses it with the wait message.
+        // Clearing it would leave the player without any explanation, as no click reaches the handler.
 
         if (!PermissionGroupType.ERASE_EVENT.hasPermission(p)) {
             DiagnosticUtils.debug("ERASE", "PrepareAnvil: permission denied → exit");

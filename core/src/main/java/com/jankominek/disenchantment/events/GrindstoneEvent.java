@@ -224,17 +224,14 @@ public class GrindstoneEvent {
     }
 
     /**
-     * Maintenance and cooldown only block a genuine plugin operation, silently - the click path tells the player.
+     * Maintenance blocks a genuine plugin operation here, silently: the click path tells the player.
      */
     private static boolean isAllowed(Player p) {
         if (AnvilEventGuards.isMaintenanceActiveFor(p)) {
             DiagnosticUtils.debug("GRINDSTONE", "Prepare: maintenance active → result cleared");
             return false;
         }
-        if (AnvilEventGuards.isOnCooldownQuiet(p)) {
-            DiagnosticUtils.debug("GRINDSTONE", "Prepare: player on cooldown → result cleared");
-            return false;
-        }
+        // A cooldown is refused (with the wait message) by the click, so the result stays visible here.
         return true;
     }
 

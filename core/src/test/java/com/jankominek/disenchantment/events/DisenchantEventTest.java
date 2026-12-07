@@ -286,10 +286,10 @@ class DisenchantEventTest extends DisenchantmentTestBase {
         }
     }
 
-    // cooldown: Prepare only clears the result, it must not spam the cooldown message
+    // cooldown: the result stays visible so the click can refuse it with the wait message; prepare never messages
 
     @Test
-    void givenPlayerOnCooldown_whenPrepareFiresRepeatedly_thenResultClearedWithoutMessage() {
+    void givenPlayerOnCooldown_whenPrepareFiresRepeatedly_thenResultShownWithoutMessage() {
         setConfig("disenchantment.cooldown.seconds", 30);
         PlayerMock player = server.addPlayer("TestPlayer");
         com.jankominek.disenchantment.utils.CooldownManager.recordOperation(player);
@@ -297,7 +297,8 @@ class DisenchantEventTest extends DisenchantmentTestBase {
             for (int i = 0; i < 3; i++) {
                 PrepareAnvilEvent event = buildEvent(player, sword("sharpness", 5), new ItemStack(Material.BOOK));
                 DisenchantEvent.onEvent(event);
-                Mockito.verify(event).setResult(null);
+                Mockito.verify(event, Mockito.never()).setResult(null);
+                Mockito.verify(event).setResult(Mockito.argThat(r -> r != null && r.getType() == Material.ENCHANTED_BOOK));
             }
             assertNull(player.nextMessage(), "PrepareAnvilEvent must not message the cooldown");
         } finally {

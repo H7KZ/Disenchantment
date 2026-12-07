@@ -23,9 +23,24 @@ permissions:
   disenchantment.all:
     description: Access to everything/all permissions.
     default: op
+    children:
+      disenchantment.anvil.all: true
+      disenchantment.grindstone.all: true
+      disenchantment.command.all: true
+      disenchantment.gui.all: true
+      disenchantment.command.use: true
+      disenchantment.anvil.special: true
+      disenchantment.maintenance.bypass: true
+      disenchantment.cooldown.bypass: true
+      disenchantment.bypass.world: true
+      disenchantment.bypass.material: true
   disenchantment.anvil.all:
     description: Allows the player to disenchant items or shatter books.
     default: true
+    children:
+      disenchantment.anvil.disenchant: true
+      disenchantment.anvil.shatter: true
+      disenchantment.anvil.erase: true
   disenchantment.anvil.disenchant:
     description: Allows the player to disenchant items.
     default: true
@@ -38,6 +53,29 @@ permissions:
   disenchantment.command.all:
     description: Access to every command.
     default: op
+    children:
+      disenchantment.command.gui: true
+      disenchantment.command.help: true
+      disenchantment.command.status: true
+      disenchantment.command.toggle: true
+      disenchantment.command.disenchant.enchantments: true
+      disenchantment.command.disenchant.worlds: true
+      disenchantment.command.disenchant.materials: true
+      disenchantment.command.disenchant.repair: true
+      disenchantment.command.disenchant.sound: true
+      disenchantment.command.disenchant.economy: true
+      disenchantment.command.shatter.enchantments: true
+      disenchantment.command.shatter.worlds: true
+      disenchantment.command.shatter.repair: true
+      disenchantment.command.shatter.sound: true
+      disenchantment.command.shatter.economy: true
+      disenchantment.command.diagnostic: true
+      disenchantment.command.reload: true
+      disenchantment.command.debug: true
+      disenchantment.command.stats: true
+      disenchantment.command.maintenance: true
+      disenchantment.command.give: true
+      disenchantment.command.anvil: true
   disenchantment.command.gui:
     description: Access to the gui command.
     default: op
@@ -113,6 +151,17 @@ permissions:
   disenchantment.gui.all:
     description: Allows the player to access all GUI settings.
     default: op
+    children:
+      disenchantment.gui.status: true
+      disenchantment.gui.worlds: true
+      disenchantment.gui.enchantments: true
+      disenchantment.gui.materials: true
+      disenchantment.gui.disenchant.repair: true
+      disenchantment.gui.disenchant.sound: true
+      disenchantment.gui.shatter.repair: true
+      disenchantment.gui.shatter.sound: true
+      disenchantment.gui.disenchant.economy: true
+      disenchantment.gui.shatter.economy: true
   disenchantment.gui.status:
     description: Allows the player to see the status of the plugin.
     default: op
@@ -218,6 +267,9 @@ permissions:
   disenchantment.grindstone.all:
     description: Allows the player to extract enchantments onto a book and transfer them between items on the grindstone.
     default: true
+    children:
+      disenchantment.grindstone.extract: true
+      disenchantment.grindstone.transfer: true
   disenchantment.grindstone.extract:
     description: Allows the player to extract enchantments from an item onto a plain book on the grindstone.
     default: true

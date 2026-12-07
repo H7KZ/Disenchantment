@@ -113,7 +113,7 @@ class GrindstoneEventTest extends DisenchantmentTestBase {
     }
 
     @Test
-    void givenExtractEnabled_whenOnCooldown_thenResultCleared() {
+    void givenExtractEnabled_whenOnCooldown_thenResultStaysForTheClickToRefuse() {
         setConfig("grindstone.enabled", true);
         setConfig("disenchantment.cooldown.seconds", 30);
         PlayerMock player = server.addPlayer();
@@ -122,7 +122,7 @@ class GrindstoneEventTest extends DisenchantmentTestBase {
             Capture capture = prepare(player, enchanted(Material.DIAMOND_SWORD, "sharpness", 5), new ItemStack(Material.BOOK));
 
             assertEquals(1, capture.calls.get());
-            assertNull(capture.result.get(), "The result is cleared while on cooldown");
+            assertNotNull(capture.result.get(), "The result stays; the click refuses it with the wait message");
         } finally {
             CooldownManager.reset();
         }

@@ -151,7 +151,8 @@ public class ShatterClickEvent {
         }
 
         if (!PermissionGroupType.SHATTER_EVENT.hasPermission(p)) {
-            DiagnosticUtils.debug("SHATTER", "Click: permission denied → exit");
+            DiagnosticUtils.debug("SHATTER", "Click: permission denied → CANCELLED");
+            e.setCancelled(true);
             return;
         }
 
