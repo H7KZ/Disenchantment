@@ -37,7 +37,7 @@ for a person and for an agent. They never justify a behaviour change.
   - Java string literals: log lines, chat messages and `§` colour codes are runtime output, and some are asserted.
   - Shipped resources and user copy: `core/src/main/resources/**` (including `config.yml` comments and locales),
     `docs/user/**`, `README.md`, `store/**`, `.github/ISSUE_TEMPLATE/**`.
-  - Vendored code: `v1_*/src/main/java/nbt/NBTEditor_*.java`, `utils/BStatsMetrics.java`, `org/geysermc/**`.
+  - Vendored code: `utils/BStatsMetrics.java`, `org/geysermc/**`.
   - Fenced code blocks and inline code in Markdown (they may quote real output).
 
 ## 4. Naming and structure
@@ -45,7 +45,7 @@ for a person and for an agent. They never justify a behaviour change.
 | Topic             | Rule                                                                                              |
 |-------------------|---------------------------------------------------------------------------------------------------|
 | Indentation       | 4 spaces (all Java files)                                                                         |
-| Packages          | `com.jankominek.disenchantment.<area>`. Exception: `plugins` and `nbt` in the `v1_*` modules      |
+| Packages          | `com.jankominek.disenchantment.<area>`. Exception: `plugins` in the `v1_*` modules                |
 | Interfaces        | No `I` prefix for new interfaces. Existing `I*` names are public API and stay                     |
 | Version classes   | `<Name>_v1_21_R5` suffix per NMS module                                                           |
 | Tests             | `core/src/test`, `<Class>Test`, extend `DisenchantmentTestBase`                                   |

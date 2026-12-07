@@ -15,8 +15,8 @@ Multi-module Maven:
 | Module | Java | Role |
 |--------|------|------|
 | `core/` | 17 | All plugin logic, the `NMS` interface, tests |
-| `v1_18_R1/` | 17 | NMS for 1.18 - 1.20.4 (NBT editing) |
-| `v1_20_R4/` | 21 | NMS for 1.20.5 - 1.20.6 (NBT editing) |
+| `v1_18_R1/` | 17 | NMS for 1.18 - 1.20.4 |
+| `v1_20_R4/` | 21 | NMS for 1.20.5 - 1.20.6 |
 | `v1_21_R1/`, `v1_21_R4/`, `v1_21_R5/` | 21 | NMS for 1.21+ (Bukkit API); `v1_21_R5` is also the `LATEST` fallback |
 | `dist/` | - | Shades everything into `target/Disenchantment-<version>.jar` |
 | `e2e/` | 21 | Real-server suite on Proofstone; separate project, not in the root reactor, needs Docker |

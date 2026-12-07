@@ -9,7 +9,6 @@ import sys
 
 EXEMPT = re.compile(
     r"^(store/|docs/user/|README\.md$|LICENSE$|core/src/main/resources/|\.github/ISSUE_TEMPLATE/"
-    r"|v1_\w+/src/main/java/nbt/NBTEditor_\w+\.java$"
     r"|core/src/main/java/com/jankominek/disenchantment/utils/BStatsMetrics\.java$"
     r"|core/src/(main|test)/java/org/geysermc/)"
 )

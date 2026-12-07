@@ -32,9 +32,9 @@ See [SETUP.md](SETUP.md) for the full setup walkthrough. Summary:
 | Module      | Artifact ID               | Purpose                                                                     |
 |-------------|---------------------------|-----------------------------------------------------------------------------|
 | `core/`     | `disenchantment-core`     | Main plugin class, config, commands, events, listeners, GUIs, NMS interface |
-| `v1_18_R1/` | `disenchantment-v1_18_R1` | NMS for 1.18 - 1.20.4 (uses NBT package for repair cost)                    |
-| `v1_20_R4/` | `disenchantment-v1_20_R4` | NMS for 1.20.5 - 1.20.6 (uses NBT package for repair cost)                  |
-| `v1_21_R1/` | `disenchantment-v1_21_R1` | NMS for 1.21 - 1.21.4 (Bukkit API, no NBT)                                  |
+| `v1_18_R1/` | `disenchantment-v1_18_R1` | NMS for 1.18 - 1.20.4                                                       |
+| `v1_20_R4/` | `disenchantment-v1_20_R4` | NMS for 1.20.5 - 1.20.6                                                     |
+| `v1_21_R1/` | `disenchantment-v1_21_R1` | NMS for 1.21 - 1.21.4                                                       |
 | `v1_21_R4/` | `disenchantment-v1_21_R4` | NMS for 1.21.5 - 1.21.7                                                     |
 | `v1_21_R5/` | `disenchantment-v1_21_R5` | NMS for 1.21.8 - 1.21.11+, 26.x.x (LATEST fallback)                         |
 | `dist/`     | `disenchantment-dist`     | Shading module - assembles the final plugin JAR                             |

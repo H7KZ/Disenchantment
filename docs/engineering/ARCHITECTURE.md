@@ -52,7 +52,7 @@ override only the methods they need:
 | `getMaterials()`                                         | Returns all `Material` values for this version (registry differs between versions)      |
 | `getSupportedPlugins()`                                  | Returns the list of third-party plugin adapter instances for this NMS version           |
 | `getRepairCost(AnvilInventory, InventoryView)`           | Reads the current repair cost from an anvil                                             |
-| `setItemRepairCost(ItemStack, int)`                      | Writes the repair cost to an item's NBT/meta data                                       |
+| `setItemRepairCost(ItemStack, int)`                      | Writes the repair cost to an item's `Repairable` meta                                   |
 | `setAnvilRepairCost(AnvilInventory, InventoryView, int)` | Updates the anvil GUI's displayed repair cost                                           |
 | `setTexture(HeadBuilder, String)`                        | Applies a Base64 skin texture to a player head item                                     |
 

@@ -22,7 +22,7 @@ Delegates to `nms.getRepairCost(...)`. Returns the current cost in experience le
 public static void setItemRepairCost(ItemStack item, int repairCost)
 ```
 
-Delegates to `nms.setItemRepairCost(item, repairCost)`. Sets the NBT repair cost on an item, used to reset an item's
+Delegates to `nms.setItemRepairCost(item, repairCost)`. Sets the repair cost on an item, used to reset an item's
 work-penalty after disenchanting.
 
 ```java

@@ -203,7 +203,6 @@ public class NMS_v{X}_{Y}_R{Z} implements NMS {
 
     @Override
     public void setItemRepairCost(ItemStack item, int repairCost) {
-        // v1_21_R1+: use Repairable meta — no NBT needed
         if (item.getItemMeta() instanceof Repairable repairable) {
             repairable.setRepairCost(repairCost);
             item.setItemMeta((org.bukkit.inventory.meta.ItemMeta) repairable);
@@ -221,14 +220,13 @@ public class NMS_v{X}_{Y}_R{Z} implements NMS {
 
     @Override
     public HeadBuilder setTexture(HeadBuilder headBuilder, String texture) {
-        // v1_21_R1+: use PlayerProfile / PlayerTextures API
+        // Use the PlayerProfile / PlayerTextures API, never CraftMetaSkull's private field (stale meta, WARN on 1.20.2+)
         // Copy implementation from NMS_v1_21_R5.java
         return // ...
 ```
 
-**NBT note:** `v1_18_R1` and `v1_20_R4` use a custom `nbt/` package to manipulate repair cost via NBT because the Bukkit
-`Repairable` meta API was not reliable in those versions. Modules `v1_21_R1` and later use `Repairable` directly and do
-not have an `nbt/` package.
+**Repair cost:** every module writes an item's repair cost through the `Repairable` meta, which works from 1.18 on
+(`RepairResetE2E` checks it on every e2e cell).
 
 ### Step 5 - Create plugin adapters
 

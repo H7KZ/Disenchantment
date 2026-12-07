@@ -1,25 +1,31 @@
 package com.jankominek.disenchantment.nms;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.jankominek.disenchantment.guis.HeadBuilder;
 import com.jankominek.disenchantment.plugins.ISupportedPlugin;
-import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.properties.Property;
 import org.bukkit.Material;
 import org.bukkit.Registry;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.AnvilInventory;
 import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.Repairable;
 import org.bukkit.inventory.meta.SkullMeta;
+import org.bukkit.profile.PlayerProfile;
+import org.bukkit.profile.PlayerTextures;
 
-import java.lang.reflect.Field;
+import java.net.URI;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.List;
 import java.util.UUID;
 
 import static com.jankominek.disenchantment.Disenchantment.logger;
-import static nbt.NBT_v1_20_R4.setNBTRepairCost;
+import static org.bukkit.Bukkit.getServer;
 
 /**
  * NMS implementation for Minecraft versions 1.20.5 through 1.20.6.
@@ -85,7 +91,10 @@ public class NMS_v1_20_R4 implements NMS {
      */
     @Override
     public void setItemRepairCost(ItemStack item, int repairCost) {
-        setNBTRepairCost(item, 0);
+        if (item.getItemMeta() instanceof Repairable meta) {
+            meta.setRepairCost(repairCost);
+            item.setItemMeta((ItemMeta) meta);
+        }
     }
 
     /**
@@ -101,18 +110,38 @@ public class NMS_v1_20_R4 implements NMS {
      */
     @Override
     public HeadBuilder setTexture(HeadBuilder headBuilder, String texture) {
-        GameProfile profile = new GameProfile(UUID.randomUUID(), "");
+        PlayerProfile profile = getServer().createPlayerProfile(UUID.randomUUID(), "");
 
-        profile.getProperties().put("textures", new Property("textures", texture));
+        PlayerTextures textures = profile.getTextures();
+
+        String decodedTextureAsJson = new String(Base64.getDecoder().decode(texture));
+
+        URL url;
+
+        try {
+            JsonObject textureJson = JsonParser.parseString(decodedTextureAsJson).getAsJsonObject();
+
+            url = new URI(
+                    textureJson
+                            .get("textures")
+                            .getAsJsonObject()
+                            .get("SKIN")
+                            .getAsJsonObject()
+                            .get("url")
+                            .getAsString()
+            ).toURL();
+        } catch (Exception e) {
+            logger.warning("Failed to parse texture as JSON: " + e.getMessage());
+
+            return headBuilder;
+        }
+
+        textures.setSkin(url);
 
         SkullMeta meta = (SkullMeta) headBuilder.getItemMeta();
 
-        Field profileField;
-
         try {
-            profileField = meta.getClass().getDeclaredField("profile");
-            profileField.setAccessible(true);
-            profileField.set(meta, profile);
+            meta.setOwnerProfile(profile);
         } catch (Exception e) {
             logger.warning("Failed to set texture for skull item: " + e.getMessage());
         }

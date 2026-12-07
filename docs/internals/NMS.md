@@ -42,13 +42,12 @@ public interface NMS {
     // 1.21+: casts InventoryView to AnvilView and calls getRepairCost().
 
     default void setItemRepairCost(ItemStack item, int repairCost)
-    // Sets the repair cost NBT on an individual item.
-    // Pre-1.21: edits NBT directly via the module's nbt/ package.
-    // 1.21+: casts ItemMeta to Repairable and calls setRepairCost().
+    // Sets the repair cost on an individual item.
+    // Every module: casts ItemMeta to Repairable and calls setRepairCost().
 
     default void setAnvilRepairCost(AnvilInventory anvilInventory, InventoryView inventoryView, int repairCost)
     // Sets the cost displayed in the anvil UI.
-    // Pre-1.21: uses NMS field access via the nbt/ package.
+    // Pre-1.21: AnvilInventory.setRepairCost().
     // 1.21+: casts InventoryView to AnvilView and calls setRepairCost().
 
     default HeadBuilder setTexture(HeadBuilder headBuilder, String texture)
@@ -162,21 +161,23 @@ public String getNmsVersion()
 
 ### `v1_18_R1` - Minecraft 1.18 to 1.20.4
 
-- Uses the `nbt/` subpackage for direct NBT manipulation via reflection.
-- `setItemRepairCost()` and `setAnvilRepairCost()` write NBT directly to the item/container NMS object.
-- `getRegisteredEnchantments()` uses `Enchantment.values()`.
+- `setItemRepairCost()` uses the `Repairable` meta; `setAnvilRepairCost()` uses `AnvilInventory.setRepairCost()`.
+- `getRegisteredEnchantments()` uses `Enchantment.values()`, copied into a mutable list.
+- `setTexture()` calls the `PlayerProfile` API (servers have it from 1.18.1) reflectively, as the module compiles against
+  1.18; only a 1.18.0 server falls back to writing CraftMetaSkull's `profile` field. The field write leaves the serialized
+  profile stale, which 1.20.2+ logs as "Found inconsistent skull meta" on every head (`NmsGuiE2E` checks the Worlds page logs no WARN).
 - Supported plugins: AdvancedEnchantments, EcoEnchants, EnchantsSquared, UberEnchant.
 
 ### `v1_20_R4` - Minecraft 1.20.5 to 1.20.6
 
-- Same NBT approach as v1_18_R1.
+- Same repair-cost approach as v1_18_R1.
+- `setTexture()` uses `getServer().createPlayerProfile()` + `PlayerTextures.setSkin(URL)`, as v1_21_R1.
 - Intermediate version that handles the 1.20.5 data component system changes.
 - Supported plugins: AdvancedEnchantments, EcoEnchants, EnchantsSquared, UberEnchant.
 
 ### `v1_21_R1` - Minecraft 1.21 to 1.21.4
 
-- **No NBT package** - uses Bukkit API directly.
-- `setItemRepairCost()` casts `ItemMeta` to `Repairable` and calls `setRepairCost(0)`.
+- `setItemRepairCost()` casts `ItemMeta` to `Repairable` and calls `setRepairCost()`.
 - `setAnvilRepairCost()` casts `InventoryView` to `AnvilView` (new Paper/Bukkit interface in 1.21).
 - `getRepairCost()` also uses `AnvilView.getRepairCost()`.
 - `setTexture()` uses `getServer().createPlayerProfile()` + `PlayerTextures.setSkin(URL)`.
