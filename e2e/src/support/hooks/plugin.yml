@@ -5,3 +5,11 @@ api-version: "1.18"
 softdepend: [ Disenchantment ]
 folia-supported: true
 description: Test listener for the Disenchantment e2e suite. Cancels Pre*Event when cancel.<event> is true, and makes the next result write fail when failWrite.<event> is true.
+commands:
+  e2eguiclick:
+    description: Left-clicks a raw slot of the window the player has open (a plugin GUI the client cannot click).
+    usage: /e2eguiclick <raw slot>
+    permission: disenchantmente2ehooks.guiclick
+permissions:
+  disenchantmente2ehooks.guiclick:
+    default: true

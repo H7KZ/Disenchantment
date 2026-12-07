@@ -14,6 +14,7 @@ state leaks between tests. Config patches go through `Cfg` (see "Config isolatio
 | Class | Scenarios |
 |---|---|
 | `DisenchantE2E` | disenchant moves the enchantments to a book and charges the `PostDisenchantEvent` cost; too little XP delivers nothing until the player can pay |
+| `RepairResetE2E` | `disenchantment.anvil.repair.reset` on: the stripped item's repair cost (from a vanilla combine first) goes to 0; off (paired control): it stays; the item's lore is kept either way. The penalty is read from what a second vanilla combine with an Unbreaking III book costs (3 levels plus the penalty), since the agent does not report repair cost on every cell |
 | `ShatterE2E` | a multi-enchantment book splits one enchantment onto a new book |
 | `UnsafeResultClickE2E` | shift, number-key, off-hand, drop and double clicks on the anvil result slot are cancelled (disenchant and shatter); one safe click then yields exactly one book |
 | `DisabledWorldE2E` | a disabled world gives the vanilla result (own class and server) |
@@ -29,11 +30,24 @@ state leaks between tests. Config patches go through `Cfg` (see "Config isolatio
 | `NmsModuleE2E` | every cell: the plugin's start-up line `NMS module: <class>`, read with `Agent.bootLogLines()`, names the module that cell's Minecraft version maps to (1.18.2 and 1.20.4 `NMS_v1_18_R1`, 1.20.6 `NMS_v1_20_R4`, 1.21.11 and 26.3 `NMS_v1_21_R5`) |
 | `SpecialAnvilPlacementE2E` | paper@26.3, paper@1.21.11, folia@26.3: a special anvil really placed by the player (`placeBlock` against stone, `blockType` as oracle): `MARKED` mode works only on an anvil placed from the special item (paired with a plain anvil at the same spot, before and after); breaking a marked anvil in survival drops the special item (name and PDC byte), a plain anvil drops plain |
 | `RefundOnWriteFailureE2E` | paper@26.3, folia@26.3: the refund when writing the result fails (commit 4352679). The hooks plugin makes the plugin's anvil write throw after the charge (see "Test support plugins"); the money is refunded, no Post event, the injection is proven by the hooks counters; control: with the failure off the same window charges once. The levels-and-items test (`aFailedWriteLeavesTheLevelsAndTheItemsAsTheyWere`) found a plugin bug, fixed by PR #88, and is enabled (see "Write-failure injection") |
+| `ShatterRepairResetE2E`, `EraseRepairResetE2E`, `GrindstoneRepairResetE2E` | `*.repair.reset` for shatter (leftover book), erase (erased item) and grindstone extract and transfer (both items); off controls; the extract switch does not reset a transfer. Penalty read as in `RepairResetE2E` |
+| `ShatterCostE2E`, `EraseCostE2E`, `GrindstoneCostE2E` | XP formula literals per operation (defaults, two (base, multiply) pairs, `cost: false`, `max-cost`, per-enchantment override, extract vs transfer keys kept apart); erase: 39 charged, 40 refused, 40 charged with `bypass-too-expensive`; creative pays no levels but spends the catalyst |
+| `TooExpensiveE2E` | 40+ disenchant cost refused without the bypass, the same layout delivers with it and the real cost is charged; creative is not refused |
+| `EraseRulesE2E`, `ShatterRulesE2E`, `GrindstoneRulesE2E` | KEEP, DELETE, DISABLE; `erase-curses`; catalyst list (BOOK never, unlisted no); stacks; rename text ignored; split count; shatter chances, worlds and materials (checked against the book); grindstone curses, `allow-over-max`, `max-enchantments` (0 clamped to 1, warning asserted), same material is a vanilla repair |
+| `DisenchantChancesE2E` | chance 0: a plain book and the source still stripped; one failed roll destroys only that enchantment; chance 1 transfers |
+| `EconomyMoreE2E` | erase and grindstone-transfer economy (on, off); per-enchantment economy overrides charge the sum of what moves, skip KEEP, move nothing with the economy off |
+| `ChargeMessagesE2E` | `charge-message` and `not-enough-xp-message` on and off (negative chat read through a marker line) |
+| `CooldownE2E` | a second operation inside the cooldown is refused with "You must wait"; no cooldown: back to back |
+| `CreativeModeE2E`, `DiscountE2E` | creative pays neither levels nor money, survival pays both; `disenchantment.discount.50` halves the anvil and grindstone cost, without it the cost is full |
+| `PermissionsE2E` | a denied `anvil.disenchant`, `anvil.shatter` or `grindstone.extract` refuses the take with nothing charged; `bypass.world` and `bypass.material` override the denylists |
+| `PreviewLoreE2E`, `SourceItemRulesE2E` | the offered book lists what moves and the cost, the taken book has no preview lore; off: no lore. A stack of source items and a named or lored blank book give no result, a single plain one does |
+| `WorldsAndSwitchesE2E`, `AdminSettingsE2E` | world and material denylists per operation, `enabled: false`, maintenance (vanilla renaming still works); `enchantment-groups` through the state command, `locale: cs`, `logging.level` DEBUG vs INFO |
+| `SpecialAnvilOptionsE2E`, `BedrockOptionsE2E` | `drop-special-item: false`, `hint-message: false`, the special permission, item name and lore, recipe ingredients; `allow-java-players`, a detect list without PREFIX |
+| `NmsGuiE2E` | the admin GUI's NMS-backed pages: GUI permission, Worlds (a head per world, no WARN), Materials (enchantable only), Enchantments (this version's registry, breach and density from 1.20.5) |
 | `SkippedScenariosE2E` | reported skips, each with its reason (see "Proofstone gaps") |
 
-Cells: `paper@1.18.2`, `paper@1.20.4` (module `v1_18_R1`), `paper@1.20.6` (`v1_20_R4`), `paper@1.21.11` and `paper@26.3`
-(`v1_21_R5`, 26.x through the `LATEST` fallback), `folia@26.3`. Proofstone's `versions.yml` has no Paper row for 1.21 to 1.21.4
-(`v1_21_R1`) or 1.21.5 to 1.21.7 (`v1_21_R4`), so those two modules have no cell.
+Cells: `paper@1.18.2`, `paper@1.20.4` (module `v1_18_R1`), `paper@1.20.6` (`v1_20_R4`), `paper@1.21.4` (`v1_21_R1`), `paper@1.21.7`
+(`v1_21_R4`), `paper@1.21.11` and `paper@26.3` (`v1_21_R5`, 26.x through the `LATEST` fallback), `folia@26.3`.
 
 **Known cell limits.** The survival-break scenario of `SpecialAnvilPlacementE2E` (`breakingAMarkedAnvilDropsTheSpecialItem`) makes the break instant with the block-break-speed attribute: `minecraft:block_break_speed` from 1.21.2 (and 26.x), `minecraft:player.block_break_speed` on 1.20.5 to 1.21.1, none on 1.18.2 and 1.20.4. The test picks the id from `Cell.version()` (`Agent.command`'s reply is best effort and must not be asserted on) and, where there is none, is a reported JUnit skip (`Assumptions`), never a pass. The plugin's behaviour for breaking a marked anvil in survival is therefore covered only on cells that have the attribute; the creative-mode placement scenarios run on every cell the class is run on.
 
@@ -50,6 +64,12 @@ snakeyaml or adventure on the test classpath breaks the Proofstone runner) into 
   through Disenchantment's class loader and cancels one while `cancel.<EventName>` is true in its live config. It can also make the
   plugin's next result write fail while `failWrite.PreDisenchantEvent` is true (`RefundOnWriteFailureE2E`, see "Write-failure injection").
   Its `config.yml` holds the switches and the `observed.*` counters (a test zeroes the counters first).
+  It also stands in for three missing Proofstone APIs: `perms.<lowercase name>` (a list of `node=true|false`) is applied as a
+  permission attachment before every inventory open, click and drag, anvil prepare, block place and interact, and command of that
+  player (Proofstone has no permission API); `expectLog` (regexes) drops matching Disenchantment log records and counts them in
+  `observed.expectedLog.p<i>`, so a test that provokes a documented config warning asserts it instead of tripping the log guard
+  (`ExpectedLog`); `/e2eguiclick <raw slot>` fires a left click inside the player's open server-side window (`NmsGuiE2E`), since
+  the client cannot click a window the server opened. A test sets `perms` back to an empty list in `finally`.
 
 Compile rules of the hooks plugin (Java 17, `e2e/src/main`): `release 17` against paper-api 1.18.2 only (no API newer than 1.18.2, no
 Java 18+ library methods such as `List.getFirst`, no pattern-matching switch); adventure-api is `provided` compile-only and no library is
@@ -342,3 +362,184 @@ Run it (scratch worktree only):
 BASH_EXE="C:/Program Files/Git/usr/bin/bash.exe" MVN=<mvn> JAVA_HOME=<jdk21> PROOFSTONE_REPO=<proofstone> \
 PROOFSTONE_LOCK=<proofstone>/scripts/dockerlock.sh PROOFSTONE_ACCEPT_EULA=true python e2e/mutation-check.py all <evidence-dir>
 ```
+
+## Coverage-gap suite (E2E_COVERAGE.md)
+
+25 classes close the ranked gaps in [E2E_COVERAGE.md](E2E_COVERAGE.md) (AdminSettingsE2E, BedrockOptionsE2E, ChargeMessagesE2E,
+CooldownE2E, CreativeModeE2E, DiscountE2E, DisenchantChancesE2E, EconomyMoreE2E, EraseCostE2E, EraseRepairResetE2E, EraseRulesE2E,
+GrindstoneCostE2E, GrindstoneRepairResetE2E, GrindstoneRulesE2E, NmsGuiE2E, PermissionsE2E, PreviewLoreE2E, ShatterCostE2E,
+ShatterRepairResetE2E, ShatterRulesE2E, SourceItemRulesE2E, SpecialAnvilOptionsE2E, TooExpensiveE2E, WorldsAndSwitchesE2E,
+RepairResetE2E). Each test's expected values come from `docs/user`, not from the code. Runs were strictly one cell at a time
+(several cells in parallel starved the host: containers died with 409 "not running" and boot timeouts). Evidence:
+`C:\pw\dis-cov\full-<cell>\`, `re-<cell>\` and `mut-<id>-<cell>\` (failsafe XML, `mvn.log`, repro bundles).
+
+### Cell results (125 tests per cell, whole suite, plugin jar from a `clean package` of the working tree)
+
+| cell | result | notes |
+|---|---|---|
+| paper@1.18.2 | 124 passed, 1 skip | skip: `dropSpecialItemOffDropsAPlainAnvil` needs 1.20.5+ (`Assumptions`) |
+| paper@1.20.4 | 124 passed, 1 skip | same skip; first run red on the skull-meta WARN (bug f below), green after the fix |
+| paper@1.20.6 | 125 passed | first run red on a wrong registry gate in `NmsGuiE2E` (test bug, gate moved to 1.20.5) |
+| paper@1.21.4 | 125 passed | first run: 8 errors in `TooExpensiveE2E` and `WorldsAndSwitchesE2E`, the ViaProxy container did not start (infrastructure); both classes reran green |
+| paper@1.21.7 | 125 passed | |
+| paper@1.21.11 | 125 passed | |
+| paper@26.3 | 125 passed | run twice: before the NMS head-texture fix and again on the final jar (`final-paper_26_3`) |
+| folia@26.3 | 125 passed | |
+
+No test was retried to green: the two reds above were real (one plugin bug, one test bug) and were fixed before the rerun; the 1.21.4
+errors never reached a test body.
+
+### Plugin bugs the new tests found (all fixed, with a core test where MockBukkit can show it)
+
+- a. `PermissionGroupType.isGranted` OR'd the group `.all` node in, so a denied specific node (`disenchantment.anvil.disenchant: false`)
+  was ignored; plugin.yml now declares the `.all` nodes as `children`.
+- b. A disenchant or shatter result click without permission was not cancelled, so vanilla completed the take.
+- c. The prepare handlers cleared the result while a cooldown ran, so the click never fired and "You must wait" was never sent.
+- d. `EnchantmentsGUI` sorted the NMS list in place; `NMS_v1_18_R1` returns an immutable list, so the Enchantments page threw on 1.18 to
+  1.20.4 (`EnchantmentsGUITest`).
+- e. `docs/user/CONFIG.md` described the cost rounding wrongly (docs only).
+- f. `NMS_v1_18_R1` and `NMS_v1_20_R4` textured GUI heads by writing CraftMetaSkull's private `profile` field; 1.20.2+ logs "Found
+  inconsistent skull meta" for every head. Both now use the PlayerProfile API (see [NMS.md](../internals/NMS.md)).
+
+### Mutation sweep
+
+Every new test method was mapped to at least one one-line production mutant (133 designed, 99 chosen as a set cover of all 125 test
+ids, plus 4 follow-ups). Each mutant: fresh copy of the working tree, edit applied, `clean package`, then only its target tests on
+paper@26.3 and paper@1.18.2 (module mutants: the module's own cell plus paper@26.3 as the control), one cell at a time. Every failure
+message was read against the mutant's expected reason. Result: **103 of 103 RED for the intended reason, 0 GREEN**.
+
+- A24 (`world == null` inverted) is red through an NPE that stops the Worlds page from opening, not at the head assertion; A24b (the head
+  named "x") is red at the head assertion itself. The skull WARN red on paper@1.20.4 (bug f) is a third, real kill of that test.
+- B26 is skipped below 1.20.5 by design; it is red on 26.3.
+- C36 picks the split enchantment at random; red on both cells here, but a single cell can miss it (about 1 in 4).
+- C47 to C51 make `setItemRepairCost` a no-op in one NMS module each (the original reset bug): each is red only on the cell that loads
+  that module and green on the other cell.
+- A02 and A03 first read NO-RESULTS: the driver's summary step crashed printing Czech text on a cp1252 console; the reports show the
+  intended failure and the driver now reads UTF-8.
+
+| Id | Mutation | Class (tests) | Cells | Verdict |
+|---|---|---|---|---|
+| A01 | `DisenchantEnchantments.java`: `List<String> groupMembers = Config.getEnch...` -> `List<String> groupMembers = null;` | AdminSettingsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A02 | `Config.java`: `return ConfigValues.string(ConfigKeys.LOCA...` -> `return "en";` | AdminSettingsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A03 | `Config.java`: `return ConfigValues.string(ConfigKeys.LOCA...` -> `return "cs";` | AdminSettingsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A04 | `Config.java`: `return ConfigValues.enumeration(ConfigKeys...` -> `return LogLevelType.INFO;` | AdminSettingsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A05 | `Config.java`: `return ConfigValues.enumeration(ConfigKeys...` -> `return LogLevelType.DEBUG;` | AdminSettingsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A06 | `Config.java`: `return ConfigValues.bool(ConfigKeys.BEDROC...` -> `return false;` | BedrockOptionsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A07 | `BedrockUtils.java`: `Config.Bedrock.getDetect(), Config.Bedrock...` -> `List.of(BedrockDetectMethod.UUID, Bed...` | BedrockOptionsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A08 | `Config.java`: `return ConfigValues.bool(ConfigKeys.DISENC...` -> `return false;` | ChargeMessagesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A09 | `Config.java`: `return ConfigValues.bool(ConfigKeys.DISENC...` -> `return true;` | ChargeMessagesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A10 | `Config.java`: `return ConfigValues.bool(ConfigKeys.FEEDBA...` -> `return false;` | ChargeMessagesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A11 | `Config.java`: `return ConfigValues.bool(ConfigKeys.FEEDBA...` -> `return true;` | ChargeMessagesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A12 | `CooldownManager.java`: `if (Config.Cooldown.getSeconds() <= 0) ret...` -> `if (Config.Cooldown.getSeconds() >= 0...` | CooldownE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A13 | `Config.java`: `return ConfigValues.integer(ConfigKeys.COO...` -> `return 600;` | CooldownE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A14 | `AnvilOperations.java`: `if (!creative) p.setLevel(levelBefore - re...` -> `p.setLevel(levelBefore - repairCost);` | CreativeModeE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A15 | `AnvilOperations.java`: `boolean creative = p.getGameMode() == Game...` -> `boolean creative = true; int levelBef...` | CreativeModeE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A16 | `CostMultiplierUtils.java`: `if (bestDiscount > 0) {` -> `if (false) {` | DiscountE2E (2) | 1.18.2 red, 26.3 red | RED |
+| A17 | `CostMultiplierUtils.java`: `return 1.0; } }` -> `return 0.5; } }` | DiscountE2E (2) | 1.18.2 red, 26.3 red | RED |
+| A18 | `DisenchantClickEvent.java`: `if (!PermissionGroupType.DISENCHANT_EVENT....` -> `if (false) {` | PermissionsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A19 | `ShatterClickEvent.java`: `if (!PermissionGroupType.SHATTER_EVENT.has...` -> `if (false) {` | PermissionsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A20 | `GrindstoneClickEvent.java`: `if (!PermissionGroupType.GRINDSTONE_EXTRAC...` -> `if (false) {` | PermissionsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A21 | `AnvilEventGuards.java`: `return !PermissionType.BYPASS_WORLD.hasPer...` -> `return true;` | PermissionsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A22 | `AnvilEventGuards.java`: `EventUtils.setMaterialBypass(PermissionTyp...` -> `EventUtils.setMaterialBypass(false);` | PermissionsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A23 | `PermissionType.java`: `if (!hasPermission) return false;` -> `if (!hasPermission && this != COMMAND...` | NmsGuiE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A24 | `WorldsGUI.java`: `if (world == null) continue;` -> `if (world != null) continue;` | NmsGuiE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A25 | `MaterialsGUI.java`: `.filter(EnchantmentUtils::canItemBeEnchanted)` -> `.filter(m -> m == Material.APPLE // E...` | NmsGuiE2E (1) | 1.18.2 red, 26.3 red | RED |
+| A26 | `EnchantmentsGUI.java`: `this.enchantments = new ArrayList<>(Enchan...` -> `this.enchantments = new ArrayList<>(E...` | NmsGuiE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B01 | `AnvilOperations.java`: `if (chance < 1.0 && Math.random() >= chanc...` -> `if (chance < 0.0) {` | DisenchantChancesE2E (2) | 1.18.2 red, 26.3 red | RED |
+| B02 | `AnvilOperations.java`: `if (chance < 1.0 && Math.random() >= chanc...` -> `if (chance <= 1.0) {` | DisenchantChancesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B03 | `Config.java`: `return ConfigValues.bool(ConfigKeys.ERASE_...` -> `return false;` | EconomyMoreE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B04 | `Config.java`: `return ConfigValues.bool(ConfigKeys.ERASE_...` -> `return true;` | EconomyMoreE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B05 | `Config.java`: `return ConfigValues.bool(ConfigKeys.GRINDS...` -> `return false;` | EconomyMoreE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B06 | `Config.java`: `return ConfigValues.bool(ConfigKeys.GRINDS...` -> `return true;` | EconomyMoreE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B07 | `AnvilOperations.java`: `Config.Disenchantment.Anvil.Repair.getEnch...` -> `java.util.Map.of());` | EconomyMoreE2E (2) | 1.18.2 red, 26.3 red | RED |
+| B09 | `Config.java`: `return ConfigValues.bool(ConfigKeys.DISENC...` -> `return true;` | EconomyMoreE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B10 | `Config.java`: `return ConfigValues.bool(ConfigKeys.FEEDBA...` -> `return false;` | PreviewLoreE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B12 | `Config.java`: `return ConfigValues.bool(ConfigKeys.FEEDBA...` -> `return true;` | PreviewLoreE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B13 | `EventUtils.java`: `if (firstItem.getAmount() > 1) { Diagnosti...` -> `if (firstItem.getAmount() > 64) { Dia...` | SourceItemRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B14 | `EventUtils.java`: `if (meta.hasDisplayName() // meta.hasLore(...` -> `if (meta.hasCustomModelData()) return...` | SourceItemRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B16 | `Config.java`: `return ConfigValues.bool(ConfigKeys.DISENC...` -> `return false;` | TooExpensiveE2E (2) | 1.18.2 red, 26.3 red | RED |
+| B18 | `AnvilEventGuards.java`: `if (p.getGameMode() == GameMode.CREATIVE /...` -> `if (!isTooExpensive(eventType, cost))...` | TooExpensiveE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B19 | `Config.java`: `if disenchantment must be blocked in that ...` -> `if disenchantment must be blocked in ...` | WorldsAndSwitchesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B20 | `Config.java`: `if shatterment must be blocked in that wor...` -> `if shatterment must be blocked in tha...` | WorldsAndSwitchesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B22 | `Config.java`: `if shatterment must be blocked for that ma...` -> `if shatterment must be blocked for th...` | WorldsAndSwitchesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B23 | `Config.java`: `return ConfigValues.bool(ConfigKeys.ENABLED);` -> `return true;` | WorldsAndSwitchesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B24 | `AnvilEventGuards.java`: `if (!Disenchantment.maintenanceEnabled) re...` -> `if (true) return false;` | WorldsAndSwitchesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B26 | `Config.java`: `return ConfigValues.bool(ConfigKeys.SPECIA...` -> `return true;` | SpecialAnvilOptionsE2E (1) | 1.18.2 skip, 26.3 red | RED |
+| B27 | `Config.java`: `return ConfigValues.bool(ConfigKeys.SPECIA...` -> `return true;` | SpecialAnvilOptionsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B28 | `SpecialAnvilListener.java`: `if (!PermissionType.ANVIL_SPECIAL.hasPermi...` -> `if (false) return;` | SpecialAnvilOptionsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B29 | `Config.java`: `return ConfigValues.string(ConfigKeys.SPEC...` -> `return "&dEnchanter's Anvil";` | SpecialAnvilOptionsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| B31 | `SpecialAnvilRecipe.java`: `recipe.setIngredient(symbol, choiceFor(ing...` -> `recipe.setIngredient(symbol, choiceFo...` | SpecialAnvilOptionsE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C01 | `Config.java`: `return ConfigValues.decimal(ConfigKeys.ERA...` -> `return ConfigValues.decimal(ConfigKey...` | EraseCostE2E (5) | 1.18.2 red, 26.3 red | RED |
+| C03 | `Config.java`: `return ConfigValues.bool(ConfigKeys.ERASE_...` -> `return true;` | EraseCostE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C04 | `Config.java`: `return ConfigValues.integer(ConfigKeys.ERA...` -> `return -1;` | EraseCostE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C06 | `Config.java`: `return ConfigValues.bool(ConfigKeys.ERASE_...` -> `return true;` | EraseCostE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C08 | `AnvilEventGuards.java`: `private static final int VANILLA_TOO_EXPEN...` -> `private static final int VANILLA_TOO_...` | EraseCostE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C09 | `AnvilOperations.java`: `boolean creative = p.getGameMode() == Game...` -> `boolean creative = false; int levelBe...` | EraseCostE2E (2) | 1.18.2 red, 26.3 red | RED |
+| C12 | `AnvilOperations.java`: `if (Config.Erase.Anvil.Repair.isResetEnabl...` -> `if (false) AnvilCostUtils.setItemRepa...` | EraseRepairResetE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C13 | `AnvilOperations.java`: `if (Config.Erase.Anvil.Repair.isResetEnabl...` -> `if (true) AnvilCostUtils.setItemRepai...` | EraseRepairResetE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C14 | `EraseUtils.java`: `if (EventUtils.getStateForKey(states, ench...` -> `if (EventUtils.getStateForKey(states,...` | EraseRulesE2E (3) | 1.18.2 red, 26.3 red | RED |
+| C17 | `EraseUtils.java`: `if (EventUtils.getStateForKey(states, ench...` -> `if (EventUtils.getStateForKey(states,...` | EraseRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C18 | `Config.java`: `return ConfigValues.bool(ConfigKeys.ERASE_...` -> `return true;` | EraseRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C19 | `Config.java`: `return ConfigValues.bool(ConfigKeys.ERASE_...` -> `return false;` | EraseRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C20 | `EraseUtils.java`: `if (first.getAmount() > 1) {` -> `if (first.getAmount() > 2) {` | EraseRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C21 | `EraseUtils.java`: `if (first.getAmount() > 1) {` -> `if (first.getAmount() > 0) {` | EraseRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C22 | `EraseEvent.java`: `ItemStack result = EraseUtils.buildResult(...` -> `ItemStack result = EraseUtils.buildRe...` | EraseRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C23 | `EraseUtils.java`: `if (material == null // material == Materi...` -> `if (material == null // material == M...` | EraseRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C24 | `EraseUtils.java`: `return item != null && !item.getType().isA...` -> `return item != null && !item.getType(...` | EraseRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C25 | `Config.java`: `return ConfigValues.decimal(ConfigKeys.SHA...` -> `return ConfigValues.decimal(ConfigKey...` | ShatterCostE2E (4) | 1.18.2 red, 26.3 red | RED |
+| C27 | `Config.java`: `return ConfigValues.bool(ConfigKeys.SHATTE...` -> `return true;` | ShatterCostE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C28 | `Config.java`: `return ConfigValues.integer(ConfigKeys.SHA...` -> `return -1;` | ShatterCostE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C32 | `AnvilOperations.java`: `boolean reset = disenchant ? Config.Disenc...` -> `boolean reset = disenchant ? Config.D...` | ShatterRepairResetE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C33 | `AnvilOperations.java`: `boolean reset = disenchant ? Config.Disenc...` -> `boolean reset = disenchant ? Config.D...` | ShatterRepairResetE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C34 | `Config.java`: `return ConfigValues.parseSplitCount(Config...` -> `return new SplitCountRange(1, 1);` | ShatterRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C36 | `EventUtils.java`: `"EventUtils: rejected - book has only " + ...` -> `"EventUtils: rejected - book has only...` | ShatterRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C37 | `EventUtils.java`: `Map<String, EnchantmentStateType> states =...` -> `Map<String, EnchantmentStateType> sta...` | ShatterRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C38 | `EventUtils.java`: `Map<String, EnchantmentStateType> states =...` -> `Map<String, EnchantmentStateType> sta...` | ShatterRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C39 | `AnvilOperations.java`: `: Config.Shatterment.getEnchantmentChance(...` -> `: 1.0;` | ShatterRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C40 | `AnvilOperations.java`: `: Config.Shatterment.getEnchantmentChance(...` -> `: 0.0;` | ShatterRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C41 | `Config.java`: `@return {@code true} if shatterment must b...` -> `@return {@code true} if shatterment m...` | ShatterRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C43 | `Config.java`: `@return {@code true} if shatterment must b...` -> `@return {@code true} if shatterment m...` | ShatterRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C45 | `AnvilOperations.java`: `boolean reset = disenchant ? Config.Disenc...` -> `boolean reset = disenchant ? false : ...` | RepairResetE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C46 | `AnvilOperations.java`: `boolean reset = disenchant ? Config.Disenc...` -> `boolean reset = disenchant ? true : C...` | RepairResetE2E (1) | 1.18.2 red, 26.3 red | RED |
+| D01 | `Config.java`: `return ConfigValues.bool(ConfigKeys.GRINDS...` -> `return false;` | GrindstoneCostE2E (6) | 1.18.2 red, 26.3 red | RED |
+| D02 | `Config.java`: `return ConfigValues.bool(ConfigKeys.GRINDS...` -> `return true;` | GrindstoneCostE2E (1) | 1.18.2 red, 26.3 red | RED |
+| D08 | `Config.java`: `return ConfigValues.bool(ConfigKeys.GRINDS...` -> `return false;` | GrindstoneCostE2E (5) | 1.18.2 red, 26.3 red | RED |
+| D09 | `Config.java`: `return ConfigValues.bool(ConfigKeys.GRINDS...` -> `return true;` | GrindstoneCostE2E (1) | 1.18.2 red, 26.3 red | RED |
+| D14 | `Config.java`: `return ConfigValues.bool(ConfigKeys.GRINDS...` -> `return false;` | GrindstoneRepairResetE2E (1) | 1.18.2 red, 26.3 red | RED |
+| D15 | `Config.java`: `return ConfigValues.bool(ConfigKeys.GRINDS...` -> `return true;` | GrindstoneRepairResetE2E (1) | 1.18.2 red, 26.3 red | RED |
+| D16 | `Config.java`: `return ConfigValues.bool(ConfigKeys.GRINDS...` -> `return false;` | GrindstoneRepairResetE2E (1) | 1.18.2 red, 26.3 red | RED |
+| D17 | `Config.java`: `return ConfigValues.bool(ConfigKeys.GRINDS...` -> `return true;` | GrindstoneRepairResetE2E (2) | 1.18.2 red, 26.3 red | RED |
+| D20 | `Config.java`: `return ConfigValues.bool(ConfigKeys.GRINDS...` -> `return false;` | GrindstoneRulesE2E (2) | 1.18.2 red, 26.3 red | RED |
+| D21 | `Config.java`: `return ConfigValues.bool(ConfigKeys.GRINDS...` -> `return true;` | GrindstoneRulesE2E (2) | 1.18.2 red, 26.3 red | RED |
+| D22 | `Config.java`: `return ConfigValues.bool(ConfigKeys.GRINDS...` -> `return true;` | GrindstoneRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| D23 | `Config.java`: `return ConfigValues.bool(ConfigKeys.GRINDS...` -> `return false;` | GrindstoneRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| D24 | `Config.java`: `return ConfigValues.integer(ConfigKeys.GRI...` -> `return 16;` | GrindstoneRulesE2E (2) | 1.18.2 red, 26.3 red | RED |
+| D25 | `Config.java`: `return ConfigValues.integer(ConfigKeys.GRI...` -> `return 2;` | GrindstoneRulesE2E (2) | 1.18.2 red, 26.3 red | RED |
+| D28 | `GrindstoneOps.java`: `if (source.getType() == target.getType()) ...` -> `` | GrindstoneRulesE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C47 | `NMS_v1_21_R5.java`: `meta.setRepairCost(repairCost);` -> `meta.setRepairCost(meta.getRepairCost...` | RepairResetE2E (1) | 1.18.2 skip, 26.3 red | RED |
+| C48 | `NMS_v1_18_R1.java`: `meta.setRepairCost(repairCost);` -> `meta.setRepairCost(meta.getRepairCost...` | RepairResetE2E (1) | 1.18.2 red, 26.3 skip | RED |
+| A24b | `WorldsGUI.java`: `"S7Sl" + world.getName(),` -> `"S7Sl" + "x",` | NmsGuiE2E (1) | 1.18.2 red, 26.3 red | RED |
+| C49 | `NMS_v1_20_R4.java`: `meta.setRepairCost(repairCost);` -> `meta.setRepairCost(meta.getRepairCost...` | RepairResetE2E (1) | 1.20.6 red, 26.3 skip | RED |
+| C50 | `NMS_v1_21_R1.java`: `meta.setRepairCost(repairCost);` -> `meta.setRepairCost(meta.getRepairCost...` | RepairResetE2E (1) | 1.21.4 red, 26.3 skip | RED |
+| C51 | `NMS_v1_21_R4.java`: `meta.setRepairCost(repairCost);` -> `meta.setRepairCost(meta.getRepairCost...` | RepairResetE2E (1) | 1.21.7 red, 26.3 skip | RED |
+
+### Proofstone feature requests from this suite
+
+Each blocks a ranked gap in [E2E_COVERAGE.md](E2E_COVERAGE.md) or forces a weaker workaround.
+
+1. An action-bar reader on `Client`: the `*.economy.show-cost` options (G28) are untested.
+2. Client sneak: `bedrock.open-on-sneak-click` (G21) is untested.
+3. A virtual anvil the client can drive: `special-anvils.allow-virtual-anvils` (G22) is untested.
+4. `give` with PDC: the PDC-tagged blank book (G8) is not covered; the name and lore tags are.
+5. A non-consuming chat read and `assertNoMessage(pattern, window)`: negative message checks send a `say` marker as a barrier.
+6. A log barrier ("every log line up to now"): negative log checks also need a marker.
+7. Clicks in a server-opened window: `NmsGuiE2E` fires the click through the hooks plugin's `/e2eguiclick`.
+8. The skull profile in `ItemView`: a head's texture cannot be asserted, only its type, its name and that no WARN was logged.
+9. A direct work-penalty read that does not depend on the cell: the reset tests infer it from the cost of a follow-up vanilla
+   combine (the user-visible effect, so the tests stand, but a failure does not point at the item).
+10. The anvil repair-cost window property in `Window`: "Too Expensive!" is checked by its effect (the take is refused).
+11. An XP-orb barrier: grindstone tests cannot tell vanilla orbs from a plugin charge, only that no plugin charge happened.
+12. A per-test log allowlist instead of the global WARN guard, for a test that expects one known WARN.
+13. `Agent.reload(plugin)` and console command replies (see "Proofstone gaps" item 4).
+14. A permission API (`Agent.setPermission(player, node, value)`): the hooks plugin's `perms.<player>` config stands in.
+15. A parallelism cap for cells: the whole matrix at once overloads a desktop Docker host.

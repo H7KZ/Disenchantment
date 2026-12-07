@@ -3,8 +3,13 @@ cancel:
   PreDisenchantEvent: false
 failWrite:
   PreDisenchantEvent: false
+# perms.<lowercase player name>: [ "node=false", ... ], applied before each player event.
+perms: { }
+# expectLog: regular expressions of Disenchantment log records a test expects; dropped and counted in observed.expectedLog.p<index>.
+expectLog: [ ]
 observed:
   armed: 0
   thrown: 0
   swallowedReports: 0
   swallowedSaveNotices: 0
+  expectedLog: { }

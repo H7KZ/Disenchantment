@@ -4,13 +4,29 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.AbstractList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.logging.Filter;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.event.inventory.InventoryAction;
+import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.inventory.InventoryOpenEvent;
+import org.bukkit.event.inventory.PrepareAnvilEvent;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.permissions.PermissionAttachment;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -28,6 +44,17 @@ import org.bukkit.plugin.java.JavaPlugin;
  * {@code observed.swallowedReports} and {@code observed.swallowedSaveNotices} (the plugin's own crash-report log record
  * for that exception and the line naming the saved report, which this plugin drops from the plugin's logger so the
  * harness log guard does not read the expected failure as an unexpected error).
+ *
+ * <p>Permissions: {@code perms.<lowercase player name>} is a list of {@code node=true|false} entries. They are applied as
+ * a permission attachment just before every event through which a player reaches the plugin (inventory open, click and
+ * drag, anvil prepare, block place and interact, command), on the thread that fires that event, so Folia needs no
+ * scheduler. Paper has no permission command, and a test has no other way to deny a node to a player.
+ *
+ * <p>Expected warnings: see {@link #expectedLogIndex}.
+ *
+ * <p>{@code /e2eguiclick <raw slot>}, run by a player, fires a left-click {@link InventoryClickEvent} on that slot of
+ * the window the player has open, on the player's own thread. The Proofstone client cannot click inside a window the
+ * server opened (a plugin GUI), so this is the only way to navigate one; the plugin handles the event like a real click.
  */
 public final class E2eHooks extends JavaPlugin implements Listener {
 
@@ -52,6 +79,12 @@ public final class E2eHooks extends JavaPlugin implements Listener {
         ThreadLocal<Boolean> afterReport = ThreadLocal.withInitial(() -> false);
         Filter swallow = record -> {
             String message = record.getMessage();
+            int expected = message == null ? -1 : expectedLogIndex(message);
+            if (expected >= 0) {
+                String counter = "observed.expectedLog.p" + expected;
+                getConfig().set(counter, getConfig().getInt(counter, 0) + 1);
+                return false;
+            }
             if (message != null && message.contains(MARKER)) {
                 getConfig().set("observed.swallowedReports", getConfig().getInt("observed.swallowedReports", 0) + 1);
                 afterReport.set(true);
@@ -67,6 +100,7 @@ public final class E2eHooks extends JavaPlugin implements Listener {
             return true;
         };
         target.getLogger().setFilter(swallow);
+        registerPermissionSync();
         for (String name : PRE_EVENTS) {
             try {
                 Class<? extends Event> type = (Class<? extends Event>) Class.forName(API + name, true, target.getClass().getClassLoader());
@@ -87,6 +121,76 @@ public final class E2eHooks extends JavaPlugin implements Listener {
                 getLogger().warning("no " + name + " in this Disenchantment build");
             }
         }
+    }
+
+    /**
+     * A record the test declared under {@code expectLog} (regular expressions): a documented warning, such as a config
+     * value the plugin must reject. It is dropped so the harness log guard does not fail the test, and counted in
+     * {@code observed.expectedLog.p<index of the pattern>}, which the test asserts, so the warning is proven to be
+     * logged rather than hidden. Returns the index of the first matching pattern, or -1.
+     */
+    private int expectedLogIndex(String message) {
+        List<String> patterns = getConfig().getStringList("expectLog");
+        for (int i = 0; i < patterns.size(); i++) {
+            if (java.util.regex.Pattern.compile(patterns.get(i)).matcher(message).find()) return i;
+        }
+        return -1;
+    }
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (!(sender instanceof Player player) || args.length != 1) return false;
+        int slot = Integer.parseInt(args[0]);
+        InventoryClickEvent click = new InventoryClickEvent(player.getOpenInventory(), InventoryType.SlotType.CONTAINER,
+                slot, ClickType.LEFT, InventoryAction.PICKUP_ALL);
+        getServer().getPluginManager().callEvent(click);
+        return true;
+    }
+
+    private final Map<UUID, PermissionAttachment> attachments = new HashMap<>();
+
+    private void registerPermissionSync() {
+        List<Class<? extends Event>> entryPoints = List.of(InventoryOpenEvent.class, InventoryClickEvent.class,
+                InventoryDragEvent.class, PrepareAnvilEvent.class, BlockPlaceEvent.class, PlayerInteractEvent.class,
+                PlayerCommandPreprocessEvent.class);
+        for (Class<? extends Event> type : entryPoints) {
+            getServer().getPluginManager().registerEvent(type, this, EventPriority.LOWEST, (listener, event) -> {
+                Player player = playerOf(event);
+                if (player != null) syncPermissions(player);
+            }, this, false);
+        }
+    }
+
+    private static Player playerOf(Event event) {
+        if (event instanceof InventoryOpenEvent e && e.getPlayer() instanceof Player p) return p;
+        if (event instanceof InventoryClickEvent e && e.getWhoClicked() instanceof Player p) return p;
+        if (event instanceof InventoryDragEvent e && e.getWhoClicked() instanceof Player p) return p;
+        if (event instanceof PrepareAnvilEvent e && e.getView().getPlayer() instanceof Player p) return p;
+        if (event instanceof BlockPlaceEvent e) return e.getPlayer();
+        if (event instanceof PlayerInteractEvent e) return e.getPlayer();
+        if (event instanceof PlayerCommandPreprocessEvent e) return e.getPlayer();
+        return null;
+    }
+
+    /** Replaces the player's attachment with the nodes listed under {@code perms.<lowercase name>} right now. */
+    private synchronized void syncPermissions(Player player) {
+        PermissionAttachment old = attachments.remove(player.getUniqueId());
+        if (old != null) {
+            try {
+                player.removeAttachment(old);
+            } catch (IllegalArgumentException ignored) {
+                // The player rejoined since: the attachment died with the old session.
+            }
+        }
+        List<String> entries = getConfig().getStringList("perms." + player.getName().toLowerCase(java.util.Locale.ROOT));
+        if (entries.isEmpty()) return;
+        PermissionAttachment attachment = player.addAttachment(this);
+        for (String entry : entries) {
+            int eq = entry.indexOf('=');
+            if (eq <= 0) continue;
+            attachment.setPermission(entry.substring(0, eq).trim(), Boolean.parseBoolean(entry.substring(eq + 1).trim()));
+        }
+        attachments.put(player.getUniqueId(), attachment);
     }
 
     /**
