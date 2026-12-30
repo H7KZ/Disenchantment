@@ -160,7 +160,7 @@ server oracle (no book, no XP charge, no Post event). Every other driver error i
 
 ## CI
 
-`.github/workflows/e2e.yml` runs the suite on a hosted `ubuntu-latest` runner (Docker and JDK 21 are there). It runs on `pull_request`
+`.github/workflows/e2e.yml` runs the suite on a hosted `ubuntu-26.04` runner (Docker and JDK 21 are there). It runs on `pull_request`
 (paths `e2e/**`, `core/**`, `v1_*/**`, `dist/**`, `pom.xml`, the workflow), nightly (03:17 UTC, default branch only) and `workflow_dispatch`.
 Jobs: `preflight` (EULA check) -> `build` (plugin jar via the same Spigot BuildTools cache as `ci.yml`, plus the Proofstone agent jar) ->
 `e2e` (one matrix cell each: paper@26.3, paper@1.21.11, paper@1.20.6, paper@1.20.4, paper@1.18.2, folia@26.3; `fail-fast: false`).
